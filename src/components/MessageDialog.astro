@@ -11,7 +11,7 @@ const enabled = key.length > 0;
 <dialog class="msg" aria-labelledby="msg-title" data-msg-dialog>
   <form class="inner" method="dialog" data-msg-form data-enabled={enabled ? 'true' : 'false'}>
     <div class="head">
-      <h2 id="msg-title" data-msg-title>Send a private message</h2>
+      <h2 id="msg-title" data-msg-title>Send a Private Message</h2>
       <button type="button" class="x" aria-label="Close" data-msg-close>✕</button>
     </div>
     <p class="muted intro" data-msg-intro>Goes straight to me, privately. Nothing you send is published.</p>
@@ -51,13 +51,13 @@ const enabled = key.length > 0;
 
     const KINDS: Record<string, { title: string; intro: string; subject: string; placeholder: string }> = {
       message: {
-        title: 'Send a private message',
+        title: 'Send a Private Message',
         intro: 'Goes straight to me, privately. Nothing you send is published.',
         subject: 'Pramana: message',
         placeholder: 'Hi Shaurya, …',
       },
       mistake: {
-        title: 'Report a mistake',
+        title: 'Report a Mistake',
         intro: 'Tell me what’s wrong and where. If it checks out, I fix it and log the correction on the page. Your message itself is never published.',
         subject: 'Pramana: mistake report',
         placeholder: 'Which page or number, and what you think is wrong…',
