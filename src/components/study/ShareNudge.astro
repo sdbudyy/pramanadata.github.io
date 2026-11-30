@@ -1,0 +1,147 @@
+---
+// A small, dismissible prompt that suggests posting the study on X.
+// Appears once per visit, after the reader has finished "What I found".
+// Not a modal: it never blocks the page, and Esc or "Not now" closes it.
+interface Props {
+  shareUrl: string;
+  preview: string;
+}
+const { shareUrl, preview } = Astro.props;
+---
+
+<aside class="nudge" role="complementary" aria-label="Share this study" hidden data-share-nudge>
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <p class="k">FOUND THIS USEFUL?</p>
+  <p class="t">Most people repeat the headline. Share what the data actually shows.</p>
+  <p class="pv">“{preview}”</p>
+  <div class="acts">
+    <a class="btn btn-primary" href={shareUrl} rel="noopener" target="_blank" data-post>Post on X</a>
+    <button type="button" class="later" data-close>Not now</button>
+  </div>
+</aside>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-share-nudge]');
+  const trigger = document.querySelector('.found');
+  const KEY = 'pramana-share-nudge';
+  const seen = () => {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; }
+  };
+  const remember = () => {
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* storage unavailable: show again next visit */ }
+  };
+  if (el && trigger && !seen()) {
+    const close = () => {
+      el.classList.remove('on');
+      remember();
+      window.setTimeout(() => (el.hidden = true), 250);
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+    el.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+    el.querySelector('[data-post]')?.addEventListener('click', close);
+    // Show once the reader has scrolled past the findings.
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting && e.boundingClientRect.top < 0) {
+          io.disconnect();
+          el.hidden = false;
+          requestAnimationFrame(() => el.classList.add('on'));
+          document.addEventListener('keydown', onKey);
+        }
+      }
+    });
+    io.observe(trigger);
+  }
+</script>
+
+<style>
+  .nudge {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    width: min(380px, calc(100vw - 32px));
+    padding: 18px 18px 16px;
+    background: var(--bg-alt);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .nudge.on {
+    opacity: 1;
+    transform: none;
+  }
+  .nudge[hidden] {
+    display: none;
+  }
+  .k {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .t {
+    margin: 0;
+    font-weight: 600;
+    padding-right: 20px;
+  }
+  .pv {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-2);
+    border-left: 2px solid var(--line-strong);
+    padding-left: 10px;
+  }
+  .acts {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .later,
+  .x {
+    background: none;
+    border: 0;
+    color: var(--text-2);
+    font: inherit;
+    cursor: pointer;
+  }
+  .later {
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+  .x {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-size: 22px;
+    line-height: 1;
+    padding: 4px;
+  }
+  .later:hover,
+  .x:hover {
+    color: var(--text);
+  }
+  @media (max-width: 760px) {
+    .nudge {
+      right: 16px;
+      left: 16px;
+      bottom: 16px;
+      width: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nudge {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

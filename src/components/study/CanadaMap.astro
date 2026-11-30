@@ -1,0 +1,291 @@
+---
+// Interactive map: one bubble per metro, sized by the chosen measure. Hover, tap or
+// use the keyboard to read every number for a city. Drawn at build time, then redrawn
+// in the browser when the reader switches measure or city. The card rows are redrawn
+// by the script, so their styles are global (scoped styles would not reach them).
+import { landSvg, bubblesSvg, MAP_W, VIEW_H, fmtValue, type MapData } from '../../lib/mapviz';
+
+interface Props {
+  map: MapData;
+  n: number;
+}
+const { map, n } = Astro.props;
+const m0 = map.metrics[0];
+const sel = map.subject;
+const city = map.cities.find((c) => c.name === sel)!;
+---
+
+<figure class="fig map" data-map={JSON.stringify(map)} data-rise>
+  <div class="head">
+    <figcaption>Fig. {n} — {map.caption}</figcaption>
+    <div role="group" aria-label="Map measure" class="tabs">
+      {
+        map.metrics.map((x, i) => (
+          <button type="button" data-metric={x.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="long">{x.label}</span>
+            <span class="short">{x.short ?? x.label}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="canvas">
+      <svg class="plot plot-d" viewBox={`0 300 ${MAP_W} ${VIEW_H - 300}`} role="img" aria-label={`Map of Canada: ${m0.label} by metro`}>
+        <g set:html={landSvg()} />
+        <g class="bubbles" set:html={bubblesSvg(map, m0.id, sel)} />
+      </svg>
+      <svg class="plot plot-m" viewBox="0 500 1000 402" role="img" aria-label={`Map of Canada: ${m0.label} by metro`}>
+        <g set:html={landSvg()} />
+        <g class="bubbles" set:html={bubblesSvg(map, m0.id, sel, true)} />
+      </svg>
+      <p class="metric-note">{m0.note}</p>
+    </div>
+
+    <aside class="card" aria-live="polite">
+      <p class="k">SELECTED METRO</p>
+      <h3 class="cname">{city.name}</h3>
+      <dl class="stats">
+        {
+          city.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="tip">Hover or tap a city to compare. Hollow bubbles are negative.</p>
+    </aside>
+  </div>
+  <p class="src">Source: {map.source}</p>
+</figure>
+
+<script>
+  import { bubblesSvg, type MapData } from '../../lib/mapviz';
+
+  document.querySelectorAll<HTMLElement>('.fig.map').forEach((fig) => {
+    const map = JSON.parse(fig.dataset.map || '{}') as MapData;
+    let metric = map.metrics[0].id;
+    let sel = map.subject;
+    const layers = [...fig.querySelectorAll<SVGGElement>('.bubbles')];
+    const note = fig.querySelector<HTMLElement>('.metric-note')!;
+    const cname = fig.querySelector<HTMLElement>('.cname')!;
+    const stats = fig.querySelector<HTMLElement>('.stats')!;
+    const buttons = [...fig.querySelectorAll<HTMLButtonElement>('.tabs button')];
+
+    const render = () => {
+      layers[0].innerHTML = bubblesSvg(map, metric, sel, false);
+      layers[1].innerHTML = bubblesSvg(map, metric, sel, true);
+      const m = map.metrics.find((x) => x.id === metric)!;
+      note.textContent = m.note ?? '';
+      fig.querySelectorAll('svg.plot').forEach((s) => s.setAttribute('aria-label', `Map of Canada: ${m.label} by metro`));
+      const c = map.cities.find((x) => x.name === sel)!;
+      cname.textContent = c.name;
+      cname.classList.toggle('subject', c.name === map.subject);
+      stats.replaceChildren(
+        ...c.stats.map((s) => {
+          const row = document.createElement('div');
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = s.label;
+          dd.textContent = s.value;
+          row.append(dt, dd);
+          return row;
+        }),
+      );
+    };
+
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        metric = b.dataset.metric!;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render();
+      }),
+    );
+    const pick = (e: Event) => {
+      const g = (e.target as Element).closest?.('.city') as SVGGElement | null;
+      if (!g || g.dataset.city === sel) return;
+      sel = g.dataset.city!;
+      render();
+    };
+    fig.addEventListener('pointerover', (e) => { if ((e as PointerEvent).pointerType === 'mouse') pick(e); });
+    fig.addEventListener('click', pick);
+    fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+    fig.addEventListener('focusin', pick);
+  });
+</script>
+
+<style>
+  .fig {
+    margin: 0;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  figcaption {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--line-control);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  .tabs button {
+    padding: 8px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .tabs button + button {
+    border-left: 1px solid var(--line-control);
+  }
+  .tabs button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .tabs button:not([aria-pressed='true']):hover {
+    background: var(--bg-raised);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+  }
+  .plot {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .plot :global(.city) {
+    cursor: pointer;
+    outline: none;
+  }
+  .plot :global(.city:focus-visible circle:first-of-type) {
+    stroke: var(--text);
+  }
+  .plot-m,
+  .short {
+    display: none;
+  }
+  .metric-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .k {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+  .cname {
+    margin: 4px 0 12px;
+    font-size: 22px;
+  }
+  .cname.subject {
+    color: var(--accent);
+  }
+  .stats {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  /* rows are redrawn by the script */
+  .stats :global(div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .stats :global(dt) {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .stats :global(dd) {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .tip {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .src {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  @media (max-width: 760px) {
+    .fig {
+      padding: 14px;
+      border-radius: 14px;
+      gap: 12px;
+    }
+    figcaption {
+      font-size: 15px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      font-size: 12.5px;
+    }
+    .tabs button {
+      min-height: 44px;
+      border-left: 0 !important;
+      border-top: 1px solid var(--line-control);
+    }
+    .tabs button:nth-child(-n + 2) {
+      border-top: 0;
+    }
+    .tabs button:nth-child(2n) {
+      border-left: 1px solid var(--line-control) !important;
+    }
+    .long,
+    .plot-d {
+      display: none;
+    }
+    .short,
+    .plot-m {
+      display: block;
+    }
+    .body {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .src {
+      font-size: 11px;
+    }
+  }
+</style>

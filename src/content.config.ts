@@ -26,6 +26,8 @@ const lineView = z.object({
   yMax: num,
   yTicks: z.array(num),
   notes: z.array(z.string()).optional(), // one line per year, shown when that year is tapped
+  others: z.array(z.object({ label: z.string(), color: z.string().optional(), values: z.array(num) })).optional(), // comparison lines, switched on from the legend
+  census: z.array(z.number().int()).optional(), // year indexes that are exact Census counts (ringed markers)
 });
 const barView = z.object({
   type: z.literal('bars'),
@@ -35,13 +37,18 @@ const barView = z.object({
   unit: z.string().default(''),
   bars: z.array(z.object({ label: z.string(), value: num })),
   caption: z.string().optional(),
+  highlight: z.string().optional(), // the one bar drawn in orange (default: the largest)
 });
 
 const figure = z.object({
   caption: z.string(),
-  type: z.enum(['hbars', 'vbars']),
+  type: z.enum(['hbars', 'vbars', 'pairs']),
   unit: z.string().default(''),
-  bars: z.array(z.object({ label: z.string(), value: num })),
+  // `value2` is used by `pairs` (second series, light blue).
+  bars: z.array(z.object({ label: z.string(), value: num, value2: num.optional() })),
+  series: z.tuple([z.string(), z.string()]).optional(), // legend for `pairs`
+  highlight: z.string().optional(), // bar label to emphasise (pairs)
+  wide: z.boolean().default(false), // full-width figure
   refLine: z.object({ value: num, label: z.string() }).optional(),
   source: z.string(),
 });
@@ -66,6 +73,7 @@ const studies = defineCollection({
     // Placeholder studies carry SAMPLE DATA labels everywhere and are hidden from search engines.
     placeholder: z.boolean().default(false),
     answer: z.string(),
+    bottomLine: z.string().optional(), // 2–3 sentence summary shown under the title (replaces the answer line there)
     shareText: z.string().optional(),
     tiles: z.array(tile).min(1).max(4),
 
@@ -78,6 +86,8 @@ const studies = defineCollection({
       bShort: z.string(),
       unit: z.string(), // e.g. "index, 2020 = 100"
       annotation: z.object({ index: z.number().int(), title: z.coerce.string(), text: z.string() }).optional(),
+      // Shaded eras on every timeline chart, in years (fractions allowed, e.g. 2020.2 = March 2020).
+      periods: z.array(z.object({ from: num, to: num, label: z.string() })).optional(),
       views: z.array(z.discriminatedUnion('type', [lineView, barView])).min(1),
       source: z.string(),
       sourceShort: z.string().optional(),
@@ -86,6 +96,37 @@ const studies = defineCollection({
     findings: z.array(z.string()).min(1),
     caveat: z.string(),
     figures: z.array(figure).default([]),
+
+    // Supporting evidence shown near the end with a disclaimer (e.g. weaker data sources).
+    supplement: z
+      .object({
+        kicker: z.string(),
+        title: z.string(),
+        disclaimer: z.string(),
+        text: z.string().optional(),
+        figures: z.array(figure).min(1),
+      })
+      .optional(),
+
+    // Interactive map of Canada (optional): one bubble per metro, several measures.
+    map: z
+      .object({
+        caption: z.string(),
+        subject: z.string(),
+        metrics: z.array(z.object({ id: z.string(), label: z.string(), short: z.string().optional(), unit: z.string(), note: z.string().optional() })).min(1),
+        cities: z.array(
+          z.object({
+            name: z.string(),
+            lon: num,
+            lat: num,
+            label: z.tuple([num, num]),
+            values: z.record(z.string(), num),
+            stats: z.array(z.object({ label: z.string(), value: z.string() })),
+          }),
+        ),
+        source: z.string(),
+      })
+      .optional(),
 
     explorer: z
       .object({

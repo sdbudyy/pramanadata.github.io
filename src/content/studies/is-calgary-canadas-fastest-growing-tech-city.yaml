@@ -1,0 +1,399 @@
+# STUDY 02 — DRAFT v0.1 (2026-11-29). Real data; not yet reviewed for publishing.
+# All numbers trace to studies/02-calgary-tech/data/*.csv in the Pramana project and to
+# research/02-calgary-tech/pull_statcan_browser.js (re-pulls every StatCan value).
+# Orange = Calgary only. Census years are ringed markers; other years are survey estimates.
+number: 2
+title: Is Calgary Canada's Fastest-Growing Tech City?
+topic: Economy
+published: 2026-11-30
+readMinutes: 7
+placeholder: false
+answer: >-
+  Since 2021, Calgary has added tech workers faster than any of Canada's seven big tech metros, but not
+  tech jobs, money or companies.
+bottomLine: >-
+  On one measure, yes. Since 2021, Calgary's tech workforce has grown 107%, the fastest of Canada's
+  seven big tech metros, while jobs at Alberta's tech companies grew only 23%, about the national pace.
+  The surge came in 2022, as COVID-era remote work became normal, which fits remote tech workers moving
+  to Calgary while keeping jobs elsewhere; tech roles in other industries and contractors may also explain it.
+shareText: "Since 2021 Calgary's tech workforce roughly doubled (+107%), the fastest of Canada's big tech metros. Jobs at Alberta's tech firms grew just 23%. So who are they working for? The data:"
+
+tiles:
+  - { kind: headline, label: Calgary tech workers, value: +107%, note: '2021 Census → 2025, fastest of 7 metros' }
+  - { label: '2016–2021, exact Census counts', value: +22%, note: '6th of 7 metros (Canada +33%)' }
+  - { label: Alberta jobs at tech firms, value: +23%, note: '2021 → 2025, payroll data (Canada +20%)' }
+  - { kind: text, label: Tech employers, value: 3rd, note: 'net growth 2021–26, behind Waterloo and Vancouver' }
+
+chart:
+  caption: Core Tech Workers by Metro, Indexed to 2016 = 100
+  years: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025']
+  aLabel: Calgary
+  aShort: Calgary
+  bLabel: Canada
+  bShort: Canada
+  unit: index, 2016 = 100
+  annotation:
+    index: 6
+    title: 2022
+    text: Moves to Alberta spike; Calgary's tech count steps up sharply.
+  periods:
+    - { from: 2019.7, to: 2021.6, label: COVID Era }
+    - { from: 2021.6, to: 2025, label: Post-COVID }
+  views:
+    - type: line
+      id: index
+      label: Growth Since 2016
+      short: Growth
+      census: [0, 5]
+      others:
+        - { label: Waterloo, color: '#C792EA', values: [100, 91, 98, 127, 151, 145, 175, 167, 213, 230] }
+        - { label: Montreal, color: '#7FD1AE', values: [100, 105, 111, 128, 163, 138, 177, 164, 160, 164] }
+        - { label: Ottawa, color: '#F2D388', values: [100, 112, 93, 114, 138, 127, 170, 154, 159, 160] }
+        - { label: Vancouver, color: '#EF9A9A', values: [100, 88, 98, 108, 114, 143, 132, 118, 145, 143] }
+        - { label: Toronto, color: '#B0BEC5', values: [100, 101, 104, 110, 113, 134, 117, 128, 131, 133] }
+        - { label: Edmonton, color: '#D4E157', values: [100, 106, 110, 99, 112, 119, 118, 152, 135, 118] }
+      a: [100, 105, 92, 116, 144, 122, 207, 196, 201, 252]
+      b: [100, 104, 104, 114, 125, 133, 144, 142, 148, 153]
+      yMin: 80
+      yMax: 260
+      yTicks: [100, 150, 200, 250]
+      notes:
+        - Census count. Calgary had 19,750 core tech workers.
+        - Survey estimate. Calgary roughly keeps pace with Canada.
+        - Survey estimate. Calgary dips.
+        - Survey estimate.
+        - Survey estimate. Pandemic year; survey noise is high.
+        - Census count. Calgary +22% since 2016, Canada +33%. Calgary is 6th of 7 metros.
+        - Survey estimate. Interprovincial moves to Alberta spike; Calgary jumps.
+        - Survey estimate. The higher level holds.
+        - Survey estimate.
+        - Survey estimate. Calgary +107% since the 2021 Census; Canada +15%.
+    - type: bars
+      id: since2021
+      label: Growth Since 2021
+      short: Since 2021
+      unit: '%'
+      caption: Change in core tech workers, 2021 Census → 2025 survey estimate. Our estimated noise range is ±9% to ±23% by city (not StatCan's official margin of error).
+      highlight: Calgary
+      bars:
+        - { label: Calgary, value: 107 }
+        - { label: Waterloo, value: 59 }
+        - { label: Ottawa, value: 25 }
+        - { label: Montreal, value: 19 }
+        - { label: Canada, value: 15 }
+        - { label: Vancouver, value: 0 }
+        - { label: Edmonton, value: 0 }
+        - { label: Toronto, value: -1 }
+    - type: bars
+      id: census
+      label: Census 2016–2021
+      short: 2016–21
+      unit: '%'
+      caption: Change in core tech workers between the 2016 and 2021 Census (exact counts).
+      highlight: Calgary
+      bars:
+        - { label: Waterloo, value: 44.8 }
+        - { label: Vancouver, value: 42.8 }
+        - { label: Montreal, value: 37.7 }
+        - { label: Toronto, value: 34.5 }
+        - { label: Canada, value: 33.2 }
+        - { label: Ottawa, value: 27.4 }
+        - { label: Calgary, value: 22.1 }
+        - { label: Edmonton, value: 18.6 }
+  source: Statistics Canada, Census 2016 & 2021; Labour Force Survey, Table 14-10-0467-01
+  sourceShort: StatCan Census; LFS 14-10-0467-01
+
+findings:
+  - From 2016 to 2021, exact Census counts put Calgary 6th of 7 metros for tech-worker growth (+22% vs Canada's +33%).
+  - Since 2021, Calgary's tech workforce has roughly doubled (+107%, about 25,700 people), the fastest and the largest gain of the 7 metros.
+  - 'The jump came in 2022, in the shift from the COVID era to post-COVID, the same quarter moves to Alberta from other provinces spiked. That fits remote workers moving without changing employers, but it doesn''t prove it.'
+  - 'The catch: jobs at Alberta tech firms grew only 23% (2021–2025), about the same as Ontario (+24%) and Canada (+20%). Across Alberta, tech workers rose by about 27,000 while jobs at Alberta tech firms rose by about 5,800 (Fig. 2). Nationally the two measures move together.'
+  - On the other measures Calgary places but doesn't lead. It's 3rd on tech's share of jobs (survey estimate) and 3rd on net growth in tech employers. Venture capital, the weakest data here, puts it 2nd (see the Money section).
+caveat: >-
+  We can't tell where Calgary's new tech workers are employed. They could be remote staff of companies in
+  other provinces, tech roles inside energy or finance firms, or self-employed contractors. Public data
+  doesn't separate these. Years after 2021 rest on a survey with an estimated noise range of about ±16% for
+  Calgary, and growth is measured from the 2021 Census: measured from the 2020 survey level instead,
+  Calgary's growth is +76%, still the fastest. The 2026 Census (released in 2027) is the real test.
+
+figures:
+  - caption: 'The Claim vs the Jobs: Tech Workers and Tech Jobs, Growth 2021–2025'
+    type: pairs
+    wide: true
+    unit: '%'
+    series: ['Tech workers living in the city', 'Jobs at tech firms in its province']
+    highlight: Calgary
+    bars:
+      - { label: Calgary, value: 107, value2: 23 }
+      - { label: Waterloo, value: 59, value2: 24 }
+      - { label: Ottawa, value: 25, value2: 24 }
+      - { label: Montreal, value: 19, value2: 13 }
+      - { label: Canada, value: 15, value2: 20 }
+      - { label: Vancouver, value: 0, value2: 30 }
+      - { label: Edmonton, value: 0, value2: 23 }
+      - { label: Toronto, value: -1, value2: 24 }
+    source: 'Across Alberta, tech workers rose about 27,000 while jobs at Alberta tech firms rose about 5,800. Workers: Census 2021 → 2025 survey estimate (StatCan 98-10-0449-01, 14-10-0467-01). Jobs: payroll employees in computer systems design, software publishing and hosting, by province (SEPH 14-10-0201-01; Ottawa–Gatineau and Waterloo use Ontario). Payroll data isn''t published by city, and it counts jobs where the employer is, while worker counts are by where people live.'
+  - caption: Net Change in Tech Employers, June 2021 → June 2026
+    type: hbars
+    wide: true
+    unit: '%'
+    bars:
+      - { label: Waterloo, value: 48.2 }
+      - { label: Vancouver, value: 19.4 }
+      - { label: Calgary, value: 14.0 }
+      - { label: Montreal, value: 10.1 }
+      - { label: Edmonton, value: 9.2 }
+      - { label: Toronto, value: 4.9 }
+      - { label: Ottawa, value: -8.9 }
+    highlight: Calgary
+    source: 'Businesses with employees in software, hosting and computer systems design. StatCan Canadian Business Counts; StatCan advises caution comparing these counts over time.'
+
+map:
+  caption: Where Canada's Tech Workers Went, by Metro
+  subject: Calgary
+  metrics:
+    - { id: added, label: Tech Workers Added Since 2021, short: Workers Added, unit: '', note: 'Bubble size = tech workers added, 2021 Census → 2025. Calgary added the most of any metro.' }
+    - { id: gap, label: Workers vs Jobs Gap, short: Workers − Jobs, unit: ' pts', note: 'Growth in tech workers minus growth in jobs at tech firms in the province, 2021–2025. Calgary''s gap is the largest by far.' }
+    - { id: growth, label: Growth Since 2021, short: Since 2021, unit: '%', note: 'Change in core tech workers, 2021 Census → 2025 survey estimate.' }
+    - { id: census, label: Census 2016–2021, short: 2016–21, unit: '%', note: 'Exact Census counts. Before 2021, Calgary grew slower than most metros.' }
+  cities:
+    - name: Calgary
+      lon: -114.07
+      lat: 51.05
+      label: [230, 690]
+      values: { added: 25700, gap: 84, growth: 107, census: 22.1 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '49,800' }
+        - { label: 'Added since 2021', value: '+25,700' }
+        - { label: 'Growth since 2021', value: '+107%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+22.1%' }
+        - { label: 'Jobs at tech firms, Alberta 2021–25', value: '+23%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+14.0%' }
+        - { label: 'VC deals a year per million people*', value: '33.4' }
+    - name: Montreal
+      lon: -73.57
+      lat: 45.5
+      label: [800, 700]
+      values: { added: 14500, gap: 6, growth: 19, census: 37.7 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '90,100' }
+        - { label: 'Added since 2021', value: '+14,500' }
+        - { label: 'Growth since 2021', value: '+19%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+37.7%' }
+        - { label: 'Jobs at tech firms, Quebec 2021–25', value: '+13%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+10.1%' }
+        - { label: 'VC deals a year per million people*', value: '19.4' }
+    - name: Ottawa
+      lon: -75.7
+      lat: 45.42
+      label: [560, 700]
+      values: { added: 11400, gap: 1, growth: 25, census: 27.4 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '56,200' }
+        - { label: 'Added since 2021', value: '+11,400' }
+        - { label: 'Growth since 2021', value: '+25%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+27.4%' }
+        - { label: 'Jobs at tech firms, Ontario 2021–25', value: '+24%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '−8.9%' }
+        - { label: 'VC deals a year per million people*', value: '9.0' }
+    - name: Waterloo
+      lon: -80.49
+      lat: 43.45
+      label: [520, 865]
+      values: { added: 8200, gap: 35, growth: 59, census: 44.8 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '22,200' }
+        - { label: 'Added since 2021', value: '+8,200' }
+        - { label: 'Growth since 2021', value: '+59%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+44.8%' }
+        - { label: 'Jobs at tech firms, Ontario 2021–25', value: '+24%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+48.2%' }
+        - { label: 'VC deals a year per million people*', value: '49.9' }
+    - name: Vancouver
+      lon: -123.12
+      lat: 49.28
+      label: [20, 680]
+      values: { added: 200, gap: -30, growth: 0, census: 42.8 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '52,100' }
+        - { label: 'Added since 2021', value: '+200' }
+        - { label: 'Growth since 2021', value: '0%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+42.8%' }
+        - { label: 'Jobs at tech firms, BC 2021–25', value: '+30%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+19.4%' }
+        - { label: 'VC deals a year per million people*', value: '19.6' }
+    - name: Edmonton
+      lon: -113.49
+      lat: 53.55
+      label: [250, 545]
+      values: { added: -100, gap: -23, growth: 0, census: 18.6 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '13,100' }
+        - { label: 'Added since 2021', value: '−100' }
+        - { label: 'Growth since 2021', value: '0%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+18.6%' }
+        - { label: 'Jobs at tech firms, Alberta 2021–25', value: '+23%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+9.2%' }
+        - { label: 'VC deals a year per million people*', value: '10.4' }
+    - name: Toronto
+      lon: -79.38
+      lat: 43.65
+      label: [720, 865]
+      values: { added: -1200, gap: -25, growth: -1, census: 34.5 }
+      stats:
+        - { label: 'Core tech workers, 2025', value: '158,500' }
+        - { label: 'Added since 2021', value: '−1,200' }
+        - { label: 'Growth since 2021', value: '−1%' }
+        - { label: 'Growth 2016–21 (Census)', value: '+34.5%' }
+        - { label: 'Jobs at tech firms, Ontario 2021–25', value: '+24%' }
+        - { label: 'Net change in tech employers, 2021–26', value: '+4.9%' }
+        - { label: 'VC deals a year per million people*', value: '24.8' }
+  source: 'StatCan Census 2016 & 2021, LFS 14-10-0467-01, SEPH 14-10-0201-01, Business Counts; *CVCA, low-confidence data (see Money section). Boundaries: Natural Earth (public domain).'
+
+supplement:
+  kicker: MEASURE 4 · MONEY
+  title: Venture Capital, Supporting Evidence Only
+  disclaimer: >-
+    This is the weakest data in the study (rated 2–3 out of 5). It comes from the CVCA, an industry
+    association, and covers only 2023–2025 because older reports are behind a paywall. Cities are counted
+    by city limits, not metro areas, so Burnaby isn't in Vancouver and Mississauga isn't in Toronto. Only
+    the 2025 figures were read directly from the report. We rank on deal counts, because one large deal
+    can swing a city's dollar total.
+  text: >-
+    VC deals fell in almost every city from 2023 to 2025 as funding slowed across Canada. Calgary held up
+    better than most and ranks 2nd per resident, behind Waterloo. VC activity in Calgary is relatively high
+    for its size, but it isn't growing faster than elsewhere.
+  figures:
+    - caption: Change in VC Deals, 2023 → 2025
+      type: hbars
+      unit: '%'
+      highlight: Calgary
+      bars:
+        - { label: Ottawa, value: 25 }
+        - { label: Calgary, value: -11 }
+        - { label: Montreal, value: -13 }
+        - { label: Toronto, value: -16 }
+        - { label: Vancouver, value: -16 }
+        - { label: Waterloo, value: -16 }
+        - { label: Edmonton, value: -43 }
+      source: 'CVCA year-end reports, deal counts by city limits (Kitchener + Waterloo combined).'
+    - caption: VC Deals a Year per Million Residents, 2023–2025
+      type: hbars
+      unit: ''
+      highlight: Calgary
+      bars:
+        - { label: Waterloo, value: 49.9 }
+        - { label: Calgary, value: 33.4 }
+        - { label: Toronto, value: 24.8 }
+        - { label: Vancouver, value: 19.6 }
+        - { label: Montreal, value: 19.4 }
+        - { label: Edmonton, value: 10.4 }
+        - { label: Ottawa, value: 9.0 }
+      source: 'CVCA deals (city limits) ÷ StatCan metro population, which slightly overstates smaller metros.'
+
+explorer:
+  question: Does the Answer Depend on the Start Year?
+  years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  a: [19750, 20676, 18144, 22976, 28343, 24120, 40899, 38752, 39751, 49827]
+  b: [384175, 399524, 401053, 436238, 479238, 511845, 551653, 545728, 568828, 588332]
+  studyStart: 2021
+  picks: [2016, 2019, 2021, 2022]
+  gapLabel: Gap (Calgary − Canada growth)
+
+datasets:
+  - name: Census 2021, Occupation Unit Group by CMA (98-10-0449-01)
+    publisher: Statistics Canada
+    years: '2021'
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810044901
+  - name: Census 2016, Occupation by CMA (98-400-X2016373)
+    publisher: Statistics Canada
+    years: '2016'
+    licence: Statistics Canada Open Licence
+    url: https://www12.statcan.gc.ca/census-recensement/2016/dp-pd/dt-td/Rp-eng.cfm?LANG=E&PID=112455
+  - name: Labour Force Survey, Employment by Occupation and CMA, 3-Month Average (14-10-0467-01)
+    publisher: Statistics Canada
+    years: 2016–2026
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046701
+  - name: Labour Force Survey, Occupation, Annual (14-10-0468-01, 14-10-0416-01)
+    publisher: Statistics Canada
+    years: 2016–2025
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046801
+  - name: Survey of Employment, Payrolls and Hours, Employment by Industry (14-10-0201-01)
+    publisher: Statistics Canada
+    years: 2016–2026
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410020101
+  - name: Canadian Business Counts, with Employees, CMAs (33-10-0269 to 33-10-1176)
+    publisher: Statistics Canada
+    years: 2020–2026
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601
+  - name: Population Estimates by CMA (17-10-0148-01) and Interprovincial Migration (17-10-0020-01)
+    publisher: Statistics Canada
+    years: 2016–2026
+    licence: Statistics Canada Open Licence
+    url: https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801
+  - name: Venture Capital Market Overview, Year-End 2023–2025
+    publisher: CVCA
+    years: 2023–2025
+    licence: Figures cited; report © CVCA
+    url: https://www.cvca.ca/insights/market-reports/year-end-2025/
+
+steps:
+  - Wrote down the question, five measures, the cities and the rules before collecting data
+  - 'Defined "core tech" as software and web developers, computer and IS professionals, and data scientists, using StatCan''s official 2016 → 2021 occupation concordance so both Census years count the same jobs'
+  - Took exact Census counts for 2016 and 2021 as fixed points
+  - Filled the years in between with Labour Force Survey estimates, scaled to each city's own Census count
+  - Estimated each city's survey noise from quarter-to-quarter scatter
+  - Cross-checked the 2022 jump against payroll jobs and interprovincial migration
+  - Added business counts and VC deals as separate measures, each with a size adjustment
+  - Verified every hand-copied value against StatCan's live data (0 mismatches)
+assumptions:
+  - Counts are by where people live, not where their employer is
+  - After 2021, each city's ratio between survey and Census is held at its 2021 level
+  - Engineers, computer technicians and IT managers are excluded everywhere
+  - VC deals count city limits, not metro areas, so Burnaby and Mississauga are excluded
+  - Ottawa–Gatineau grew slightly in 2021 (Carleton Place and Arnprior added)
+  - 'COVID era shading runs from March 2020 to early 2022; it marks timing only'
+  - 'Growth since 2021 starts from the Census count; a low or high survey reading around the 2021 anchor would change the size of later growth'
+  - 'Noise ranges are our estimate from quarter-to-quarter scatter, not StatCan''s official margins of error'
+
+sources:
+  - name: Census of Population 2016 and 2021
+    publisher: Statistics Canada
+    kind: federal agency
+    scores: { authority: 5, method: 5, recency: 3, fit: 4, independence: 5 }
+    note: Exact counts, but only every five years; 2021 was taken during COVID.
+  - name: Labour Force Survey
+    publisher: Statistics Canada
+    kind: federal agency
+    scores: { authority: 5, method: 5, recency: 5, fit: 3, independence: 5 }
+    note: Monthly and current, but a sample. City-level occupation groups are broad and noisy.
+  - name: Survey of Employment, Payrolls and Hours
+    publisher: Statistics Canada
+    kind: federal agency
+    scores: { authority: 5, method: 5, recency: 5, fit: 3, independence: 5 }
+    note: Payroll records by industry and province. Used only as a cross-check.
+  - name: Canadian Business Counts
+    publisher: Statistics Canada
+    kind: federal agency
+    scores: { authority: 5, method: 4, recency: 5, fit: 3, independence: 5 }
+    note: StatCan advises against using it as a time series; counts employers only.
+  - name: VC Market Overview
+    publisher: CVCA
+    kind: industry association
+    scores: { authority: 3, method: 3, recency: 5, fit: 2, independence: 3 }
+    note: Top-10 cities only, by city limits. Older reports are now behind a paywall.
+  - name: Scoring Tech Talent (The Claim Being Tested)
+    publisher: CBRE
+    kind: commercial real estate firm
+    scores: { authority: 4, method: 3, recency: 5, fit: 3, independence: 2 }
+    note: Source of the claim, so it's never used as evidence for it. It uses a wider definition of tech worker.
+
+files: {}
+
+revisions:
+  - { version: v1.0, date: 2026-11-30, text: 'First published. Before publishing, an independent check recomputed every number from the data files; rankings, time windows and wording were corrected.' }

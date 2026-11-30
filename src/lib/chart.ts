@@ -13,6 +13,8 @@ export type LineView = {
   yMax: number;
   yTicks: number[];
   notes?: string[];
+  others?: { label: string; values: number[]; color?: string }[]; // comparison lines the reader can switch on
+  census?: number[]; // year indexes that are exact Census counts (ringed markers)
 };
 export type BarView = {
   type: 'bars';
@@ -22,6 +24,7 @@ export type BarView = {
   unit: string;
   bars: { label: string; value: number }[];
   caption?: string;
+  highlight?: string; // the one bar drawn in orange; default is the largest
 };
 export type View = LineView | BarView;
 
@@ -30,6 +33,7 @@ export type ChartData = {
   aShort: string;
   bShort: string;
   annotation?: { index: number; title: string; text: string };
+  periods?: { from: number; to: number; label: string }[]; // shaded eras, in years (fractions allowed)
 };
 
 export type Layout = {
@@ -75,6 +79,11 @@ export function yAt(L: Layout, v: LineView, value: number) {
   return L.yBase - ((value - v.yMin) / (v.yMax - v.yMin)) * (L.yBase - L.yTop);
 }
 
+/** Layout with room on the right for the labels of context lines. */
+export function fitLayout(L: Layout, v?: { others?: unknown[] }) {
+  return v?.others?.length ? { ...L, x1: L.x1 - (L.mobile ? 62 : 104) } : L;
+}
+
 /** Nearest year index for an x position in viewBox units. */
 export function indexAt(L: Layout, x: number, n: number) {
   const t = (x - L.x0) / (L.x1 - L.x0);
@@ -109,10 +118,24 @@ export function tipText(c: ChartData, v: LineView, i: number, mobile: boolean) {
 }
 
 /** Inner markup of the main line chart. `sel` is the year being read (null = none). */
-export function lineSvg(L: Layout, c: ChartData, v: LineView, sel: number | null) {
+export function lineSvg(L0: Layout, c: ChartData, v: LineView, sel: number | null, show: string[] = []) {
+  const L = fitLayout(L0, v);
   const n = c.years.length;
+  const vis = (v.others ?? []).filter((o) => show.includes(o.label));
   const parts: string[] = [];
   const anchorEnd = (i: number) => (i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle');
+
+  // Shaded eras (e.g. COVID). Years are converted to positions on the year axis.
+  const y0 = Number(c.years[0]);
+  (c.periods ?? []).forEach((p, k) => {
+    const a = Math.max(0, p.from - y0), b = Math.min(n - 1, p.to - y0);
+    if (!(b > a) || Number.isNaN(a)) return;
+    const xa = xAt(L, a, n), xb = xAt(L, b, n);
+    parts.push(
+      `<rect x="${f(xa)}" y="${L.yTop - 6}" width="${f(xb - xa)}" height="${f(L.yBase - L.yTop + 6)}" fill="${k % 2 ? C.text : C.second}" fill-opacity="${k % 2 ? 0.03 : 0.08}"/>`,
+      `<text x="${f(xa + 6)}" y="${L.yTop + (L.mobile ? 6 : 10)}" font-family="${MONO}" font-size="${L.mobile ? 9 : 11}" fill="${C.muted}" letter-spacing=".04em">${esc(L.mobile && xb - xa < 60 ? p.label.split(' ')[0] : p.label)}</text>`,
+    );
+  });
 
   // Grid and axis
   parts.push(`<g stroke="${C.grid}" stroke-width="1">`);
@@ -161,11 +184,43 @@ export function lineSvg(L: Layout, c: ChartData, v: LineView, sel: number | null
     parts.push(`<line x1="${f(sx)}" y1="${L.yTop - 4}" x2="${f(sx)}" y2="${L.yBase}" stroke="${C.text}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>`);
   }
 
+  // Comparison lines the reader switched on, each in its own colour, labelled at the right edge.
+  if (v.others?.length) {
+    const fsO = L.mobile ? 9 : 11;
+    const ends = [
+      { label: c.aShort, y: yAt(L, v, v.a[n - 1]), fill: C.accent, bold: true },
+      { label: c.bShort, y: yAt(L, v, v.b[n - 1]), fill: C.second, bold: false },
+      ...vis.map((o) => ({ label: o.label, y: yAt(L, v, o.values[n - 1]), fill: o.color ?? C.muted, bold: false })),
+    ];
+    for (const o of vis)
+      parts.push(`<polyline points="${pts(o.values)}" fill="none" stroke="${o.color ?? C.axis}" stroke-width="${L.mobile ? 1.6 : 2}" stroke-linejoin="round" stroke-opacity=".9"/>`);
+    ends.sort((p, q) => p.y - q.y);
+    const minGap = fsO + 2;
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < minGap) ends[k].y = ends[k - 1].y + minGap;
+    const over = ends[ends.length - 1].y - (L.yBase + 4);
+    if (over > 0) ends.forEach((e) => (e.y -= over));
+    parts.push(`<g font-family="${MONO}" font-size="${fsO}">`);
+    for (const e of ends)
+      parts.push(`<text x="${f(L.x1 + 6)}" y="${f(e.y + fsO / 3)}" fill="${e.fill}"${e.bold ? ' font-weight="700"' : ''}>${esc(e.label)}</text>`);
+    parts.push(`</g>`);
+  }
+
   // Lines: second series first so the lead series sits on top.
   parts.push(
     `<polyline points="${pts(v.b)}" fill="none" stroke="${C.second}" stroke-width="2.5" stroke-dasharray="${L.mobile ? '6 4' : '7 5'}"/>`,
     `<polyline points="${pts(v.a)}" fill="none" stroke="${C.accent}" stroke-width="3"/>`,
   );
+
+  // Exact Census years: ringed markers on every line.
+  for (const i of v.census ?? []) {
+    if (i < 0 || i >= n) continue;
+    const cx = f(xAt(L, i, n));
+    for (const o of vis) parts.push(`<circle cx="${cx}" cy="${f(yAt(L, v, o.values[i]))}" r="${L.mobile ? 2.5 : 3}" fill="${C.panel}" stroke="${o.color ?? C.axis}" stroke-width="1.5"/>`);
+    parts.push(
+      `<circle cx="${cx}" cy="${f(yAt(L, v, v.b[i]))}" r="${L.mobile ? 3.5 : 4.5}" fill="${C.panel}" stroke="${C.second}" stroke-width="2"/>`,
+      `<circle cx="${cx}" cy="${f(yAt(L, v, v.a[i]))}" r="${L.mobile ? 4 : 5}" fill="${C.panel}" stroke="${C.accent}" stroke-width="2.5"/>`,
+    );
+  }
 
   if (sel !== null) {
     const sx = xAt(L, sel, n);
@@ -201,28 +256,86 @@ export function lineSvg(L: Layout, c: ChartData, v: LineView, sel: number | null
 }
 
 /** Inner markup of a ranked horizontal bar chart (largest in orange). Bars start at zero. */
-export function hbarsSvg(L: { w: number; mobile: boolean }, bars: { label: string; value: number }[], unit: string) {
-  const max = Math.max(...bars.map((b) => b.value), 0) || 1;
-  const top = bars.reduce((m, b, i) => (b.value > bars[m].value ? i : m), 0);
+export function hbarsSvg(L: { w: number; mobile: boolean }, bars: { label: string; value: number }[], unit: string, highlight?: string) {
+  // Bars grow from a zero line; negative values extend left of it.
+  const max = Math.max(...bars.map((b) => b.value), 0);
+  const min = Math.min(...bars.map((b) => b.value), 0);
+  const span = max - min || 1;
+  const top = highlight != null ? bars.findIndex((b) => b.label === highlight) : bars.reduce((m, b, i) => (b.value > bars[m].value ? i : m), 0);
   const fs = L.mobile ? 12 : 13;
   const longest = Math.max(...bars.map((b) => b.label.length));
   const lx = Math.max(44, longest * fs * 0.62 + 12);
   const valW = 70;
+  const negW = min < 0 ? 56 : 0; // room for a value label left of a negative bar
   const bh = L.mobile ? 22 : 24;
   const gap = L.mobile ? 14 : 26;
-  const maxW = L.w - lx - valW;
+  const plotW = L.w - lx - valW - negW;
+  const x0 = lx + negW + (-min / span) * plotW;
   const parts: string[] = [];
+  if (min < 0) parts.push(`<line x1="${f(x0)}" y1="0" x2="${f(x0)}" y2="${8 + bars.length * (bh + gap) - gap + 8}" stroke="${C.axis}"/>`);
   bars.forEach((b, i) => {
     const y = 8 + i * (bh + gap);
-    const w = Math.max(0, (b.value / max) * maxW);
+    const w = (Math.abs(b.value) / span) * plotW;
+    const x = b.value >= 0 ? x0 : x0 - w;
     const value = `${b.value > 0 && unit.includes('pt') ? '+' : ''}${fmt(b.value)}${unit}`;
+    const tx = b.value >= 0 ? x0 + w + 6 : x - 6;
     parts.push(
-      `<text x="0" y="${y + bh / 2 + fs / 3}" font-family="${MONO}" font-size="${fs}" fill="${C.text2}">${esc(b.label)}</text>`,
-      `<rect x="${f(lx)}" y="${y}" width="${f(w)}" height="${bh}" rx="3" fill="${i === top ? C.accent : C.axis}"/>`,
-      `<text x="${f(lx + w + 6)}" y="${y + bh / 2 + fs / 3}" font-family="${MONO}" font-size="${fs}" fill="${C.text}">${esc(value)}</text>`,
+      `<text x="0" y="${y + bh / 2 + fs / 3}" font-family="${MONO}" font-size="${fs}" fill="${i === top && highlight != null ? C.accent : C.text2}"${i === top && highlight != null ? ' font-weight="700"' : ''}>${esc(b.label)}</text>`,
+      `<rect x="${f(x)}" y="${y}" width="${f(w)}" height="${bh}" rx="3" fill="${i === top ? C.accent : C.axis}"/>`,
+      `<text x="${f(tx)}" y="${y + bh / 2 + fs / 3}" text-anchor="${b.value >= 0 ? 'start' : 'end'}" font-family="${MONO}" font-size="${fs}" fill="${C.text}">${esc(value)}</text>`,
     );
   });
   const h = 8 + bars.length * (bh + gap) - gap + 8;
+  return { h, inner: parts.join('') };
+}
+
+/**
+ * Inner markup of a paired horizontal bar chart: two values per row (orange = first series,
+ * light blue = second), from a shared zero line. `highlight` names the row to emphasise.
+ */
+export function pairsSvg(
+  L: { w: number; mobile: boolean },
+  rows: { label: string; value: number; value2?: number }[],
+  unit: string,
+  highlight?: string,
+) {
+  const vals = rows.flatMap((r) => [r.value, r.value2 ?? 0]);
+  const max = Math.max(...vals, 0);
+  const min = Math.min(...vals, 0);
+  const span = max - min || 1;
+  const fs = L.mobile ? 11 : 13;
+  const longest = Math.max(...rows.map((r) => r.label.length));
+  const lx = Math.max(44, longest * fs * 0.62 + 14);
+  const valW = L.mobile ? 48 : 60;
+  const negW = min < 0 ? (L.mobile ? 40 : 48) : 0;
+  const bh = L.mobile ? 11 : 14;
+  const inner = 3;
+  const gap = L.mobile ? 14 : 20;
+  const rowH = bh * 2 + inner;
+  const plotW = L.w - lx - valW - negW;
+  const x0 = lx + negW + (-min / span) * plotW;
+  const h = 8 + rows.length * (rowH + gap) - gap + 8;
+  const parts: string[] = [`<line x1="${f(x0)}" y1="2" x2="${f(x0)}" y2="${h - 2}" stroke="${C.axis}"/>`];
+  const bar = (v: number, y: number, fill: string, bold: boolean) => {
+    const w = (Math.abs(v) / span) * plotW;
+    const x = v >= 0 ? x0 : x0 - w;
+    const tx = v >= 0 ? x0 + w + 5 : x - 5;
+    const label = `${v > 0 ? '+' : ''}${fmt(v)}${unit}`;
+    return (
+      `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(w, 1.5))}" height="${bh}" rx="2" fill="${fill}"/>` +
+      `<text x="${f(tx)}" y="${f(y + bh / 2 + (fs - 2) / 3)}" text-anchor="${v >= 0 ? 'start' : 'end'}" font-family="${MONO}" font-size="${fs - 2}" fill="${C.text}"${bold ? ' font-weight="700"' : ''}>${esc(label)}</text>`
+    );
+  };
+  rows.forEach((r, i) => {
+    const y = 8 + i * (rowH + gap);
+    const hot = r.label === highlight;
+    if (hot) parts.push(`<rect x="0" y="${f(y - gap / 2 + 2)}" width="${L.w}" height="${f(rowH + gap - 4)}" rx="6" fill="${C.accent}" fill-opacity="0.08"/>`);
+    parts.push(
+      `<text x="${hot ? 8 : 0}" y="${f(y + rowH / 2 + fs / 3)}" font-family="${MONO}" font-size="${fs}" fill="${hot ? C.accent : C.text2}"${hot ? ' font-weight="700"' : ''}>${esc(r.label)}</text>`,
+      bar(r.value, y, C.accent, hot),
+    );
+    if (r.value2 != null) parts.push(bar(r.value2, y + bh + inner, C.second, hot));
+  });
   return { h, inner: parts.join('') };
 }
 

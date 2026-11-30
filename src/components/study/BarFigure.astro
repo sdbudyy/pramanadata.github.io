@@ -1,7 +1,7 @@
 ---
 // Fig. 2, 3…: small static bar charts. Drawn twice (desktop and phone sizes)
 // so labels stay readable; CSS shows the right one. Bars always start at zero.
-import { hbarsSvg, vbarsSvg } from '../../lib/chart';
+import { hbarsSvg, vbarsSvg, pairsSvg } from '../../lib/chart';
 import type { Study } from '../../lib/studies';
 
 interface Props {
@@ -11,20 +11,33 @@ interface Props {
 const { fig, n } = Astro.props;
 
 const draw = (mobile: boolean) => {
-  const w = mobile ? 320 : 480;
+  const w = mobile ? 320 : fig.wide ? 960 : 480;
   const r =
-    fig.type === 'hbars'
-      ? hbarsSvg({ w, mobile }, fig.bars, fig.unit)
-      : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine);
+    fig.type === 'pairs'
+      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+      : fig.type === 'hbars'
+        ? hbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+        : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine);
   return { w, ...r };
 };
 const d = draw(false);
 const m = draw(true);
-const label = `${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig.unit}`).join(', ')}.`;
+const label =
+  fig.type === 'pairs' && fig.series
+    ? `${fig.caption}: ${fig.bars.map((b) => `${b.label}: ${fig.series![0]} ${b.value}${fig.unit}, ${fig.series![1]} ${b.value2}${fig.unit}`).join('; ')}.`
+    : `${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig.unit}`).join(', ')}.`;
 ---
 
-<figure class="fig">
+<figure class:list={['fig', { wide: fig.wide }]}>
   <figcaption>Fig. {n} — {fig.caption}</figcaption>
+  {
+    fig.type === 'pairs' && fig.series && (
+      <p class="legend">
+        <span class="k a" />{fig.series[0]}
+        <span class="k b" />{fig.series[1]}
+      </p>
+    )
+  }
   <svg class="d" role="img" aria-label={label} viewBox={`0 0 ${d.w} ${d.h}`} set:html={d.inner} />
   <svg class="m" role="img" aria-label={label} viewBox={`0 0 ${m.w} ${m.h}`} set:html={m.inner} />
   <p class="src">{fig.source}</p>
@@ -43,8 +56,35 @@ const label = `${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig
     flex-direction: column;
     gap: 12px;
   }
+  /* full-width figure */
+  .fig.wide {
+    flex-basis: 100%;
+  }
   figcaption {
     font-weight: 600;
+  }
+  .legend {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .k {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: -8px;
+  }
+  .k.a {
+    background: var(--accent);
+  }
+  .k.b {
+    background: var(--info);
   }
   svg {
     width: 100%;

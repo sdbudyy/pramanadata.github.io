@@ -12,9 +12,11 @@ export const CRITERIA: { key: keyof Scores; label: string }[] = [
   { key: 'independence', label: 'Independence' },
 ];
 
-/** All studies, newest first (ties broken by study number). */
+/** All studies, newest first (ties broken by study number).
+ *  Placeholder (sample-data) studies show in `npm run dev` for layout testing,
+ *  but are left out of the production build, so they never go live. */
 export async function allStudies() {
-  const list = await getCollection('studies');
+  const list = (await getCollection('studies')).filter((s) => !(import.meta.env.PROD && s.data.placeholder));
   return list.sort(
     (a, b) => b.data.published.getTime() - a.data.published.getTime() || b.data.number - a.data.number,
   );

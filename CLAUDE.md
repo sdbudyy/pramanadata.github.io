@@ -62,10 +62,14 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
 - **Studies** — index of all studies (to design), and the study page template (mockups: `StudyPage`,
   `StudyExplorer`, mobile: `StudyMobile`, `StudyFromX`). Study page sections, in order: breadcrumb and
   meta → title → one-sentence answer → headline numbers → main chart with view tabs → What I found →
-  What this doesn't show → more figures → Method (datasets, steps, assumptions) → Source check (1–5 on
-  authority, method published, recency, fit to question, independence; ≥4.0 high confidence, 3.0–3.9 use
-  with care, <3.0 weak) → Files (clean CSV, notebook, code) → Share and discuss (private comment box +
-  Discuss on X) with revision log → Related studies → citation.
+  What this doesn't show → more figures → Source check (1–5 on authority, method published, recency, fit
+  to question, independence; ≥4.0 high confidence, 3.0–3.9 use with care, <3.0 weak) → Method (steps and
+  assumptions first, then datasets) → Files (clean CSV, notebook, code) → Share and discuss (private
+  comment box + Discuss on X) with revision log → Related studies → citation. A dismissible "Post on X"
+  prompt appears once per visit after the reader passes What I found (`ShareNudge.astro`).
+- **Chart colour rules (decided 2026-11-29):** orange is reserved for the study's subject (e.g. Calgary)
+  in every chart; the comparison is light blue; other places are grey. Exact Census years are ringed
+  markers; other years are survey estimates. Timeline charts shade eras such as COVID (`periods`).
 - **Builds** — engineering projects, each with a running progress log (to design).
 - **Learn** — "Same numbers. Two stories." Seven interactive lessons with progress tracking and
   confetti on completion: four tricks, two newsrooms, average vs median, correlation isn't causation,

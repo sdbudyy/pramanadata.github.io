@@ -20,6 +20,10 @@ const FONTS = [
 
 const C = { bg: '#10282B', panel: '#0C2124', line: '#24474A', axis: '#4A7176', text: '#ECE6D6', text2: '#B3C2BB', text3: '#8FA6A0', accent: '#FF7A3D', second: '#9CD3F0', warn: '#FFB08A' };
 
+// The card fonts are the Latin subset, which has no arrows; swap them for words
+// so they don't render as empty boxes.
+const fit = (t: string) => t.replace(/\s*→\s*/g, ' to ').replace(/\s*←\s*/g, ' from ');
+
 type Node = { type: string; props: Record<string, unknown> & { style?: Record<string, unknown>; children?: unknown } };
 const h = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Node => ({
   type,
@@ -97,12 +101,12 @@ export async function studyOgPng(study: Study, host: string) {
       // Fixed sizes: 1200×630 minus border, padding, top bar and footer.
       h('div', { display: 'flex', width: 1088, height: 436, gap: 44, marginTop: 24 }, [
         h('div', { display: 'flex', flexDirection: 'column', width: line ? 1088 - 44 - CW : 1088, height: '100%', gap: 14 }, [
-          h('div', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: d.title.length > 40 ? 40 : 46, lineHeight: 1.12, letterSpacing: -1 }, d.title),
-          h('div', { fontSize: 20, lineHeight: 1.4, color: C.text2, display: 'block', lineClamp: 3 }, d.answer),
+          h('div', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: d.title.length > 40 ? 40 : 46, lineHeight: 1.12, letterSpacing: -1 }, fit(d.title)),
+          h('div', { fontSize: 20, lineHeight: 1.4, color: C.text2, display: 'block', lineClamp: 3 }, fit(d.answer)),
           h('div', { display: 'flex', flexDirection: 'column', marginTop: 'auto' }, [
             h('span', { fontFamily: 'Plex Mono', fontSize: 16, color: C.accent }, lead.label.toUpperCase()),
             h('span', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: 54, lineHeight: 1.05, color: C.accent }, lead.value),
-            h('span', { fontSize: 17, color: C.text2 }, lead.note),
+            h('span', { fontSize: 17, color: C.text2 }, fit(lead.note)),
           ]),
         ]),
         right,

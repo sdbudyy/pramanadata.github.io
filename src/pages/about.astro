@@ -7,7 +7,7 @@
 // personal details Shaurya has not written yet are visibly labelled.
 import Base from '../layouts/Base.astro';
 import MessageDialog from '../components/MessageDialog.astro';
-import { allStudies } from '../lib/studies';
+import { allStudies, overall, CRITERIA } from '../lib/studies';
 import { SITE } from '../site.config';
 import { url } from '../lib/url';
 
@@ -18,8 +18,10 @@ const counters = [
   { label: 'datasets rated', value: real.reduce((n, s) => n + s.data.sources.length, 0), color: 'var(--info)' },
   { label: 'corrections logged', value: real.reduce((n, s) => n + Math.max(0, s.data.revisions.length - 1), 0), color: 'var(--warn)' },
 ];
-const example = studies.find((s) => s.id === 'calgary-rent-vs-wages');
+const example = studies.find((s) => s.id === 'is-calgary-canadas-fastest-growing-tech-city');
 const exampleUrl = example ? url(`studies/${example.id}/`) : url('studies/');
+// Stop 3 shows the example study's first rated source, with its real scores.
+const exSource = example?.data.sources[0];
 
 const STOPS = [
   { short: 'question', title: 'Ask the question', body: 'I write the question, and my prediction, before touching any data, in words that don’t assume the answer.', check: 'The question and prediction are timestamped on the study page.', artefact: 'THE LOGGED QUESTION' },
@@ -30,7 +32,6 @@ const STOPS = [
   { short: 'test', title: 'Try to break it', body: 'Backtest against a naive baseline, test every start year, and deliberately try to build the opposite headline.', check: 'The report card shows passes and failures alike.', artefact: 'REPORT CARD' },
   { short: 'publish', title: 'Publish and correct', body: 'Chart, data, code and caveats go out together. Mistakes are fixed in public, with what changed and when.', check: 'The revision log on every study, and the corrections count below.', artefact: 'FILES + REVISION LOG' },
 ];
-const CRIT: [string, number][] = [['Authority', 5], ['Method published', 5], ['Recency', 4], ['Fit to question', 4], ['Independence', 5]];
 const RAW = [
   ['Calgary (CMA) ', '2020', '"1,210.00"', 'warn', '', 'warn'],
   ['Calgary', '2021', 'n/a', '', '', 'bad'],
@@ -101,7 +102,8 @@ const ROLES = [
         <p class="part">PART 1 · HOW THE DATA AND SIMULATIONS ARE MADE</p>
         <h2>Open the hood</h2>
         <p class="muted">
-          Pick a stop on the line. Each one shows the artefact it produces, using the <a href={exampleUrl}>rent-vs-wages study</a>{' '}as the example. That study is still a placeholder, so its values are samples.
+          Pick a stop on the line. Each one shows the artefact it produces. Stops 1, 2, 3 and 7 come from the
+          <a href={exampleUrl}>Calgary tech study</a>; stops 4, 5 and 6 are illustrative examples with sample values.
         </p>
       </div>
       <div class="tabs" role="tablist" aria-label="Pipeline stops">
@@ -123,12 +125,12 @@ const ROLES = [
               <div class="check"><span class="k warn">WHAT YOU CAN CHECK</span><span>{s.check}</span></div>
             </div>
             <div class="artefact">
-              <p class="k">ARTEFACT · {s.artefact}</p>
+              <p class="k">ARTEFACT · {s.artefact}{i >= 3 && i <= 5 && ' · ILLUSTRATIVE, SAMPLE VALUES'}</p>
               {i === 0 && (
                 <div class="stack">
-                  <p class="struck">“How bad has the rent crisis gotten?”</p>
-                  <p class="q">“Has Calgary rent outpaced wages since 2020?”</p>
-                  <div class="tags"><span>logged before any data</span><span>prediction: rent ahead (sample)</span></div>
+                  <p class="struck">“How big is Calgary’s tech boom?”</p>
+                  <p class="q">“{example?.data.title ?? 'Is Calgary Canada’s fastest-growing tech city?'}”</p>
+                  <div class="tags"><span>the crossed-out version assumes the answer</span><span>logged before any data</span></div>
                 </div>
               )}
               {i === 1 && (
@@ -136,15 +138,19 @@ const ROLES = [
                   {example?.data.datasets.map((d) => (
                     <div class="src"><span class="b">{d.name}</span><span class="m">{d.publisher} · {d.years} · {d.licence}</span></div>
                   ))}
-                  <p class="small muted">Also considered and rejected: listing-site asking rents (not a random sample).</p>
                 </div>
               )}
               {i === 2 && (
                 <div class="stack tight">
-                  <div class="score-row"><span class="b">Rental Market Survey</span><span class="score">4.6</span></div>
-                  {CRIT.map(([n, v]) => (
-                    <div class="crit"><span class="cn">{n}</span><span class="ct"><span style={`width:${v * 20}%`}></span></span><span class="cv">{v}</span></div>
-                  ))}
+                  {exSource && (
+                    <>
+                      <div class="score-row"><span class="b">{exSource.name}</span><span class="score">{overall(exSource.scores).toFixed(1)}</span></div>
+                      {CRITERIA.map((c) => (
+                        <div class="crit"><span class="cn">{c.label}</span><span class="ct"><span style={`width:${exSource.scores[c.key] * 20}%`}></span></span><span class="cv">{exSource.scores[c.key]}</span></div>
+                      ))}
+                      <p class="small muted">{exSource.note}</p>
+                    </>
+                  )}
                 </div>
               )}
               {i === 3 && (
@@ -178,7 +184,6 @@ const ROLES = [
                   <div><span class="muted">Holds for every start year 2015–22?</span><span class="mono">yes <span class="okc">✓</span></span></div>
                   <div><span class="muted">Tried to build the opposite headline</span><span class="mono">failed <span class="okc">✓</span></span></div>
                   <div><span class="muted">Overfit risk</span><span class="mono warnc">stated: high for sandbox</span></div>
-                  <p class="k">Sample values</p>
                 </div>
               )}
               {i === 6 && (

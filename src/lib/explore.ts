@@ -11,6 +11,7 @@ export type ExploreConfig = {
   bShort: string;
   aLabel: string;
   bLabel: string;
+  periods?: { from: number; to: number; label: string }[];
 };
 
 const sign = (v: number) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
@@ -39,7 +40,7 @@ export function explore(cfg: ExploreConfig, start: number) {
     // Label 100 (the start) only when it is not crowding the end labels.
     yTicks: [lo, ...((100 - lo) / (hi - lo) > 0.15 && (hi - 100) / (hi - lo) > 0.15 ? [100] : []), hi],
   };
-  const chart: ChartData = { years, aShort: cfg.aShort, bShort: cfg.bShort };
+  const chart: ChartData = { years, aShort: cfg.aShort, bShort: cfg.bShort, periods: cfg.periods };
 
   return {
     view,

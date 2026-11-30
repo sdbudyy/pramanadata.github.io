@@ -6,9 +6,9 @@ export type Build = CollectionEntry<'builds'>;
 export const STAGES = ['idea', 'build', 'test', 'result'] as const;
 export const STAGE_LABEL = { idea: 'Idea', build: 'Build', test: 'Test', result: 'Result' } as const;
 
-/** All builds, most recently updated first. */
+/** All builds, most recently updated first. Placeholders show in dev only, like studies. */
 export async function allBuilds() {
-  const list = await getCollection('builds');
+  const list = (await getCollection('builds')).filter((b) => !(import.meta.env.PROD && b.data.placeholder));
   return list.sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
 }
 

@@ -4,7 +4,7 @@
 // Builds · Learn · Sandbox · About, and every Subscribe/digest call to action
 // is Follow on X (there is no newsletter).
 import Base from '../layouts/Base.astro';
-import { HERO_D, HERO_M, heroSvg, hbarsSvg, vbarsSvg, lineLabel, type LineView } from '../lib/chart';
+import { HERO_D, HERO_M, heroSvg, hbarsSvg, vbarsSvg, pairsSvg, lineLabel, type LineView } from '../lib/chart';
 import { allStudies, studyNo, fmtDate, keyNumber, topicTone } from '../lib/studies';
 import { allBuilds, notebook, STAGES, STAGE_LABEL } from '../lib/builds';
 import { SITE } from '../site.config';
@@ -28,12 +28,22 @@ const topics = [...new Set(studies.map((s) => s.data.topic))];
 const fig = featured.data.figures[0];
 const drawFig = (w: number, mobile: boolean) =>
   fig
-    ? fig.type === 'hbars'
-      ? hbarsSvg({ w, mobile }, fig.bars, fig.unit)
-      : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine)
+    ? fig.type === 'pairs'
+      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+      : fig.type === 'hbars'
+        ? hbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+        : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine)
     : null;
-const figSvg = drawFig(600, false);
+// Draw at the card's real inner width so text stays full size: the card spans
+// the whole row when there are no side cards (one study), else about two thirds.
+const figW = side.length ? 700 : 1096;
+const figSvg = drawFig(figW, false);
 const figSvgM = drawFig(320, true);
+const figLabel = fig
+  ? fig.type === 'pairs' && fig.series
+    ? `${fig.caption}: ${fig.bars.map((b) => `${b.label}: ${fig.series![0]} ${b.value}${fig.unit}, ${fig.series![1]} ${b.value2}${fig.unit}`).join('; ')}`
+    : `${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig.unit}`).join(', ')}`
+  : '';
 const anyPlaceholder = studies.some((s) => s.data.placeholder);
 const studyUrl = (id: string) => url(`studies/${id}/`);
 ---
@@ -117,17 +127,23 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
         {
           figSvg && figSvgM && fig && (
             <>
+              {fig.type === 'pairs' && fig.series && (
+                <p class="fig-key">
+                  <span class="k a" />{fig.series[0]}
+                  <span class="k b" />{fig.series[1]}
+                </p>
+              )}
               <svg
                 class="d"
                 role="img"
-                aria-label={`${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig.unit}`).join(', ')}`}
-                viewBox={`0 0 600 ${figSvg.h}`}
+                aria-label={figLabel}
+                viewBox={`0 0 ${figW} ${figSvg.h}`}
                 set:html={figSvg.inner}
               />
               <svg
                 class="m"
                 role="img"
-                aria-label={`${fig.caption}: ${fig.bars.map((b) => `${b.label} ${b.value}${fig.unit}`).join(', ')}`}
+                aria-label={figLabel}
                 viewBox={`0 0 320 ${figSvgM.h}`}
                 set:html={figSvgM.inner}
               />
@@ -164,6 +180,12 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
         <h2>Now building</h2>
         <p class="muted">Longer projects, and how far along each one is.</p>
       </div>
+      {builds.length === 0 && (
+        <p class="no-builds">
+          The first build log starts soon: an engineering project with every step, failure and fix written down.{' '}
+          <a href={SITE.xUrl} rel="me noopener" target="_blank">Follow on X</a> to see it when it lands.
+        </p>
+      )}
       {
         builds.map((b) => {
           const reached = STAGES.indexOf(b.data.stage);
@@ -492,6 +514,29 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
   .card[hidden] {
     display: none;
   }
+  .fig-key {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .fig-key .k {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: -8px;
+  }
+  .fig-key .k.a {
+    background: var(--accent);
+  }
+  .fig-key .k.b {
+    background: var(--info);
+  }
   .feat {
     flex: 2 1 560px;
     min-width: 0;
@@ -506,7 +551,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
   .feat svg {
     width: 100%;
     height: auto;
-    max-height: 200px;
     display: block;
   }
   .feat svg.m {
@@ -570,6 +614,13 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
   }
 
   /* Builds */
+  .no-builds {
+    border: 1px dashed var(--line-control);
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: var(--text-2);
+    max-width: 760px;
+  }
   .build {
     text-decoration: none;
     color: var(--text);
@@ -867,7 +918,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     }
     .feat svg.m {
       display: block;
-      max-height: none;
     }
     .small {
       padding: 16px;

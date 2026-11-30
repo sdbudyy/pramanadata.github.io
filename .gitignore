@@ -5,3 +5,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Local run logs from research scripts (contain local file paths)
+research/**/pull_log.txt
+research/**/build_log.txt
