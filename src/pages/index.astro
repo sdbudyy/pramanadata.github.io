@@ -34,7 +34,10 @@ const drawFig = (w: number, mobile: boolean) =>
         ? hbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
         : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine)
     : null;
-const figSvg = drawFig(600, false);
+// Draw at the card's real inner width so text stays full size: the card spans
+// the whole row when there are no side cards (one study), else about two thirds.
+const figW = side.length ? 700 : 1096;
+const figSvg = drawFig(figW, false);
 const figSvgM = drawFig(320, true);
 const figLabel = fig
   ? fig.type === 'pairs' && fig.series
@@ -134,7 +137,7 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
                 class="d"
                 role="img"
                 aria-label={figLabel}
-                viewBox={`0 0 600 ${figSvg.h}`}
+                viewBox={`0 0 ${figW} ${figSvg.h}`}
                 set:html={figSvg.inner}
               />
               <svg
@@ -548,7 +551,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
   .feat svg {
     width: 100%;
     height: auto;
-    max-height: 200px;
     display: block;
   }
   .feat svg.m {
@@ -916,7 +918,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     }
     .feat svg.m {
       display: block;
-      max-height: none;
     }
     .small {
       padding: 16px;
