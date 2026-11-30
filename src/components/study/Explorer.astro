@@ -12,13 +12,13 @@ interface Props {
 const { study } = Astro.props;
 const ex = study.data.explorer!;
 const c = study.data.chart;
-const cfg = { ...ex, aShort: c.aShort, bShort: c.bShort, aLabel: c.aLabel, bLabel: c.bLabel };
+const cfg = { ...ex, aShort: c.aShort, bShort: c.bShort, aLabel: c.aLabel, bLabel: c.bLabel, periods: c.periods };
 const r = explore(cfg, ex.studyStart);
 const end = ex.years[ex.years.length - 1];
 const EXD = { ...DESKTOP, h: 300, x0: 60, x1: 1080, yTop: 40, yBase: 260, yearY: 282, tickX: 50 };
 ---
 
-<section class="explorer" aria-labelledby="explorer-title" data-explorer={JSON.stringify(cfg)} data-end={end}>
+<section id="explore" class="explorer" aria-labelledby="explorer-title" data-explorer={JSON.stringify(cfg)} data-end={end}>
   <div class="head">
     <div class="titles">
       <p class="kicker">EXPLORE THE DATA</p>
@@ -89,7 +89,7 @@ const EXD = { ...DESKTOP, h: 300, x0: 60, x1: 1080, yTop: 40, yBase: 260, yearY:
         <span><span class="key-a">━━</span> {c.aLabel} (index, <span data-f="start">{ex.studyStart}</span> = 100)</span>
         <span><span class="key-b">╌╌</span> {c.bLabel} (index, <span data-f="start">{ex.studyStart}</span> = 100)</span>
       </span>
-      <span class="mono-note">Axis starts at <span data-f="ymin">{r.view.yMin}</span>, not zero. Share this view: <a data-f="share" href={`?start=${ex.studyStart}`}>?start={ex.studyStart}</a></span>
+      <span class="mono-note">Axis starts at <span data-f="ymin">{r.view.yMin}</span>, not zero. <button type="button" class="copy" data-f="share" data-start={ex.studyStart}>Copy link to this view</button></span>
     </figcaption>
   </figure>
 
@@ -135,10 +135,10 @@ const EXD = { ...DESKTOP, h: 300, x0: 60, x1: 1080, yTop: 40, yBase: 260, yearY:
       svgD.setAttribute('aria-label', r.label);
       svgM.setAttribute('aria-label', r.label);
       changed.hidden = start === cfg.studyStart;
-      const share = all('share')[0] as HTMLAnchorElement | undefined;
+      const share = all('share')[0] as HTMLButtonElement | undefined;
       if (share) {
-        share.href = `?start=${start}`;
-        share.textContent = `?start=${start}`;
+        share.dataset.start = String(start);
+        share.textContent = 'Copy link to this view';
       }
       if (push) {
         const u = new URL(location.href);
@@ -147,6 +147,34 @@ const EXD = { ...DESKTOP, h: 300, x0: 60, x1: 1080, yTop: 40, yBase: 260, yearY:
         history.replaceState(null, '', u);
       }
     };
+
+    // Copy a full, shareable link that reopens the explorer at the chosen start year.
+    const shareBtn = all('share')[0] as HTMLButtonElement | undefined;
+    shareBtn?.addEventListener('click', async () => {
+      const start = Number(shareBtn.dataset.start);
+      const u = new URL(location.href);
+      u.search = '';
+      if (start !== cfg.studyStart) u.searchParams.set('start', String(start));
+      u.hash = 'explore';
+      const link = u.toString();
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(link);
+        ok = true;
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = link;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.append(t);
+        t.select();
+        try { ok = document.execCommand('copy'); } catch { ok = false; }
+        t.remove();
+      }
+      shareBtn.textContent = ok ? 'Link copied ✓' : link;
+      window.setTimeout(() => (shareBtn.textContent = 'Copy link to this view'), 2500);
+    });
 
     input.addEventListener('input', () => update(Number(input.value)));
     chips.forEach((b) => b.addEventListener('click', () => update(Number(b.dataset.year))));
@@ -158,7 +186,21 @@ const EXD = { ...DESKTOP, h: 300, x0: 60, x1: 1080, yTop: 40, yBase: 260, yearY:
 </script>
 
 <style>
+  .copy {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .copy:hover {
+    color: var(--link-hover);
+  }
   .explorer {
+    scroll-margin-top: 80px;
     background: var(--bg-alt);
     border: 1px solid var(--line);
     border-radius: 16px;

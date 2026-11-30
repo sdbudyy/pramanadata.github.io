@@ -7,6 +7,8 @@ import BarFigure from '../../components/study/BarFigure.astro';
 import SourceCard from '../../components/study/SourceCard.astro';
 import Explorer from '../../components/study/Explorer.astro';
 import CommentBox from '../../components/CommentBox.astro';
+import ShareNudge from '../../components/study/ShareNudge.astro';
+import CanadaMap from '../../components/study/CanadaMap.astro';
 import { allStudies, studyNo, fmtDate, related, citation, keyNumber, topicTone, type Study } from '../../lib/studies';
 import { SITE } from '../../site.config';
 import { url } from '../../lib/url';
@@ -34,7 +36,7 @@ const figStart = 2; // Fig. 1 is the main chart
   title={d.title}
   description={d.answer}
   ogImage={`studies/${study.id}/og.png`}
-  ogAlt={`${d.title} ${d.tiles[0]?.label}: ${d.tiles[0]?.value}.${d.placeholder ? ' Sample data.' : ''} Chart of ${d.chart.aLabel.toLowerCase()} and ${d.chart.bLabel.toLowerCase()}, ${d.chart.years[0]}–${d.chart.years[d.chart.years.length - 1]}.`}
+  ogAlt={`${d.title} ${d.tiles[0]?.label}: ${d.tiles[0]?.value}.${d.placeholder ? ' Sample data.' : ''} Chart of ${d.chart.aLabel} and ${d.chart.bLabel}, ${d.chart.years[0]}–${d.chart.years[d.chart.years.length - 1]}.`}
   ogType="article"
   noindex={d.placeholder}
   progress
@@ -53,7 +55,16 @@ const figStart = 2; // Fig. 1 is the main chart
         {d.placeholder && <span class="sample">SAMPLE DATA</span>}
       </div>
       <h1>{d.title}</h1>
-      <p class="answer">{d.answer}</p>
+      {
+        d.bottomLine ? (
+          <div class="bottom-line">
+            <p class="bl-k">BOTTOM LINE</p>
+            <p class="bl-t">{d.bottomLine}</p>
+          </div>
+        ) : (
+          <p class="answer">{d.answer}</p>
+        )
+      }
       {
         d.placeholder && (
           <p class="placeholder-note">
@@ -87,7 +98,7 @@ const figStart = 2; // Fig. 1 is the main chart
 
     <section class="row found">
       <div class="panel-p findings" data-rise>
-        <h2>What I found</h2>
+        <h2>What I Found</h2>
         <ol>
           {d.findings.map((f, i) => <li><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{f}</span></li>)}
         </ol>
@@ -106,10 +117,58 @@ const figStart = 2; // Fig. 1 is the main chart
       )
     }
 
+    {d.map && <CanadaMap map={d.map} n={figStart + d.figures.length} />}
+
     {d.explorer && <Explorer study={study} />}
+
+    {
+      d.supplement && (
+        <section id="money" class="panel-p supp" data-rise>
+          <p class="supp-k">{d.supplement.kicker}</p>
+          <h2>{d.supplement.title}</h2>
+          <div class="disc" role="note">
+            <p class="disc-k">READ WITH CARE</p>
+            <p>{d.supplement.disclaimer}</p>
+          </div>
+          {d.supplement.text && <p class="supp-t">{d.supplement.text}</p>}
+          <div class="row figs">
+            {d.supplement.figures.map((fig, i) => (
+              <BarFigure fig={fig} n={figStart + d.figures.length + (d.map ? 1 : 0) + i} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section id="sources" class="panel-p sources" data-reveal data-rise>
+      <div class="src-head">
+        <div>
+          <h2>Source Check</h2>
+          <p class="muted">How much to trust each dataset.<span class="d-only"> Five criteria, scored 1–5.</span></p>
+        </div>
+        <a href="#rubric" class="d-only">How I rate sources →</a>
+      </div>
+      <div class="src-cards">
+        {d.sources.map((s, i) => <SourceCard source={s} index={i} />)}
+      </div>
+      <p id="rubric" class="rubric">
+        Average of five scores: authority, method published, recency, fit to the question, independence.
+        ≥4.0 high confidence · 3.0–3.9 use with care · &lt;3.0 weak, flagged in the findings.
+      </p>
+    </section>
 
     <section id="method" class="panel-p method" data-rise>
       <h2>Method</h2>
+      <div class="cols">
+        <details class="collapse" open>
+          <summary><h3>Steps</h3><span class="pm" aria-hidden="true"></span></summary>
+          <ol>{d.steps.map((s) => <li>{s}</li>)}</ol>
+        </details>
+        <details class="collapse">
+          <summary><h3>Assumptions and Limits</h3><span class="pm" aria-hidden="true"></span></summary>
+          <ul>{d.assumptions.map((s) => <li>{s}</li>)}</ul>
+        </details>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -141,33 +200,6 @@ const figStart = 2; // Fig. 1 is the main chart
           ))
         }
       </div>
-      <div class="cols">
-        <details class="collapse" open>
-          <summary><h3>Steps</h3><span class="pm" aria-hidden="true"></span></summary>
-          <ol>{d.steps.map((s) => <li>{s}</li>)}</ol>
-        </details>
-        <details class="collapse">
-          <summary><h3>Assumptions and limits</h3><span class="pm" aria-hidden="true"></span></summary>
-          <ul>{d.assumptions.map((s) => <li>{s}</li>)}</ul>
-        </details>
-      </div>
-    </section>
-
-    <section id="sources" class="panel-p sources" data-reveal data-rise>
-      <div class="src-head">
-        <div>
-          <h2>Source check</h2>
-          <p class="muted">How much to trust each dataset.<span class="d-only"> Five criteria, scored 1–5.</span></p>
-        </div>
-        <a href="#rubric" class="d-only">How I rate sources →</a>
-      </div>
-      <div class="src-cards">
-        {d.sources.map((s, i) => <SourceCard source={s} index={i} />)}
-      </div>
-      <p id="rubric" class="rubric">
-        Average of five scores: authority, method published, recency, fit to the question, independence.
-        ≥4.0 high confidence · 3.0–3.9 use with care · &lt;3.0 weak, flagged in the findings.
-      </p>
     </section>
 
     <div class="row two">
@@ -192,7 +224,7 @@ const figStart = 2; // Fig. 1 is the main chart
         }
       </section>
       <section id="share" class="panel-s" data-rise>
-        <h2>Share and discuss</h2>
+        <h2>Share and Discuss</h2>
         <p class="muted">Disagree with the method? Tell me. Corrections are logged below.</p>
         <a class="btn btn-primary discuss" href={discussUrl} rel="noopener" target="_blank">Discuss on X</a>
         <h3 class="rev-h">REVISIONS</h3>
@@ -207,7 +239,7 @@ const figStart = 2; // Fig. 1 is the main chart
     {
       rel.length > 0 && (
         <section class="related">
-          <h2>Related studies</h2>
+          <h2>Related Studies</h2>
           <div class="rel-row">
             {rel.map((s) => (
               <a class="rel" href={url(`studies/${s.id}/`)}>
@@ -226,7 +258,7 @@ const figStart = 2; // Fig. 1 is the main chart
   <section class="follow-sec">
     <div class="wrap follow-in">
       <div class="f-text">
-        <h2>Get the next study first</h2>
+        <h2>Get the Next Study First</h2>
         <p class="muted">New studies go out on X first, with the chart and a link back here.</p>
       </div>
       <a class="btn btn-primary" href={SITE.xUrl} rel="me noopener" target="_blank">Follow @{SITE.xHandle} on X</a>
@@ -236,6 +268,8 @@ const figStart = 2; // Fig. 1 is the main chart
   <div class="cite-row">
     <p class="wrap cite"><span class="muted-3">Cite:</span> {citation(study, pageUrl)}</p>
   </div>
+
+  <ShareNudge shareUrl={shareUrl} preview={d.shareText ?? d.title} />
 </Base>
 
 <script is:inline>
@@ -314,6 +348,36 @@ const figStart = 2; // Fig. 1 is the main chart
     line-height: 1.1;
     letter-spacing: -0.03em;
     max-width: 980px;
+  }
+  .bottom-line {
+    max-width: 780px;
+    margin-top: 4px;
+    padding: 16px 20px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+  }
+  .bl-k {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  .bl-t {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  @media (max-width: 760px) {
+    .bottom-line {
+      padding: 14px 16px;
+    }
+    .bl-t {
+      font-size: 16px;
+    }
   }
   .answer {
     font-size: 20px;
@@ -416,6 +480,42 @@ const figStart = 2; // Fig. 1 is the main chart
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+  }
+  .supp {
+    gap: 16px;
+  }
+  .supp-k {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+  .supp h2 {
+    margin: 0;
+  }
+  .disc {
+    padding: 14px 18px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .disc p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .disc .disc-k {
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--warn);
+  }
+  .supp-t {
+    margin: 0;
+    color: var(--text-2);
   }
   .panel-p {
     background: var(--bg-alt);

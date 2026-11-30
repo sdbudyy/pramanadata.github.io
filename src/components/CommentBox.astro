@@ -9,7 +9,7 @@ interface Props {
   topic?: string; // e.g. the study title, so the email says what it's about
   heading?: string;
 }
-const { topic = 'General', heading = 'Tell me what I got wrong' } = Astro.props;
+const { topic = 'General', heading = 'Tell Me What I Got Wrong' } = Astro.props;
 const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 const enabled = key.length > 0;
 const id = `cb-${Math.random().toString(36).slice(2, 8)}`;

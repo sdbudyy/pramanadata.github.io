@@ -17,7 +17,7 @@ const mSel = ann ? ann.index : chart.years.length - 1;
 const draw = (mobile: boolean) => {
   const L = mobile ? MOBILE : DESKTOP;
   if (first.type === 'line') return { w: L.w, h: L.h, inner: lineSvg(L, chart, first, mobile ? mSel : null) };
-  const b = hbarsSvg({ w: mobile ? 320 : 1100, mobile }, first.bars, first.unit);
+  const b = hbarsSvg({ w: mobile ? 320 : 1100, mobile }, first.bars, first.unit, first.highlight);
   return { w: mobile ? 320 : 1100, h: b.h, inner: b.inner };
 };
 const d = draw(false);
@@ -72,6 +72,20 @@ const lineNote = (i: number) =>
     <div class="legend" hidden={first.type !== 'line'}>
       <span><span class="key-a">━━</span> <span class="long">{chart.aLabel}</span><span class="short">{chart.aShort}</span></span>
       <span><span class="key-b">╌╌</span> <span class="long">{chart.bLabel}</span><span class="short">{chart.bShort}</span></span>
+      {
+        first.type === 'line' && first.others?.length && (
+          <span class="compare" role="group" aria-label="Add a city to the chart">
+            <span class="cmp-k">Compare:</span>
+            {first.others.map((o) => (
+              <button type="button" class="chip" data-city={o.label} aria-pressed="false" style={`--c:${o.color ?? '#8FA6A0'}`}>
+                <span class="sw" aria-hidden="true" />{o.label}
+              </button>
+            ))}
+          </span>
+        )
+      }
+      {first.type === 'line' && first.census?.length && <span><span class="key-c">◯</span> Census count (exact); other years are survey estimates</span>}
+      {chart.periods?.length && <span><span class="key-p">▮</span> {chart.periods.map((p) => p.label).join(' · ')}</span>}
     </div>
     <span class="src">
       Source: <span class="long">{chart.source}</span><span class="short">{chart.sourceShort ?? chart.source}</span>{' '}·{' '}{chart.unit}.{' '}<span class="axis-note">{axisNote(first)}</span>
@@ -80,7 +94,7 @@ const lineNote = (i: number) =>
 </figure>
 
 <script>
-  import { DESKTOP, MOBILE, lineSvg, hbarsSvg, indexAt, lineLabel, type View, type ChartData } from '../../lib/chart';
+  import { DESKTOP, MOBILE, lineSvg, hbarsSvg, indexAt, fitLayout, lineLabel, type View, type ChartData } from '../../lib/chart';
 
   type Chart = ChartData & {
     aLabel: string;
@@ -103,13 +117,15 @@ const lineNote = (i: number) =>
     let view: View = chart.views[0];
     let selD: number | null = null;
     let selM: number = ann ? ann.index : n - 1;
+    const shown = new Set<string>();
+    const chips = [...fig.querySelectorAll<HTMLButtonElement>('.chip')];
 
     const render = () => {
       if (view.type === 'line') {
         svgD.setAttribute('viewBox', `0 0 ${DESKTOP.w} ${DESKTOP.h}`);
         svgM.setAttribute('viewBox', `0 0 ${MOBILE.w} ${MOBILE.h}`);
-        svgD.innerHTML = lineSvg(DESKTOP, chart, view, selD);
-        svgM.innerHTML = lineSvg(MOBILE, chart, view, selM);
+        svgD.innerHTML = lineSvg(DESKTOP, chart, view, selD, [...shown]);
+        svgM.innerHTML = lineSvg(MOBILE, chart, view, selM, [...shown]);
         const label = lineLabel(chart, view);
         svgD.setAttribute('aria-label', label);
         svgM.setAttribute('aria-label', label);
@@ -117,8 +133,8 @@ const lineNote = (i: number) =>
         noteText.textContent = text;
         axisNote.textContent = view.yMin !== 0 ? `Axis starts at ${view.yMin}, not zero.` : '';
       } else {
-        const bd = hbarsSvg({ w: 1100, mobile: false }, view.bars, view.unit);
-        const bm = hbarsSvg({ w: 320, mobile: true }, view.bars, view.unit);
+        const bd = hbarsSvg({ w: 1100, mobile: false }, view.bars, view.unit, view.highlight);
+        const bm = hbarsSvg({ w: 320, mobile: true }, view.bars, view.unit, view.highlight);
         svgD.setAttribute('viewBox', `0 0 1100 ${bd.h}`);
         svgM.setAttribute('viewBox', `0 0 320 ${bm.h}`);
         svgD.innerHTML = bd.inner;
@@ -132,6 +148,17 @@ const lineNote = (i: number) =>
       note.dataset.kind = view.type;
       legend.hidden = view.type !== 'line';
     };
+
+    // Legend chips: switch a comparison city's line on or off.
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const c = chip.dataset.city!;
+        if (shown.has(c)) shown.delete(c);
+        else shown.add(c);
+        chip.setAttribute('aria-pressed', String(shown.has(c)));
+        if (view.type === 'line') render();
+      }),
+    );
 
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
@@ -147,7 +174,7 @@ const lineNote = (i: number) =>
     // scrolling still works because the plot allows pan-y.
     const idx = (svg: SVGSVGElement, e: PointerEvent, w: number, L: typeof DESKTOP) => {
       const r = svg.getBoundingClientRect();
-      return indexAt(L, ((e.clientX - r.left) / r.width) * w, n);
+      return indexAt(fitLayout(L, view.type === 'line' ? view : undefined), ((e.clientX - r.left) / r.width) * w, n);
     };
     svgD.addEventListener('pointermove', (e) => {
       if (view.type !== 'line') return;
@@ -279,6 +306,57 @@ const lineNote = (i: number) =>
   .key-b {
     color: var(--info);
   }
+  .compare {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .cmp-k {
+    color: var(--text-3);
+    margin-right: 2px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-control);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .chip .sw {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--c);
+    opacity: 0.45;
+  }
+  .chip:hover {
+    border-color: var(--c);
+    color: var(--text);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--c);
+    color: var(--text);
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+  }
+  .chip[aria-pressed='true'] .sw {
+    opacity: 1;
+  }
+  .key-c {
+    color: var(--accent);
+  }
+  .key-p {
+    color: var(--info);
+    opacity: 0.6;
+  }
   .src {
     font-family: var(--font-mono);
     font-size: 13px;
@@ -339,6 +417,9 @@ const lineNote = (i: number) =>
     }
     .legend {
       gap: 14px;
+    }
+    .chip {
+      min-height: 40px;
     }
     .src {
       font-size: 11px;

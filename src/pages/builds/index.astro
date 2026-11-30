@@ -26,6 +26,11 @@ const anyPlaceholder = builds.some((b) => b.data.placeholder);
 
   <section class="wrap sec">
     {anyPlaceholder && <p class="ph-note"><span class="lbl">PLACEHOLDER PROJECTS ›</span> These are invented to test the layout. Real builds replace them as they start.</p>}
+    {builds.length === 0 && (
+      <p class="no-builds">
+        No builds published yet. The first project log starts soon, with every step, failure and fix written down.
+      </p>
+    )}
     <div class="builds">
       {
         builds.map((b) => {
@@ -118,6 +123,13 @@ const anyPlaceholder = builds.some((b) => b.data.placeholder);
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--warn);
+  }
+  .no-builds {
+    border: 1px dashed var(--line-control);
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: var(--text-2);
+    max-width: 760px;
   }
   .builds {
     display: flex;
@@ -244,7 +256,14 @@ const anyPlaceholder = builds.some((b) => b.data.placeholder);
       padding-block: 32px;
       gap: 16px;
     }
-    .builds {
+    .no-builds {
+    border: 1px dashed var(--line-control);
+    border-radius: 16px;
+    padding: 24px 28px;
+    color: var(--text-2);
+    max-width: 760px;
+  }
+  .builds {
       gap: 14px;
     }
     .build {
