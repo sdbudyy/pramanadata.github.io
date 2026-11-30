@@ -24,13 +24,13 @@ const exampleUrl = example ? url(`studies/${example.id}/`) : url('studies/');
 const exSource = example?.data.sources[0];
 
 const STOPS = [
-  { short: 'question', title: 'Ask the question', body: 'I write the question, and my prediction, before touching any data, in words that don’t assume the answer.', check: 'The question and prediction are timestamped on the study page.', artefact: 'THE LOGGED QUESTION' },
-  { short: 'source', title: 'Find the sources', body: 'I go to the most direct official source first, note every alternative I considered, and say why I rejected it.', check: 'Every dataset is linked, with its publisher, geography, years and licence.', artefact: 'SOURCE LIST' },
-  { short: 'rate', title: 'Rate each source', body: 'Each dataset is scored 1–5 on authority, published method, recency, fit to the question and independence.', check: 'The rubric is public, and every score has a one-line reason.', artefact: 'SOURCE CHECK' },
-  { short: 'clean', title: 'Clean and align', body: 'Messy downloads get fixed: units, geographies, missing values, inflation. Every change is written down.', check: 'Download both the raw and cleaned files and compare them.', artefact: 'BEFORE / AFTER' },
-  { short: 'model', title: 'Build the model', body: 'The simplest model that answers the question. No black boxes: the full code is a few readable lines.', check: 'The notebook is published next to the study.', artefact: 'THE MODEL' },
-  { short: 'test', title: 'Try to break it', body: 'Backtest against a naive baseline, test every start year, and deliberately try to build the opposite headline.', check: 'The report card shows passes and failures alike.', artefact: 'REPORT CARD' },
-  { short: 'publish', title: 'Publish and correct', body: 'Chart, data, code and caveats go out together. Mistakes are fixed in public, with what changed and when.', check: 'The revision log on every study, and the corrections count below.', artefact: 'FILES + REVISION LOG' },
+  { short: 'question', title: 'Ask the Question', body: 'I write the question, and my prediction, before touching any data, in words that don’t assume the answer.', check: 'The question and prediction are timestamped on the study page.', artefact: 'THE LOGGED QUESTION' },
+  { short: 'source', title: 'Find the Sources', body: 'I go to the most direct official source first, note every alternative I considered, and say why I rejected it.', check: 'Every dataset is linked, with its publisher, geography, years and licence.', artefact: 'SOURCE LIST' },
+  { short: 'rate', title: 'Rate Each Source', body: 'Each dataset is scored 1–5 on authority, published method, recency, fit to the question and independence.', check: 'The rubric is public, and every score has a one-line reason.', artefact: 'SOURCE CHECK' },
+  { short: 'clean', title: 'Clean and Align', body: 'Messy downloads get fixed: units, geographies, missing values, inflation. Every change is written down.', check: 'Download both the raw and cleaned files and compare them.', artefact: 'BEFORE / AFTER' },
+  { short: 'model', title: 'Build the Model', body: 'The simplest model that answers the question. No black boxes: the full code is a few readable lines.', check: 'The notebook is published next to the study.', artefact: 'THE MODEL' },
+  { short: 'test', title: 'Try to Break It', body: 'Backtest against a naive baseline, test every start year, and deliberately try to build the opposite headline.', check: 'The report card shows passes and failures alike.', artefact: 'REPORT CARD' },
+  { short: 'publish', title: 'Publish and Correct', body: 'Chart, data, code and caveats go out together. Mistakes are fixed in public, with what changed and when.', check: 'The revision log on every study, and the corrections count below.', artefact: 'FILES + REVISION LOG' },
 ];
 const RAW = [
   ['Calgary (CMA) ', '2020', '"1,210.00"', 'warn', '', 'warn'],
@@ -80,7 +80,7 @@ const ROLES = [
     <section id="top" class="grid-bg hero-sec">
       <div class="wrap hero">
         <p class="eyebrow rise">About · transparency first</p>
-        <h1 class="rise" style="animation-delay:.1s">Show your work.<span class="caret" aria-hidden="true"></span></h1>
+        <h1 class="rise" style="animation-delay:.1s">Show Your Work.<span class="caret" aria-hidden="true"></span></h1>
         <p class="lead rise" style="animation-delay:.2s">
           Every number on this site travels the same line, from a question to a published chart. Here’s each stop, what
           happens there, and what you can check yourself. Who I am comes after, because the method matters more.
@@ -100,9 +100,9 @@ const ROLES = [
     <section class="wrap sec" data-hood>
       <div class="sh">
         <p class="part">PART 1 · HOW THE DATA AND SIMULATIONS ARE MADE</p>
-        <h2>Open the hood</h2>
+        <h2>Open the Hood</h2>
         <p class="muted">
-          Pick a stop on the line. Each one shows the artefact it produces. Stops 1, 2, 3 and 7 come from the
+          Pick a stop on the line. Each one shows the artefact it produces. Stops 1, 2, 3 and 7 come from the{' '}
           <a href={exampleUrl}>Calgary tech study</a>; stops 4, 5 and 6 are illustrative examples with sample values.
         </p>
       </div>
@@ -117,7 +117,7 @@ const ROLES = [
       </div>
       {
         STOPS.map((s, i) => (
-          <div class="panel" role="tabpanel" id={`stop-${i}`} aria-labelledby={`stop-tab-${i}`} hidden={i !== 0}>
+          <div class="stop-panel" role="tabpanel" id={`stop-${i}`} aria-labelledby={`stop-tab-${i}`} hidden={i !== 0}>
             <div class="p-text">
               <p class="part">STOP {i + 1} OF 7</p>
               <h3>{s.title}</h3>
@@ -206,7 +206,7 @@ const ROLES = [
       <div class="wrap sec trace">
         <div class="tr-l">
           <p class="part">TRACE A NUMBER</p>
-          <h2>Every figure has a paper trail</h2>
+          <h2>Every Figure Has a Paper Trail</h2>
           <p class="muted">Tap the number to follow it all the way back to the source table. Every headline figure on the site works this way.</p>
           <button type="button" class="trace-btn" aria-expanded="false" aria-controls="trail">+48%</button>
           <span class="hint mono" data-hint>↑ tap me · sample values</span>
@@ -235,7 +235,7 @@ const ROLES = [
     <section class="wrap sec" data-mix>
       <div class="sh">
         <p class="part">SIMULATIONS · COMING WITH THE SANDBOX</p>
-        <h2>What’s measured, and what’s assumed</h2>
+        <h2>What’s Measured, and What’s Assumed</h2>
         <p class="muted">Sandbox models mix real data with estimates and assumptions. This is the planned breakdown for the rent-to-income model, and every model page will carry one.</p>
       </div>
       <div class="mixbar" role="img" aria-label={`Rent-to-income model inputs: ${SEGS.map((g) => `${g.name} ${g.w}%`).join(', ')}`}>
@@ -258,7 +258,7 @@ const ROLES = [
       <div class="wrap sec">
         <div class="sh">
           <p class="part">MY RULES</p>
-          <h2>Six promises. Flip each one for the proof.</h2>
+          <h2>Six Promises. Flip Each One for the Proof.</h2>
         </div>
         <div class="rules">
           {
@@ -626,7 +626,7 @@ const ROLES = [
   .tabs button[aria-selected='true'] .n {
     color: var(--accent-ink);
   }
-  .panel {
+  .stop-panel {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
@@ -1308,7 +1308,7 @@ const ROLES = [
     .tr-r {
       flex-basis: 100%;
     }
-    .panel {
+    .stop-panel {
       gap: 16px;
     }
     .p-text h3 {
@@ -1386,7 +1386,7 @@ const ROLES = [
     .caret,
     .rise,
     .drop,
-    .panel {
+    .stop-panel {
       animation: none;
     }
     .seg {
