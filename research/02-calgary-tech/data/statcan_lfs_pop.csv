@@ -1,0 +1,281 @@
+geo,year,metric,value,unit,source,table,role,rating
+Canada,2019,population,37618495,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2019,total_employment,19070.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2019,noc212_applied_sci_ex_eng,616.6,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2019,noc213_engineering,247.6,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2019,noc22_technical_natapplsci,563.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2020,population,38028638,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2020,total_employment,18068.5,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2020,noc212_applied_sci_ex_eng,698,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2020,noc213_engineering,242.4,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2020,noc22_technical_natapplsci,573.1,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2021,population,38239864,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2021,total_employment,18964.1,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2021,noc212_applied_sci_ex_eng,768.9,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2021,noc213_engineering,276.9,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2021,noc22_technical_natapplsci,551.1,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2022,population,38950132,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2022,total_employment,19739.5,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2022,noc212_applied_sci_ex_eng,828.7,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2022,noc213_engineering,289.7,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2022,noc22_technical_natapplsci,579.4,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2023,population,40049088,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2023,total_employment,20334.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2023,noc212_applied_sci_ex_eng,819.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2023,noc213_engineering,292.4,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2023,noc22_technical_natapplsci,582.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2024,population,41262329,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2024,total_employment,20730.5,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2024,noc212_applied_sci_ex_eng,854.5,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2024,noc213_engineering,296.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2024,noc22_technical_natapplsci,597.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2025,population,41651653,persons,Statistics Canada,17-10-0148-01,evidence,5
+Canada,2025,total_employment,21028.7,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2025,noc212_applied_sci_ex_eng,883.8,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2025,noc213_engineering,292.3,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Canada,2025,noc22_technical_natapplsci,664,thousands,Statistics Canada LFS,14-10-0416-01,evidence,4
+Toronto,2019,population,6426293,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2019,total_employment,3380.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2019,noc212_applied_sci_ex_eng,194.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2019,noc213_engineering,45.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2019,noc22_technical_natapplsci,85,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2020,population,6491939,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2020,total_employment,3198.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2020,noc212_applied_sci_ex_eng,210.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2020,noc213_engineering,47.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2020,noc22_technical_natapplsci,85.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2021,population,6472951,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2021,total_employment,3353.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2021,noc212_applied_sci_ex_eng,245.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2021,noc213_engineering,56.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2021,noc22_technical_natapplsci,87.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2022,population,6591642,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2022,total_employment,3498.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2022,noc212_applied_sci_ex_eng,227.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2022,noc213_engineering,53.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2022,noc22_technical_natapplsci,94,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2023,population,6840723,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2023,total_employment,3613,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2023,noc212_applied_sci_ex_eng,249.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2023,noc213_engineering,48.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2023,noc22_technical_natapplsci,86.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2024,population,7109866,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2024,total_employment,3669.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2024,noc212_applied_sci_ex_eng,256.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2024,noc213_engineering,56.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2024,noc22_technical_natapplsci,97.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2025,population,7108874,persons,Statistics Canada,17-10-0148-01,evidence,5
+Toronto,2025,total_employment,3736.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2025,noc212_applied_sci_ex_eng,260.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2025,noc213_engineering,54.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Toronto,2025,noc22_technical_natapplsci,116.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2019,population,4327976,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2019,total_employment,2230.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2019,noc212_applied_sci_ex_eng,92.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2019,noc213_engineering,42.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2019,noc22_technical_natapplsci,79.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2020,population,4356853,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2020,total_employment,2124.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2020,noc212_applied_sci_ex_eng,112.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2020,noc213_engineering,37.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2020,noc22_technical_natapplsci,83.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2021,population,4330143,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2021,total_employment,2229.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2021,noc212_applied_sci_ex_eng,98.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2021,noc213_engineering,41.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2021,noc22_technical_natapplsci,71.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2022,population,4372296,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2022,total_employment,2297,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2022,noc212_applied_sci_ex_eng,117.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2022,noc213_engineering,40.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2022,noc22_technical_natapplsci,80.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2023,population,4465221,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2023,total_employment,2380.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2023,noc212_applied_sci_ex_eng,108.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2023,noc213_engineering,38.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2023,noc22_technical_natapplsci,85.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2024,population,4572813,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2024,total_employment,2360.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2024,noc212_applied_sci_ex_eng,105.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2024,noc213_engineering,43.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2024,noc22_technical_natapplsci,69,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2025,population,4597837,persons,Statistics Canada,17-10-0148-01,evidence,5
+Montreal,2025,total_employment,2409.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2025,noc212_applied_sci_ex_eng,108.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2025,noc213_engineering,48,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Montreal,2025,noc22_technical_natapplsci,75.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2019,population,2715494,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2019,total_employment,1516.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2019,noc212_applied_sci_ex_eng,63.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2019,noc213_engineering,23.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2019,noc22_technical_natapplsci,44.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2020,population,2750966,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2020,total_employment,1401.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2020,noc212_applied_sci_ex_eng,72.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2020,noc213_engineering,18.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2020,noc22_technical_natapplsci,44.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2021,population,2771430,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2021,total_employment,1521.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2021,noc212_applied_sci_ex_eng,94.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2021,noc213_engineering,26,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2021,noc22_technical_natapplsci,40.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2022,population,2855205,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2022,total_employment,1569.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2022,noc212_applied_sci_ex_eng,90.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2022,noc213_engineering,26.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2022,noc22_technical_natapplsci,41.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2023,population,2970008,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2023,total_employment,1630.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2023,noc212_applied_sci_ex_eng,81,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2023,noc213_engineering,26.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2023,noc22_technical_natapplsci,39.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2024,population,3081713,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2024,total_employment,1667.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2024,noc212_applied_sci_ex_eng,99.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2024,noc213_engineering,27.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2024,noc22_technical_natapplsci,40.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2025,population,3088036,persons,Statistics Canada,17-10-0148-01,evidence,5
+Vancouver,2025,total_employment,1698,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2025,noc212_applied_sci_ex_eng,98.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2025,noc213_engineering,25.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Vancouver,2025,noc22_technical_natapplsci,41.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2019,population,1503295,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2019,total_employment,836.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2019,noc212_applied_sci_ex_eng,28.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2019,noc213_engineering,22.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2019,noc22_technical_natapplsci,27.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2020,population,1528262,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2020,total_employment,777.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2020,noc212_applied_sci_ex_eng,34.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2020,noc213_engineering,24.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2020,noc22_technical_natapplsci,28.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2021,population,1540242,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2021,total_employment,812.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2021,noc212_applied_sci_ex_eng,30.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2021,noc213_engineering,25.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2021,noc22_technical_natapplsci,25.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2022,population,1587723,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2022,total_employment,870.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2022,noc212_applied_sci_ex_eng,48.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2022,noc213_engineering,33.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2022,noc22_technical_natapplsci,24.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2023,population,1680332,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2023,total_employment,906.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2023,noc212_applied_sci_ex_eng,45.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2023,noc213_engineering,26.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2023,noc22_technical_natapplsci,33.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2024,population,1783661,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2024,total_employment,954.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2024,noc212_applied_sci_ex_eng,46.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2024,noc213_engineering,30.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2024,noc22_technical_natapplsci,32,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2025,population,1836012,persons,Statistics Canada,17-10-0148-01,evidence,5
+Calgary,2025,total_employment,991.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2025,noc212_applied_sci_ex_eng,58.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2025,noc213_engineering,26.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Calgary,2025,noc22_technical_natapplsci,41.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2019,population,1438636,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2019,total_employment,787.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2019,noc212_applied_sci_ex_eng,17.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2019,noc213_engineering,11.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2019,noc22_technical_natapplsci,28.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2020,population,1461697,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2020,total_employment,722,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2020,noc212_applied_sci_ex_eng,20.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2020,noc213_engineering,14.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2020,noc22_technical_natapplsci,33.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2021,population,1472402,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2021,total_employment,779,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2021,noc212_applied_sci_ex_eng,25,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2021,noc213_engineering,13.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2021,noc22_technical_natapplsci,23.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2022,population,1500864,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2022,total_employment,803.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2022,noc212_applied_sci_ex_eng,22.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2022,noc213_engineering,14.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2022,noc22_technical_natapplsci,25.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2023,population,1560830,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2023,total_employment,833.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2023,noc212_applied_sci_ex_eng,29.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2023,noc213_engineering,12.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2023,noc22_technical_natapplsci,26.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2024,population,1641668,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2024,total_employment,837.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2024,noc212_applied_sci_ex_eng,26.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2024,noc213_engineering,13.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2024,noc22_technical_natapplsci,27.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2025,population,1692385,persons,Statistics Canada,17-10-0148-01,evidence,5
+Edmonton,2025,total_employment,860.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2025,noc212_applied_sci_ex_eng,22.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2025,noc213_engineering,14.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Edmonton,2025,noc22_technical_natapplsci,29.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2019,population,1496791,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2019,total_employment,801.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2019,noc212_applied_sci_ex_eng,51.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2019,noc213_engineering,16.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2019,noc22_technical_natapplsci,32.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2020,population,1524974,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2020,total_employment,757.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2020,noc212_applied_sci_ex_eng,61.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2020,noc213_engineering,14.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2020,noc22_technical_natapplsci,24.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2021,population,1540340,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2021,total_employment,799.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2021,noc212_applied_sci_ex_eng,62,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2021,noc213_engineering,18.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2021,noc22_technical_natapplsci,25.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2022,population,1568982,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2022,total_employment,833.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2022,noc212_applied_sci_ex_eng,74.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2022,noc213_engineering,15.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2022,noc22_technical_natapplsci,30.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2023,population,1610010,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2023,total_employment,868,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2023,noc212_applied_sci_ex_eng,67.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2023,noc213_engineering,19.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2023,noc22_technical_natapplsci,28.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2024,population,1661966,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2024,total_employment,884.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2024,noc212_applied_sci_ex_eng,69.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2024,noc213_engineering,17,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2024,noc22_technical_natapplsci,28.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2025,population,1700014,persons,Statistics Canada,17-10-0148-01,evidence,5
+Ottawa-Gatineau,2025,total_employment,877.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2025,noc212_applied_sci_ex_eng,70,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2025,noc213_engineering,14.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Ottawa-Gatineau,2025,noc22_technical_natapplsci,31.3,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2019,population,582884,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2019,total_employment,322.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2019,noc212_applied_sci_ex_eng,17.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2019,noc213_engineering,5.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2019,noc22_technical_natapplsci,8.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2020,population,595366,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2020,total_employment,304.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2020,noc212_applied_sci_ex_eng,20.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2020,noc213_engineering,3.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2020,noc22_technical_natapplsci,12.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2021,population,602303,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2021,total_employment,322.5,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2021,noc212_applied_sci_ex_eng,19.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2021,noc213_engineering,4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2021,noc22_technical_natapplsci,10.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2022,population,627929,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2022,total_employment,338.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2022,noc212_applied_sci_ex_eng,22.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2022,noc213_engineering,5.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2022,noc22_technical_natapplsci,10.6,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2023,population,664490,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2023,total_employment,358,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2023,noc212_applied_sci_ex_eng,21.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2023,noc213_engineering,7.2,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2023,noc22_technical_natapplsci,10.9,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2024,population,699402,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2024,total_employment,381.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2024,noc212_applied_sci_ex_eng,27.8,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2024,noc213_engineering,7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2024,noc22_technical_natapplsci,10.4,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2025,population,701568,persons,Statistics Canada,17-10-0148-01,evidence,5
+Kitchener-Cambridge-Waterloo,2025,total_employment,389.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2025,noc212_applied_sci_ex_eng,30,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2025,noc213_engineering,6.7,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
+Kitchener-Cambridge-Waterloo,2025,noc22_technical_natapplsci,16.1,thousands,Statistics Canada LFS,14-10-0468-01,evidence,4
