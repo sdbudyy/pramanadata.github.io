@@ -1,4 +1,4 @@
-"""Build the Sandbox dataset for Study 02 (Calgary tech) from the study's data files.
+"""Build the Sandbox dataset for Study 01 (Canadian Tech Cities; was Study 02) from the study's data files.
 
     python research/02-calgary-tech/build_sandbox_data.py
 
@@ -179,8 +179,8 @@ def pack(v):
 
 payload = {
     'study': {
-        'number': 2,
-        'title': 'Canada Tech Cities',
+        'number': 1,
+        'title': 'Canadian Tech Cities',
         'slug': 'is-calgary-canadas-fastest-growing-tech-city',
     },
     'subject': 'Calgary',

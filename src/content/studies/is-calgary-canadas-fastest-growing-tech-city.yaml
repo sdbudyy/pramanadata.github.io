@@ -1,9 +1,9 @@
-# STUDY 02 — DRAFT v0.1 (2026-11-29). Real data; not yet reviewed for publishing.
+# STUDY 01 (was 02 until 2026-12-09) — DRAFT v0.1 (2026-11-29). Real data; not yet reviewed for publishing.
 # All numbers trace to studies/02-calgary-tech/data/*.csv in the Pramana project and to
 # research/02-calgary-tech/pull_statcan_browser.js (re-pulls every StatCan value).
 # Orange = Calgary only. Census years are ringed markers; other years are survey estimates.
-number: 2
-title: Canada Tech Cities
+number: 1
+title: Canadian Tech Cities
 topic: Economy
 published: 2026-11-30
 readMinutes: 7

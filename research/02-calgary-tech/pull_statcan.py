@@ -1,4 +1,4 @@
-"""Study 02 — rebuild the StatCan evidence files from the official API.
+"""Study 01 (was 02) — rebuild the StatCan evidence files from the official API.
 
 Usage:  python pull_statcan.py            (Python 3.9+, no extra packages)
 Writes: statcan_lfs_pop.csv, statcan_business_counts.csv (Census 2021 file: see data-quality.md)
