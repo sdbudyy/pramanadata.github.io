@@ -25,7 +25,7 @@ const learnUrl = new URL(url('learn/'), Astro.site).href;
 const host = new URL(Astro.site!).host + url('learn/');
 ---
 
-<Base title="Learn: same numbers, two stories" description="Seven short, interactive lessons on how honest data gets bent, and how to spot it.">
+<Base title="Learn: Same Numbers, Two Stories" description="Seven short, interactive lessons on how honest data gets bent, and how to spot it.">
   <div class="lrn">
     <section id="top" class="grid-bg hero-sec">
       <div class="wrap hero">
@@ -48,7 +48,7 @@ const host = new URL(Astro.site!).host + url('learn/');
     <section id="tricks" class="wrap sec" data-lesson="l1">
       <div class="sh">
         <p class="part">PART 1</p>
-        <h2>Four tricks, one dataset</h2>
+        <h2>Four Tricks, One Dataset</h2>
         <p class="muted">Pick a trick, then flip between the two stories. The numbers never change, only the framing does.</p>
       </div>
       <div class="chips" role="tablist" aria-label="Tricks" data-slot="tabs" set:html={t.tabs} />
@@ -88,7 +88,7 @@ const host = new URL(Astro.site!).host + url('learn/');
       <div class="wrap sec" id="l2" data-lesson="l2">
         <div class="sh">
           <p class="part">PART 2</p>
-          <h2>One number, two newsrooms</h2>
+          <h2>One Number, Two Newsrooms</h2>
           <p class="muted">Set this year’s change in Calgary rent. Two reporters with opposite leanings get the same figure, and both find a way to tell their story.</p>
         </div>
         <div class="stick ctl ctl-bg">
@@ -173,7 +173,7 @@ const host = new URL(Astro.site!).host + url('learn/');
     <section class="wrap sec" id="l3" data-lesson="l3">
       <div class="sh">
         <p class="part">PART 3</p>
-        <h2>Average vs median: one person changes everything</h2>
+        <h2>Average vs Median: One Person Changes Everything</h2>
         <p class="muted">Ten Calgary renters and their incomes. Invite one very high earner into the room, then read the two press releases written about the same eleven people.</p>
       </div>
       <div class="stick ctl ctl-panel">
@@ -212,7 +212,7 @@ const host = new URL(Astro.site!).host + url('learn/');
       <div class="wrap sec" id="l4" data-lesson="l4">
         <div class="sh">
           <p class="part">PART 4</p>
-          <h2>Correlation isn’t causation</h2>
+          <h2>Correlation Isn’t Causation</h2>
           <p class="muted">Pick a pair. They move together, and a viral post says one causes the other. Then strip out the shared pattern and see what’s left.</p>
         </div>
         <div class="cor-ctl">
@@ -252,7 +252,7 @@ const host = new URL(Astro.site!).host + url('learn/');
     <section class="wrap sec" id="l5" data-lesson="l5">
       <div class="sh">
         <p class="part">PART 5</p>
-        <h2>Make it misleading</h2>
+        <h2>Make It Misleading</h2>
         <p class="muted">Your turn to spin. Choose the story you want to sell, stack the tricks, and watch the spin meter climb. The honest chart stays next to yours the whole time.</p>
       </div>
       <div class="mk">
@@ -310,7 +310,7 @@ const host = new URL(Astro.site!).host + url('learn/');
       <div class="wrap sec" id="l6" data-lesson="l6">
         <div class="sh">
           <p class="part" style="color:var(--ok)">PART 6</p>
-          <h2>Where you ask decides what you hear</h2>
+          <h2>Where You Ask Decides What You Hear</h2>
           <p class="muted">200 Calgarians are out and about. You want to know how many take transit to work. Choose where to run your 25-person survey, then compare it with the truth.</p>
         </div>
         <div class="stick stick6">
@@ -351,7 +351,7 @@ const host = new URL(Astro.site!).host + url('learn/');
     <section class="wrap sec" id="l7" data-lesson="l7">
       <div class="sh">
         <p class="part">PART 7</p>
-        <h2>Spot the trick</h2>
+        <h2>Spot the Trick</h2>
         <p class="muted">A real-looking headline. What's wrong with it?</p>
       </div>
       <div class="split">
@@ -373,7 +373,7 @@ const host = new URL(Astro.site!).host + url('learn/');
     <section id="end" class="band end">
       <div class="wrap end-in">
         <div class="end-t">
-          <h2>Now try it yourself</h2>
+          <h2>Now Try It Yourself</h2>
           <p class="muted">Read a study and check my method, or follow along on X. Or open the <a href={url('sandbox/')}>Sandbox</a> and test a study’s claim with its own data.</p>
         </div>
         <div class="end-b">

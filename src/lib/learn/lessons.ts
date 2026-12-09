@@ -17,7 +17,7 @@ type Trick = { name: string; what: string; spot: string; fix: string; win?: bool
 
 const TRICKS: Trick[] = [
   {
-    name: 'Cropped axis',
+    name: 'Cropped Axis',
     what: 'Start the y-axis just below the smallest value, so a small change fills the whole chart.',
     spot: 'Look at where the y-axis starts. If it isn’t zero on a bar chart, the bars are exaggerating.',
     fix: 'Bar charts always start at zero. If a small change matters, I say so in words and show the actual numbers.',
@@ -28,7 +28,7 @@ const TRICKS: Trick[] = [
     },
   },
   {
-    name: 'Cherry-picked window',
+    name: 'Cherry-Picked Window',
     what: 'Choose the start and end years that tell the story you want, and leave out the rest.',
     spot: 'Ask why the chart starts and ends where it does. Look for the longest range the data allows.',
     fix: 'I show the full history, explain my chosen window, and test whether the result holds for other start years.',
@@ -40,7 +40,7 @@ const TRICKS: Trick[] = [
     },
   },
   {
-    name: 'Totals vs per person',
+    name: 'Totals vs per Person',
     what: 'Report a raw total when the population is growing, or a rate when the total is what matters.',
     spot: 'Check whether the number is a total or per person, per vehicle or per household, and whether the population changed.',
     fix: 'I show both when the base is growing, and say which one answers the question.',
@@ -51,7 +51,7 @@ const TRICKS: Trick[] = [
     },
   },
   {
-    name: 'Percent vs points',
+    name: 'Percent vs Points',
     what: 'A rate going from 4% to 6% can be called “up 2 points” or “up 50%”. Both are true; one sounds alarming.',
     spot: 'When a percentage changes, check whether the headline means percentage points or percent change.',
     fix: 'I report percentage points for rates and give the starting level, so readers can judge the size themselves.',
@@ -471,11 +471,11 @@ export function quizView(s: QuizS) {
 
 // --------------------------------------------------------------- Progress
 export const LESSONS = [
-  { key: 'l1', id: 'tricks', name: 'Four tricks', color: '#FF7A3D' },
-  { key: 'l2', id: 'l2', name: 'Two newsrooms', color: '#F06A68' },
-  { key: 'l3', id: 'l3', name: 'Average vs median', color: '#FFB08A' },
+  { key: 'l1', id: 'tricks', name: 'Four Tricks', color: '#FF7A3D' },
+  { key: 'l2', id: 'l2', name: 'Two Newsrooms', color: '#F06A68' },
+  { key: 'l3', id: 'l3', name: 'Average vs Median', color: '#FFB08A' },
   { key: 'l4', id: 'l4', name: 'Correlation', color: '#9CD3F0' },
-  { key: 'l5', id: 'l5', name: 'Make it misleading', color: '#ED93B1' },
-  { key: 'l6', id: 'l6', name: 'Biased surveys', color: '#9FE0B8' },
-  { key: 'l7', id: 'l7', name: 'Spot the trick', color: '#E8D44D' },
+  { key: 'l5', id: 'l5', name: 'Make It Misleading', color: '#ED93B1' },
+  { key: 'l6', id: 'l6', name: 'Biased Surveys', color: '#9FE0B8' },
+  { key: 'l7', id: 'l7', name: 'Spot the Trick', color: '#E8D44D' },
 ];

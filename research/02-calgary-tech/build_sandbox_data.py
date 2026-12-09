@@ -180,7 +180,7 @@ def pack(v):
 payload = {
     'study': {
         'number': 2,
-        'title': "Is Calgary Canada's Fastest-Growing Tech City?",
+        'title': 'Canada Tech Cities',
         'slug': 'is-calgary-canadas-fastest-growing-tech-city',
     },
     'subject': 'Calgary',

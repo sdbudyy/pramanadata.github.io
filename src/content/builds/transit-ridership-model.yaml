@@ -1,5 +1,5 @@
 # PLACEHOLDER PROJECT. Invented to test the layout; replace with a real build.
-name: CTrain ridership model
+name: CTrain Ridership Model
 kind: Data model
 summary: '[Placeholder] A simple model of how weather and events move daily CTrain ridership.'
 stage: result

@@ -1,5 +1,5 @@
 # PLACEHOLDER PROJECT. Invented to test the layout; replace with a real build.
-name: Balcony air-quality logger
+name: Balcony Air-Quality Logger
 kind: Arduino
 summary: '[Placeholder] Logs fine particles (PM2.5) every minute to see how wildfire smoke reaches indoors.'
 stage: build
