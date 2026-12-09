@@ -1,5 +1,5 @@
 /*
- * Pramana — Study 02 "Canada Tech Cities"
+ * Pramana — Study 01 "Canadian Tech Cities"
  * Reproduce every Statistics Canada number used in the study.
  *
  * HOW TO RUN
