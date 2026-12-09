@@ -3,7 +3,7 @@
 # research/02-calgary-tech/pull_statcan_browser.js (re-pulls every StatCan value).
 # Orange = Calgary only. Census years are ringed markers; other years are survey estimates.
 number: 2
-title: Is Calgary Canada's Fastest-Growing Tech City?
+title: Canada Tech Cities
 topic: Economy
 published: 2026-11-30
 readMinutes: 7
@@ -12,7 +12,7 @@ answer: >-
   Since 2021, Calgary has added tech workers faster than any of Canada's seven big tech metros, but not
   tech jobs, money or companies.
 bottomLine: >-
-  On one measure, yes. Since 2021, Calgary's tech workforce has grown 107%, the fastest of Canada's
+  Is Calgary Canada's fastest-growing tech city? On one measure, yes. Since 2021, Calgary's tech workforce has grown 107%, the fastest of Canada's
   seven big tech metros, while jobs at Alberta's tech companies grew only 23%, about the national pace.
   The surge came in 2022, as COVID-era remote work became normal, which fits remote tech workers moving
   to Calgary while keeping jobs elsewhere; tech roles in other industries and contractors may also explain it.

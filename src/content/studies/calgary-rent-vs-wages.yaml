@@ -1,7 +1,7 @@
 # PLACEHOLDER STUDY. Every number below is invented to test the page layout.
 # Replace with real, sourced data before setting `placeholder: false`.
 number: 1
-title: Has Calgary rent outpaced wages since 2020?
+title: Has Calgary Rent Outpaced Wages Since 2020?
 topic: Housing
 published: 2026-11-23
 readMinutes: 6
@@ -18,7 +18,7 @@ tiles:
   - { kind: text, label: Hardest-hit area, value: NW, note: +26 pt gap }
 
 chart:
-  caption: Rent and wages, indexed to 2020 = 100
+  caption: Rent and Wages, Indexed to 2020 = 100
   years: ['2020', '2021', '2022', '2023', '2024', '2025']
   aLabel: Median rent
   aShort: Rent
@@ -107,7 +107,7 @@ figures:
     source: Median 2-bed rent as a share of median monthly earnings
 
 explorer:
-  question: Does the result depend on the start year?
+  question: Does the Result Depend on the Start Year?
   years: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   a: [1150, 1165, 1170, 1180, 1190, 1200, 1236, 1320, 1452, 1572, 1656]
   b: [1100, 1080, 1090, 1110, 1130, 1150, 1173, 1208, 1254, 1300, 1346]

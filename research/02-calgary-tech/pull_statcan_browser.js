@@ -1,5 +1,5 @@
 /*
- * Pramana — Study 02 "Is Calgary Canada's fastest-growing tech city?"
+ * Pramana — Study 02 "Canada Tech Cities"
  * Reproduce every Statistics Canada number used in the study.
  *
  * HOW TO RUN
