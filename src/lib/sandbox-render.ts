@@ -41,15 +41,34 @@ function order(ds: Dataset, s: State, places: string[]) {
 }
 
 // Push labels apart vertically so they never overlap.
-function spread(items: { y: number }[], gap: number, lo: number, hi: number) {
+function spread<T extends { y: number }>(items: T[], gapOf: (a: T, b: T) => number, lo: number, hi: number) {
   items.sort((a, b) => a.y - b.y);
-  for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < gap) items[i].y = items[i - 1].y + gap;
+  if (items.length && items[0].y < lo) items[0].y = lo;
+  for (let i = 1; i < items.length; i++) {
+    const g = gapOf(items[i - 1], items[i]);
+    if (items[i].y - items[i - 1].y < g) items[i].y = items[i - 1].y + g;
+  }
   const over = items.length ? items[items.length - 1].y - hi : 0;
   if (over > 0) {
     items[items.length - 1].y -= over;
-    for (let i = items.length - 2; i >= 0; i--) if (items[i + 1].y - items[i].y < gap) items[i].y = items[i + 1].y - gap;
+    for (let i = items.length - 2; i >= 0; i--) {
+      const g = gapOf(items[i], items[i + 1]);
+      if (items[i + 1].y - items[i].y < g) items[i].y = items[i + 1].y - g;
+    }
   }
-  if (items.length && items[0].y < lo) items[0].y = lo;
+}
+
+// A label tag. Key places (subject, comparison) get a solid pill in their colour with dark text, so they
+// stay readable over lines, dots and the fitted line. Others get plain text with a halo.
+const tagW = (text: string) => Math.round(text.length * 7.6 + 14);
+function tag(x: number, y: number, text: string, colour: string, key: boolean, anchor: 'start' | 'end' = 'start') {
+  if (!key) return `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${colour}" class="sb-lab">${esc(text)}</text>`;
+  const w = tagW(text);
+  const left = anchor === 'start' ? x - 4 : x - w + 4;
+  return (
+    `<g class="sb-tag"><rect x="${left}" y="${y - 14}" width="${w}" height="20" rx="5" fill="${colour}"/>` +
+    `<text x="${left + w / 2}" y="${y + 0.5}" text-anchor="middle" fill="#10282B" class="sb-lab strong">${esc(text)}</text></g>`
+  );
 }
 
 export function timelineSvg(ds: Dataset, s: State, W = 720): string {
@@ -130,9 +149,9 @@ export function timelineSvg(ds: Dataset, s: State, W = 720): string {
     const last = [...years].reverse().find((y) => val(p, y) != null);
     if (last != null && (!narrow || key || p === 'Canada')) labels.push({ y: Y(val(p, last) as number) + 4, text: p, colour: key || p === 'Canada' ? c : '#8FA6A0', strong: key });
   }
-  spread(labels, 14, m.t + 8, H - m.b);
-  for (const l of labels)
-    parts.push(`<text x="${W - m.r + 10}" y="${l.y}" fill="${l.colour}" class="sb-lab${l.strong ? ' strong' : ''}">${esc(l.text)}</text>`);
+  // Key tags need more room than plain labels.
+  spread(labels, (a, b) => (a.strong || b.strong ? 23 : 14), m.t + 14, H - m.b);
+  for (const l of labels) parts.push(tag(W - m.r + 10, l.y, l.text, l.colour, l.strong));
 
   // Hover / tap columns
   const step = (W - m.l - m.r) / Math.max(1, years.length - 1);
@@ -239,6 +258,7 @@ export function scatterSvg(ds: Dataset, s: State, W = 720): string {
   }
   const single = s.year !== 'all';
   const rank = order(ds, s, ds.cities);
+  const keyTags: { x: number; y: number; text: string; colour: string; anchor: 'start' | 'end' }[] = [];
   for (const p of [...pts].sort((a, b) => rank.indexOf(a.place) - rank.indexOf(b.place))) {
     const c = colourOf(ds, s, p.place);
     const key = p.place === ds.subject || p.place === s.hl;
@@ -251,11 +271,22 @@ export function scatterSvg(ds: Dataset, s: State, W = 720): string {
     if ((single && (!narrow || key)) || (key && p.year === latest)) {
       const lab = single ? p.place : `${p.place} ’${String(p.year).slice(2)}`;
       const right = X(p.x) < W - m.r - 80;
-      parts.push(
-        `<text x="${X(p.x) + (right ? 10 : -10)}" y="${Y(p.y) + 4}" text-anchor="${right ? 'start' : 'end'}" fill="${key ? c : '#8FA6A0'}" class="sb-lab${key ? ' strong' : ''}">${esc(lab)}</text>`,
-      );
+      const tx = X(p.x) + (right ? 12 : -12);
+      if (key) keyTags.push({ x: tx, y: Y(p.y) + 5, text: lab, colour: c, anchor: right ? 'start' : 'end' });
+      else parts.push(tag(tx, Y(p.y) + 4, lab, '#B3C2BB', false, right ? 'start' : 'end'));
     }
   }
+  // Keep the two key tags from overlapping each other.
+  if (keyTags.length === 2) {
+    const [a, b] = keyTags;
+    if (Math.abs(a.y - b.y) < 24 && Math.abs(a.x - b.x) < Math.max(tagW(a.text), tagW(b.text))) {
+      const mid = (a.y + b.y) / 2;
+      const [hi, lo] = a.y <= b.y ? [a, b] : [b, a];
+      hi.y = mid - 12;
+      lo.y = mid + 12;
+    }
+  }
+  for (const t of keyTags) parts.push(tag(t.x, t.y, t.text, t.colour, true, t.anchor));
   const label = `Scatter plot: ${yv.name} against ${xv.name}, ${single ? s.year : 'all years'}, ${pts.length} points.`;
   return `<svg class="sb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${parts.join('')}</svg>`;
 }
@@ -377,4 +408,111 @@ export function ratingTag(r: number | null): string {
   if (r == null) return `<span class="rt none mono">not scored</span>`;
   const cls = r >= 4 ? 'ok' : r >= 3 ? 'care' : 'warn';
   return `<span class="rt ${cls} mono">${r.toFixed(1)}/5</span>`;
+}
+
+// "How this number is made": the chain from source data to the answer, for the subject city,
+// with live values at every step. Solid arrows are exact arithmetic; a dashed edge marks an estimate.
+type Node = { kind: 'data' | 'estimate' | 'calc' | 'result'; title: string; value: string; note: string };
+
+const SHORT_SRC: Record<string, string> = {
+  tech_workers: 'Census + Labour Force Survey',
+  engineers: 'Labour Force Survey',
+  employment: 'Labour Force Survey',
+  population: 'StatCan population estimates',
+  tech_businesses: 'Canadian Business Counts',
+  systems_design: 'Canadian Business Counts',
+  all_businesses: 'Canadian Business Counts',
+  vc_deals: 'CVCA year-end reports',
+  vc_dollars: 'CVCA year-end reports',
+};
+
+function chain(ds: Dataset, v: Variable, view: ViewId, place: string, year: number, base: number): Node[] {
+  const raw = v.values[place]?.[String(year)] ?? null;
+  const est = v.censusYears && !v.censusYears.includes(year);
+  const nodes: Node[] = [
+    {
+      kind: est ? 'estimate' : 'data',
+      title: v.name,
+      value: `${fmt(raw, v, 'raw')}${v.unit === '$M CAD' ? '' : ` ${v.unit}`}`,
+      note: `${place}, ${year} · ${SHORT_SRC[v.id] ?? v.source} · ${v.rating == null ? 'not scored' : `${v.rating.toFixed(1)}/5`}${
+        est ? ' · survey estimate scaled to the Census' : v.censusYears ? ' · exact Census count' : ''
+      }`,
+    },
+  ];
+  const out = value(ds, v, view, place, year, base);
+  if (view === 'per') {
+    const pop = getVar(ds, 'population').values[place]?.[String(year)] ?? null;
+    nodes.push({
+      kind: 'calc',
+      title: `÷ population × ${v.perScale === 1000 ? '1,000' : '100,000'}`,
+      value: fmt(out, v, view),
+      note: `${fmt(pop, v, 'raw')} residents (metro)${v.geo === 'municipal' ? ' · city-limits count ÷ metro population' : ''}`,
+    });
+  } else if (view === 'share' || view === 'lq') {
+    const dId = v.share === 'jobs' ? 'employment' : 'all_businesses';
+    const d = getVar(ds, dId);
+    const dv = d.values[place]?.[String(year)] ?? null;
+    const share = value(ds, v, 'share', place, year);
+    nodes.push({
+      kind: 'calc',
+      title: `÷ ${d.name.toLowerCase()} × 100`,
+      value: fmt(share, v, 'share'),
+      note: `${fmt(dv, d, 'raw')} ${d.unit} · ${SHORT_SRC[dId]}`,
+    });
+    if (view === 'lq') {
+      const c = value(ds, v, 'share', 'Canada', year);
+      nodes.push({ kind: 'calc', title: '÷ Canada’s share', value: fmt(out, v, 'lq'), note: `Canada: ${fmt(c, v, 'share')} · above 1 = more concentrated` });
+    }
+  } else if (view === 'index') {
+    const b = v.values[place]?.[String(base)] ?? null;
+    nodes.push({ kind: 'calc', title: `÷ ${base} value × 100`, value: fmt(out, v, view), note: `${base}: ${fmt(b, v, 'raw')} ${v.unit}` });
+  } else {
+    nodes.push({ kind: 'calc', title: 'No size adjustment', value: fmt(out, v, view), note: 'Raw counts favour big cities' });
+  }
+  return nodes;
+}
+
+export function pipelineHtml(ds: Dataset, s: State): string {
+  const subj = ds.subject;
+  const yv = getVar(ds, s.y);
+  let rows: Node[][] = [];
+  let tail: Node[] = [];
+  if (s.mode === 'compare') {
+    const xv = getVar(ds, s.x);
+    const pts = points(ds, s);
+    const yr = s.year === 'all' ? Math.max(...pts.filter((p) => p.place === subj).map((p) => p.year), 0) : Number(s.year);
+    rows = [chain(ds, yv, s.yView, subj, yr, s.from), chain(ds, xv, s.xView, subj, yr, s.from)];
+    const f = fit(pts);
+    tail = [
+      { kind: 'calc', title: `Repeat for ${ds.cities.length} metros${s.year === 'all' ? ', every year' : ''}`, value: `n = ${pts.length}`, note: 'one dot per city-year' },
+      { kind: 'calc', title: 'Least-squares line', value: f ? `r = ${f.r.toFixed(2)}` : '–', note: f ? `${strength(f.r)} · r² = ${(f.r * f.r).toFixed(2)}` : 'too few points' },
+    ];
+  } else {
+    const view = s.yView;
+    const base = chain(ds, yv, view === 'index' ? 'raw' : view, subj, s.to, s.from);
+    if (view === 'index') base.splice(1, 1, ...chain(ds, yv, 'index', subj, s.to, s.from).slice(1));
+    rows = [base];
+    const list = changes(ds, yv, view === 'index' ? 'raw' : view, s.from, s.to);
+    const me = list.find((c) => c.place === subj);
+    const c = pctOrPts(yv, view === 'index' ? 'raw' : view, me?.from ?? null, me?.to ?? null);
+    tail = [{ kind: 'calc', title: `Change ${s.from} → ${s.to}`, value: c.big, note: `${fmt(me?.from ?? null, yv, view === 'index' ? 'raw' : view)} → ${fmt(me?.to ?? null, yv, view === 'index' ? 'raw' : view)}` }];
+    if (s.mode === 'rank') {
+      const r = rankOf(list, subj, s.rankBy);
+      const n = list.filter((x) => x[s.rankBy] != null).length;
+      tail.push({ kind: 'calc', title: `Repeat for ${n} metros, sort`, value: r ? `${ordinal(r)} of ${n}` : '–', note: `by ${s.rankBy === 'pct' ? '% change' : 'amount added'}` });
+    }
+  }
+  const node = (n: Node, last = false) =>
+    `<li class="pn ${n.kind}${last ? ' result' : ''}"><span class="pt">${esc(n.title)}</span><span class="pv mono">${esc(n.value)}</span><span class="pnote">${esc(n.note)}</span></li>`;
+  const rowHtml = (r: Node[], label?: string) =>
+    `<ol class="prow">${label ? `<li class="plab mono">${esc(label)}</li>` : ''}${r.map((n) => node(n)).join('')}</ol>`;
+  const inputs =
+    rows.length === 2
+      ? `<div class="pins">${rowHtml(rows[0], 'Y')}${rowHtml(rows[1], 'X')}</div>`
+      : `<div class="pins">${rowHtml(rows[0])}</div>`;
+  const t = tail.map((n, i) => node(n, i === tail.length - 1)).join('');
+  return (
+    `<div class="pipe-flow">${inputs}<ol class="prow tail">${t}</ol></div>` +
+    `<p class="pleg"><span><i class="data"></i>measured data</span><span><i class="estimate"></i>estimate</span><span><i class="calc"></i>calculation</span><span><i class="result"></i>answer</span><span>dashed border = survey estimate, not an exact count</span></p>`
+  );
 }
