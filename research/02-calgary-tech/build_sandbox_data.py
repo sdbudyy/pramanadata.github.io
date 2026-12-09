@@ -106,7 +106,7 @@ for place, years in dollar_gaps.items():
 
 SRC = {
     'census_lfs': 'StatCan Census 2016 and 2021 (98-400-X2016373, 98-10-0449-01) + Labour Force Survey (14-10-0467-01)',
-    'lfs': 'StatCan Labour Force Survey, annual (14-10-0416-01)',
+    'lfs': 'StatCan Labour Force Survey, annual, by CMA (14-10-0468-01; Canada row 14-10-0416-01)',
     'pop': 'StatCan population estimates by CMA (17-10-0148-01)',
     'cbc': 'StatCan Canadian Business Counts, with employees, December (33-10-0306 to 33-10-1097)',
     'cvca': 'CVCA Year-End VC Market Overview, 2023 to 2025 (city table)',
@@ -135,14 +135,14 @@ VARS = [
          data=pop),
     dict(id='tech_businesses', library='Businesses', name='Tech businesses', unit='businesses',
          short='tech businesses', source=SRC['cbc'], rating=4.4, geo='cma', share='businesses',
-         perScale=100000,
+         perScale=100000, seriesCaution=True,
          note='Employers in NAICS 5112/5132 software publishers, 5182 hosting and data processing, and 5415 '
               'computer systems design. December snapshot. Firms with no employees are not counted. '
               'StatCan advises care using these counts as a time series.',
          data=biz_tech),
     dict(id='systems_design', library='Businesses', name='Computer systems design firms', unit='businesses',
          short='systems design firms', source=SRC['cbc'], rating=4.4, geo='cma', share='businesses',
-         perScale=100000,
+         perScale=100000, seriesCaution=True,
          note='NAICS 5415 only: IT consulting and contracting. Drives most of the change in tech businesses.',
          data=biz_5415),
     dict(id='all_businesses', library='Businesses', name='All businesses with employees', unit='businesses',

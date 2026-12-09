@@ -399,15 +399,16 @@ export function sourcesHtml(ds: Dataset, s: State): string {
   return all
     .map(
       (v) =>
-        `<article><div class="hd"><h3>${esc(v.name)}</h3>${ratingTag(v.rating)}</div><p>${esc(v.note)}</p><p class="src mono">${esc(v.source)} · ${v.years[0]}–${v.years[1]} · ${v.geo === 'cma' ? 'metro area (CMA)' : 'city limits'}</p></article>`,
+        `<article><div class="hd"><h3>${esc(v.name)}</h3>${ratingTag(v.rating, v.seriesCaution)}</div><p>${esc(v.note)}</p><p class="src mono">${esc(v.source)} · ${v.years[0]}–${v.years[1]} · ${v.geo === 'cma' ? 'metro area (CMA)' : 'city limits'}</p></article>`,
     )
     .join('');
 }
 
-export function ratingTag(r: number | null): string {
+export function ratingTag(r: number | null, caution = false): string {
   if (r == null) return `<span class="rt none mono">not scored</span>`;
-  const cls = r >= 4 ? 'ok' : r >= 3 ? 'care' : 'warn';
-  return `<span class="rt ${cls} mono">${r.toFixed(1)}/5</span>`;
+  const cls = r >= 4 && !caution ? 'ok' : r >= 3 ? 'care' : 'warn';
+  const tip = caution ? ' title="Use with care across years: StatCan advises against comparing these counts between years"' : '';
+  return `<span class="rt ${cls} mono"${tip}>${r.toFixed(1)}/5${caution ? ' ⚠' : ''}</span>`;
 }
 
 // "How this number is made": the chain from source data to the answer, for the subject city,

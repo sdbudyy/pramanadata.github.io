@@ -95,7 +95,7 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
 6. Studies index, Builds page and log, Sandbox "coming soon" polish, 404 — **done (PR #7)**
 7. Per-study X link-preview images, speed and accessibility pass — **done (PR #8)**. Preview cards are built by
    `src/lib/og.ts` (satori + resvg, build time only) at `/studies/<slug>/og.png`.
-8. Sandbox v1 on Study 02 data — **in review**. Maths in `src/lib/sandbox.ts`, drawing in `src/lib/sandbox-render.ts`.
+8. Sandbox v1 on Study 02 data — **done (PR #13)**. Maths in `src/lib/sandbox.ts`, drawing in `src/lib/sandbox-render.ts`.
 
 ## Design references
 

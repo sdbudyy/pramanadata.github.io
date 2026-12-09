@@ -16,6 +16,7 @@ export type Variable = {
   lq?: boolean;
   perScale?: number;
   censusYears?: number[];
+  seriesCaution?: boolean; // the source advises against comparing across years
   note: string;
   years: [number, number];
   values: Record<string, Record<string, number>>;
@@ -242,14 +243,30 @@ export function checks(ds: Dataset, s: State): Check[] {
   // Weakest source: a result is only as strong as its weakest input.
   const rated = inputs.filter((v) => v.rating != null).sort((a, b) => (a.rating as number) - (b.rating as number));
   const weakest = rated[0];
+  const acrossYears = s.mode !== 'compare' || s.year === 'all';
   if (weakest) {
     const r = weakest.rating as number;
+    const capped = r >= 4 && acrossYears && inputs.some((v) => v.seriesCaution);
     out.push({
-      level: r >= 4 ? 'ok' : r >= 3 ? 'care' : 'warn',
+      level: r >= 4 && !capped ? 'ok' : r >= 3 ? 'care' : 'warn',
       title: `Weakest source: ${weakest.name}, ${r.toFixed(1)}/5`,
-      text: r >= 4 ? 'High confidence in the inputs.' : r >= 3 ? 'Use with care.' : 'Weak data. Treat any pattern as a hint, not a finding.',
+      text: capped
+        ? 'Well-rated sources, but business counts are not built for comparing years (see below).'
+        : r >= 4
+          ? 'High confidence in the inputs.'
+          : r >= 3
+            ? 'Use with care.'
+            : 'Weak data. Treat any pattern as a hint, not a finding.',
     });
   }
+
+  // Business Counts: StatCan advises against using them as a time series.
+  if (acrossYears && inputs.some((v) => v.seriesCaution))
+    out.push({
+      level: 'care',
+      title: 'Business counts across years: use with care',
+      text: 'StatCan advises against comparing Canadian Business Counts between years, because changes to its business register can move the counts. Treat changes as rough.',
+    });
 
   // Mixed geography: city-limits money against metro-area people.
   const geos = new Set(inputs.map((v) => v.geo));
@@ -298,15 +315,22 @@ export function checks(ds: Dataset, s: State): Check[] {
   } else {
     // Timelines and ranks: survey noise and the Census-to-survey seam.
     if (yv.censusYears) {
-      const exact = yv.censusYears.includes(s.from) && yv.censusYears.includes(s.to);
-      if (!exact)
+      const a = yv.censusYears.includes(s.from);
+      const b = yv.censusYears.includes(s.to);
+      if (a && b)
+        out.push({ level: 'ok', title: 'Exact Census counts', text: 'Both ends of this window are Census years, the most reliable comparison.' });
+      else if (a || b)
+        out.push({
+          level: 'care',
+          title: 'Census count against a survey estimate',
+          text: `${a ? s.from : s.to} is an exact Census count and ${a ? s.to : s.from} is a survey estimate. The two methods give different levels, so a change across that seam can be bigger or smaller than the real one (2020→2021 dips, 2021→2022 jumps). Compare survey year to survey year to check.`,
+        });
+      else
         out.push({
           level: 'care',
           title: 'Survey years are noisy',
-          text: 'Non-Census years are survey estimates. Single years swing by roughly ±9% to ±23% by city, so a change between two years can be partly noise.',
+          text: 'These years are survey estimates. Quarterly estimates carry a noise band of roughly ±9% to ±23% by city (our estimate, not StatCan’s margin of error); annual averages are steadier but a change between two years can still be partly noise.',
         });
-      if (exact)
-        out.push({ level: 'ok', title: 'Exact Census counts', text: 'Both ends of this window are Census years, the most reliable comparison.' });
     }
     const span = usableYears(ds, yv, s.yView === 'index' ? 'raw' : s.yView);
     if (span.length && span[0] > yv.years[0])

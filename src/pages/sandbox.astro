@@ -28,7 +28,7 @@ const GLOSSARY = [
   ['Share of jobs', 'Tech workers ÷ everyone employed in the metro. For businesses, tech firms ÷ all firms with employees.'],
   ['LQ (location quotient)', 'A city’s share of jobs ÷ Canada’s share. Above 1 means tech is more concentrated there than in Canada as a whole.'],
   ['Index', 'Every city set to 100 in the start year, so you compare growth paths rather than size.'],
-  ['Census vs survey', 'Census years (2016, 2021) are near-complete counts, drawn as ringed dots. Other years are Labour Force Survey estimates scaled to the Census, and they swing more.'],
+  ['Census vs survey', 'Census years (2016, 2021) are near-complete counts, drawn as ringed dots. Other years are Labour Force Survey estimates scaled to the Census, and they swing more. A change from a Census year to a survey year crosses a method seam, and the Sandbox flags it.'],
   ['CMA vs city limits', 'Most data covers the census metropolitan area (CMA), including suburbs. The VC data counts the city itself, so mixing the two gets flagged.'],
   ['Correlation (r)', 'How closely two variables move together, from −1 to +1. It says nothing about which one, if either, causes the other.'],
   ['n', 'How many points the result rests on. Seven cities over a few years is a small sample.'],
@@ -67,7 +67,7 @@ const GLOSSARY = [
                     {v.years[0]}–{v.years[1]} · {v.geo === 'cma' ? 'metro' : 'city limits'}
                   </span>
                 </button>
-                <Fragment set:html={ratingTag(v.rating)} />
+                <Fragment set:html={ratingTag(v.rating, v.seriesCaution)} />
                 <span class="role mono" data-role />
                 <button type="button" class="setx cmp-only mono" data-set-x={v.id} aria-label={`Put ${v.name} on the X axis`}>
                   X
