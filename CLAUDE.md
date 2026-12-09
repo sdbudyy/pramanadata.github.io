@@ -78,6 +78,9 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
   Timeline / Rank / Compare modes, size adjustments (raw, per resident, share, LQ, index) and guardrail checks
   (weakest source, mixed geography, small n, pooled years, shared denominator, survey noise, start-year
   sensitivity). Data: `src/data/sandbox-study-02.json`, rebuilt by `research/02-calgary-tech/build_sandbox_data.py`.
+  Stage 11: an animated welcome screen (experimental, for fun; once per session, "What is this?" reopens it),
+  a drag-and-drop "bench" (box 1 what to look at, box 2 against; tap a box on phones to open the library sheet)
+  and a "Suggest an idea" link (`data-message="idea"` in `MessageDialog`).
   The system-dynamics model builder (mockup: `Sandbox`) comes later as a second mode.
 - **About** — how the data and simulations are found and built first (transparency), then a short
   "who I am" (mockup: `About`). Include a one-line conflict-of-interest disclosure.
