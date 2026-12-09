@@ -1,0 +1,29 @@
+geo_municipality,year,deals,usd_or_cad,dollars_millions_cad,source,verification,role,rating
+Toronto,2025,165,CAD,4259,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Montreal,2025,87,CAD,831,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Calgary,2025,57,CAD,371,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Vancouver,2025,54,CAD,1117,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Waterloo,2025,17,CAD,17,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Ottawa,2025,15,CAD,127,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Kitchener,2025,15,CAD,94,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Edmonton,2025,12,CAD,90,CVCA Year-End 2025 VC Market Overview p37,read from report page (screenshot),evidence,3
+Toronto,2024,168,CAD,2155,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Montreal,2024,80,CAD,1282,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Vancouver,2024,64,CAD,2208,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Calgary,2024,63,CAD,630,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; matches CED/news figure 63 deals $630M,evidence,3
+Kitchener,2024,21,CAD,61,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Edmonton,2024,20,CAD,68,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Ottawa,2024,19,CAD,39,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Waterloo,2024,14,CAD,121,CVCA Year-End 2024 VC Market Overview p35,PDF text extraction; dollars matched by position - verify,evidence,2
+Toronto,2023,196,CAD,2106,CVCA Year-End 2023 VC Market Overview,PDF text extraction; top-4 dollars likely right,evidence,2
+Montreal,2023,100,CAD,1012,CVCA Year-End 2023 VC Market Overview,PDF text extraction; top-4 dollars likely right,evidence,2
+Vancouver,2023,64,CAD,726,CVCA Year-End 2023 VC Market Overview,PDF text extraction; top-4 dollars likely right,evidence,2
+Calgary,2023,64,CAD,501,CVCA Year-End 2023 VC Market Overview,PDF text extraction; top-4 dollars likely right,evidence,2
+Edmonton,2023,21,CAD,188,CVCA Year-End 2023 VC Market Overview,PDF text extraction; dollars uncertain,evidence,2
+Kitchener,2023,19,CAD,,CVCA Year-End 2023 VC Market Overview,deal count only; dollars garbled ($690M flagged as misaligned),evidence,2
+Waterloo,2023,19,CAD,,CVCA Year-End 2023 VC Market Overview,deal count only; dollars garbled,evidence,2
+Ottawa,2023,12,CAD,,CVCA Year-End 2023 VC Market Overview,deal count only; dollars garbled,evidence,2
+Calgary,2024,79,CAD,765,Rémillard Consulting Group 2024 annual (newswire),cross-check source; different deal coverage,context,3
+Toronto,2024,201,CAD,3345,Rémillard Consulting Group 2024 annual (newswire),cross-check source; different deal coverage,context,3
+Montreal,2024,66,CAD,1159,Rémillard Consulting Group 2024 annual (newswire),cross-check source; different deal coverage,context,3
+Vancouver,2024,118,CAD,1080,Rémillard Consulting Group 2024 annual (newswire),cross-check source; Burnaby listed separately ($906M),context,3

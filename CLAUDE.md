@@ -74,8 +74,11 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
 - **Learn** — "Same numbers. Two stories." Seven interactive lessons with progress tracking and
   confetti on completion: four tricks, two newsrooms, average vs median, correlation isn't causation,
   make it misleading, biased surveys, spot the trick (mockups: `Learn`, `LearnMobile`).
-- **Sandbox** — system-dynamics model builder. **Ships later**; at launch the page says "coming soon"
-  (prototype mockup: `Sandbox`).
+- **Sandbox** — v1 (beta, stage 8) is a data explorer over Study 02's datasets: library of rated variables,
+  Timeline / Rank / Compare modes, size adjustments (raw, per resident, share, LQ, index) and guardrail checks
+  (weakest source, mixed geography, small n, pooled years, shared denominator, survey noise, start-year
+  sensitivity). Data: `src/data/sandbox-study-02.json`, rebuilt by `research/02-calgary-tech/build_sandbox_data.py`.
+  The system-dynamics model builder (mockup: `Sandbox`) comes later as a second mode.
 - **About** — how the data and simulations are found and built first (transparency), then a short
   "who I am" (mockup: `About`). Include a one-line conflict-of-interest disclosure.
 - **No newsletter.** All "Subscribe" calls to action become "Follow on X".
@@ -92,6 +95,7 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
 6. Studies index, Builds page and log, Sandbox "coming soon" polish, 404 — **done (PR #7)**
 7. Per-study X link-preview images, speed and accessibility pass — **done (PR #8)**. Preview cards are built by
    `src/lib/og.ts` (satori + resvg, build time only) at `/studies/<slug>/og.png`.
+8. Sandbox v1 on Study 02 data — **in review**. Maths in `src/lib/sandbox.ts`, drawing in `src/lib/sandbox-render.ts`.
 
 ## Design references
 

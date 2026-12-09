@@ -1,320 +1,1038 @@
 ---
-// Sandbox: ships later. At launch the page says "coming soon" (CLAUDE.md) and
-// previews the prototype (mockup: Sandbox) without pretending it works yet.
+// Sandbox (beta): explore every dataset behind Study 02 and test the claim yourself.
+// Data: src/data/sandbox-study-02.json (built by research/02-calgary-tech/build_sandbox_data.py).
+// Maths: src/lib/sandbox.ts. Drawing: src/lib/sandbox-render.ts. Both run at build time for
+// the first render and in the browser for every change, so they can never disagree.
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
 import { url } from '../lib/url';
+import raw from '../data/sandbox-study-02.json';
+import { DEFAULT_STATE, type Dataset, viewsFor } from '../lib/sandbox';
+import { COLOURS, ratingTag, resultsHtml, sourcesHtml, timelineSvg, readout } from '../lib/sandbox-render';
 
-// The prototype's example model: one balancing feedback loop.
-const LOOP = [
-  { name: 'Population', note: 'stock · people', kind: 'measured' },
-  { name: 'Tightness', note: 'people ÷ housing capacity', kind: 'measured' },
-  { name: 'Median rent', note: 'responds to tightness', kind: 'estimated' },
-  { name: 'Rent-to-income', note: 'rent ÷ wages', kind: 'measured' },
-  { name: 'Migration feedback', note: 'slows growth above 30%', kind: 'assumed' },
+const ds = raw as unknown as Dataset;
+const s = DEFAULT_STATE;
+const base = url('');
+const libraries = [...new Set(ds.variables.map((v) => v.library))].map((name) => ({
+  name,
+  vars: ds.variables.filter((v) => v.library === name),
+}));
+const allYears = [...new Set(ds.variables.flatMap((v) => [v.years[0], v.years[1]]))];
+const yMin = Math.min(...allYears);
+const yMax = Math.max(...allYears);
+const years = Array.from({ length: yMax - yMin + 1 }, (_, i) => yMin + i);
+const studyUrl = url(`studies/${ds.study.slug}/`);
+
+const GLOSSARY = [
+  ['Raw count', 'The number as published: people, businesses, deals or dollars. Big cities win on raw counts almost by default.'],
+  ['Per resident', 'The count divided by the metro population. Shows how big tech is relative to the city. Small metros can top this view.'],
+  ['Share of jobs', 'Tech workers ÷ everyone employed in the metro. For businesses, tech firms ÷ all firms with employees.'],
+  ['LQ (location quotient)', 'A city’s share of jobs ÷ Canada’s share. Above 1 means tech is more concentrated there than in Canada as a whole.'],
+  ['Index', 'Every city set to 100 in the start year, so you compare growth paths rather than size.'],
+  ['Census vs survey', 'Census years (2016, 2021) are near-complete counts, drawn as ringed dots. Other years are Labour Force Survey estimates scaled to the Census, and they swing more.'],
+  ['CMA vs city limits', 'Most data covers the census metropolitan area (CMA), including suburbs. The VC data counts the city itself, so mixing the two gets flagged.'],
+  ['Correlation (r)', 'How closely two variables move together, from −1 to +1. It says nothing about which one, if either, causes the other.'],
+  ['n', 'How many points the result rests on. Seven cities over a few years is a small sample.'],
+  ['Source rating', 'The study’s 1–5 score for each source: authority, published method, recency, fit to the question and independence. ≥4 high confidence, 3–3.9 use with care, below 3 weak.'],
 ];
-const KIND = {
-  measured: { label: 'measured data', color: '#9FE0B8' },
-  estimated: { label: 'estimated from data', color: '#9CD3F0' },
-  assumed: { label: 'assumption', color: '#FFB08A' },
-} as const;
 ---
 
-<Base title="Sandbox (coming soon)" description="Build your own model of Calgary from real datasets. Coming soon.">
-  <section class="grid-bg soon">
-    <div class="wrap inner">
-      <p class="eyebrow">Sandbox · coming soon</p>
-      <h1>Build your own model of Calgary.</h1>
+<Base
+  title="Sandbox (beta)"
+  description="Explore every dataset behind Study 02 and test whether Calgary really is Canada's fastest-growing tech city."
+>
+  <section class="grid-bg sb-hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Sandbox · beta · Study 02 data</p>
+      <h1>Test the Calgary tech claim yourself.</h1>
       <p class="muted lead">
-        Combine real datasets, set your own assumptions, and watch how each one moves the answer. It’s being refined
-        before launch, so the numbers you play with are ones I can stand behind.
+        Every dataset behind <a href={studyUrl}>Study 02</a>, in one place. Change the measure, the size adjustment or the
+        years, and see whether Calgary still comes out on top.
       </p>
-      <ul class="list">
-        <li><span class="mono n">01</span>Pick datasets from grouped libraries: housing, people, work, prices.</li>
-        <li><span class="mono n">02</span>Link them with feedback loops and set every assumption with a slider.</li>
-        <li><span class="mono n">03</span>See the range of outcomes, what matters most, and how the model scores against history.</li>
-      </ul>
-      <div class="actions">
-        <a class="btn btn-primary" href={SITE.xUrl} rel="me noopener" target="_blank">Follow on X for the launch</a>
-        <a class="btn btn-ghost" href={url('learn/')}>Try the Learn lessons</a>
-      </div>
     </div>
   </section>
 
-  <section class="wrap preview-sec" aria-labelledby="pv-h">
-    <div class="pv-head">
-      <div>
-        <p class="part">A LOOK AT THE PROTOTYPE</p>
-        <h2 id="pv-h">One question, one loop</h2>
+  <div class="sb" id="sandbox" data-base={base}>
+    <aside class="sb-lib" aria-labelledby="lib-h">
+      <h2 id="lib-h" class="k">DATA LIBRARY</h2>
+      <p class="hint">Tap a dataset to chart it.<span class="cmp-only"> Use <b class="mono">X</b> to put it on the other axis.</span></p>
+      {
+        libraries.map((g) => (
+          <div class="grp">
+            <h3>{g.name}</h3>
+            {g.vars.map((v) => (
+              <div class="card" data-card={v.id}>
+                <button type="button" class="pick" data-set-y={v.id} aria-label={`Chart ${v.name}`}>
+                  <span class="nm">{v.name}</span>
+                  <span class="meta mono">
+                    {v.years[0]}–{v.years[1]} · {v.geo === 'cma' ? 'metro' : 'city limits'}
+                  </span>
+                </button>
+                <Fragment set:html={ratingTag(v.rating)} />
+                <span class="role mono" data-role />
+                <button type="button" class="setx cmp-only mono" data-set-x={v.id} aria-label={`Put ${v.name} on the X axis`}>
+                  X
+                </button>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+      <a class="dl mono" href={url('sandbox/study-02.csv')} download>↓ Download all data (CSV)</a>
+    </aside>
+
+    <section class="sb-main" aria-label="Chart">
+      <div class="tabs" role="tablist" aria-label="Chart type">
+        <button type="button" role="tab" data-mode="timeline" aria-selected="true">Timeline</button>
+        <button type="button" role="tab" data-mode="rank" aria-selected="false">Rank</button>
+        <button type="button" role="tab" data-mode="compare" aria-selected="false">Compare</button>
       </div>
-      <span class="tag">PREVIEW · NOT LIVE YET</span>
-    </div>
+      <p class="mode-help muted" data-help>See how each city changes over time.</p>
 
-    <div class="panel q">
-      <p class="k">QUESTION</p>
-      <p class="qt">Where is Calgary’s rent-to-income ratio heading by 2035?</p>
-    </div>
+      <div class="controls">
+        <label class="fld">
+          <span class="k" data-y-label>MEASURE</span>
+          <select data-ctl="y">
+            {
+              libraries.map((g) => (
+                <optgroup label={g.name}>
+                  {g.vars.map((v) => (
+                    <option value={v.id} selected={v.id === s.y}>
+                      {v.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+        </label>
+        <div class="fld">
+          <span class="k">SIZE ADJUSTMENT</span>
+          <div class="seg" role="group" aria-label="Size adjustment" data-views="yView">
+            {
+              viewsFor(ds.variables[0], s.mode).map((o) => (
+                <button type="button" data-view={o.id} aria-pressed={o.id === s.yView ? 'true' : 'false'}>
+                  {o.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
 
-    <div class="panel">
-      <p class="k">THE MODEL · A BALANCING FEEDBACK LOOP</p>
-      <ol class="loop">
-        {
-          LOOP.map((n, i) => (
-            <li style={`--c:${KIND[n.kind as keyof typeof KIND].color}`}>
-              <span class="node">
-                <span class="nn">{n.name}</span>
-                <span class="nt">{n.note}</span>
-              </span>
-              <span class="arrow" aria-hidden="true">{i === LOOP.length - 1 ? '↻' : '→'}</span>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="muted small">
-        High rent slows how fast people move in, which eases the pressure on rent: the loop pushes back against itself.
-        The arrow at the end leads back to population.
+        <label class="fld cmp-only">
+          <span class="k">AGAINST (X AXIS)</span>
+          <select data-ctl="x">
+            {
+              libraries.map((g) => (
+                <optgroup label={g.name}>
+                  {g.vars.map((v) => (
+                    <option value={v.id} selected={v.id === s.x}>
+                      {v.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+        </label>
+        <div class="fld cmp-only">
+          <span class="k">X SIZE ADJUSTMENT</span>
+          <div class="seg" role="group" aria-label="X axis size adjustment" data-views="xView"></div>
+        </div>
+
+        <div class="row">
+          <label class="fld sm cmp-only">
+            <span class="k">YEAR</span>
+            <select data-ctl="year"><option value="2025">2025</option></select>
+          </label>
+          <label class="fld sm time-only">
+            <span class="k">FROM</span>
+            <select data-ctl="from">{years.map((y) => <option value={y} selected={y === s.from}>{y}</option>)}</select>
+          </label>
+          <label class="fld sm time-only">
+            <span class="k">TO</span>
+            <select data-ctl="to">{years.map((y) => <option value={y} selected={y === s.to}>{y}</option>)}</select>
+          </label>
+          <label class="fld sm">
+            <span class="k"><i class="sw" style={`background:${COLOURS.hl}`}></i>COMPARE WITH</span>
+            <select data-ctl="hl">
+              {ds.places.filter((p) => p !== ds.subject && p !== 'Canada').map((p) => <option value={p} selected={p === s.hl}>{p}</option>)}
+            </select>
+          </label>
+          <div class="fld sm rank-only">
+            <span class="k">RANK BY</span>
+            <div class="seg" role="group" aria-label="Rank by" data-rankby>
+              <button type="button" data-rank="pct" aria-pressed="true">% change</button>
+              <button type="button" data-rank="abs" aria-pressed="false">Amount added</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="chart">
+        <div data-chart set:html={timelineSvg(ds, s)} />
+        <p class="readout" data-readout set:html={readout(ds, s, s.to)} />
+        <figcaption class="cap">
+          <span class="legend">
+            <span><i style={`background:${COLOURS.subject}`}></i>{ds.subject}</span>
+            <span><i style={`background:${COLOURS.hl}`}></i><b data-hl-name>{s.hl}</b></span>
+            <span><i style={`background:${COLOURS.other}`}></i>Other metros</span>
+            <span class="time-only"><i class="ring"></i>Census count</span>
+          </span>
+          <span data-caption>Axis starts at zero. Sources and notes below.</span>
+        </figcaption>
+      </figure>
+
+      <div class="acts">
+        <button type="button" class="btn btn-ghost" data-copy>Copy link to this view</button>
+        <a class="btn btn-ghost" href={studyUrl}>Read the study</a>
+      </div>
+    </section>
+
+    <aside class="sb-res" aria-label="Results" aria-live="polite">
+      <div data-results set:html={resultsHtml(ds, s, base)} />
+    </aside>
+  </div>
+
+  <section class="wrap sb-sec" aria-labelledby="src-h">
+    <h2 id="src-h">About the data in this view</h2>
+    <div class="srcs" data-sources set:html={sourcesHtml(ds, s)} />
+  </section>
+
+  <section class="wrap sb-sec" aria-labelledby="gl-h">
+    <h2 id="gl-h">Glossary</h2>
+    <dl class="gloss">
+      {GLOSSARY.map(([t, d]) => (
+        <div>
+          <dt class="mono">{t}</dt>
+          <dd>{d}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap sb-sec last">
+    <div class="panel next">
+      <p class="k">COMING NEXT</p>
+      <p>
+        A model builder: link datasets with feedback loops, set every assumption with a slider, and see the range of outcomes.
+        It ships once its inputs are ones I can stand behind. New studies will add their data to this library.
       </p>
-      <div class="legend">
-        {Object.values(KIND).map((k) => <span><i style={`background:${k.color}`}></i>{k.label}</span>)}
-      </div>
-    </div>
-
-    <div class="promise">
-      <div class="panel">
-        <p class="k">EVERY MODEL SHIPS WITH</p>
-        <ul class="ticks">
-          <li>A report card: backtest error against a naive baseline, and its overfit risk stated plainly</li>
-          <li>A sensitivity chart showing which input moves the answer most</li>
-          <li>An 80% range from 200 runs, not a single number</li>
-          <li>A plain-language glossary for every term, with the exact formula used</li>
-        </ul>
-      </div>
-      <div class="panel warnbox">
-        <p class="k warn">WHY IT ISN’T LIVE</p>
-        <p>
-          Some inputs are still placeholders, like the migration feedback factor. I won’t publish a tool that lets you
-          produce confident-looking numbers from guesses I haven’t checked.
-        </p>
-      </div>
     </div>
   </section>
 </Base>
 
-<style>
-  .soon {
-    border-bottom: 1px solid var(--line);
-  }
-  .inner {
-    padding-block: clamp(48px, 10vw, 104px);
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  h1 {
-    font-size: clamp(34px, 7vw, 60px);
-    max-width: 820px;
-  }
-  .lead {
-    font-size: 18px;
-    max-width: 680px;
-  }
-  .list {
-    list-style: none;
-    margin: 8px 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 680px;
-  }
-  .list li {
-    display: flex;
-    gap: 14px;
-  }
-  .n {
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 8px;
+<script>
+  import raw from '../data/sandbox-study-02.json';
+  import {
+    type Dataset,
+    type State,
+    type ViewId,
+    compareYears,
+    fromQuery,
+    getVar,
+    normalise,
+    toQuery,
+    usableYears,
+    viewsFor,
+  } from '../lib/sandbox';
+  import { rankHtml, readout, resultsHtml, scatterSvg, sourcesHtml, timelineSvg } from '../lib/sandbox-render';
+
+  const ds = raw as unknown as Dataset;
+  const root = document.getElementById('sandbox') as HTMLElement;
+  const base = root.dataset.base ?? '/';
+  const $ = <T extends Element>(sel: string, el: ParentNode = document) => el.querySelector(sel) as T;
+  const $$ = (sel: string, el: ParentNode = document) => [...el.querySelectorAll(sel)] as HTMLElement[];
+
+  let s: State = fromQuery(ds, location.search);
+  const HELP = {
+    timeline: 'See how each city changes over time. Drag or tap the chart to read any year.',
+    rank: 'Rank the cities on how much they changed between two years, by percent and by amount.',
+    compare: 'Plot one measure against another. Each dot is a city in a year.',
+  };
+
+  function setOptions(sel: HTMLSelectElement, vals: (string | number)[], current: string | number, labels?: Record<string, string>) {
+    sel.innerHTML = vals.map((v) => `<option value="${v}"${String(v) === String(current) ? ' selected' : ''}>${labels?.[v] ?? v}</option>`).join('');
   }
 
-  .preview-sec {
-    padding-top: 64px;
+  function segButtons(el: HTMLElement, key: 'yView' | 'xView') {
+    const v = getVar(ds, key === 'yView' ? s.y : s.x);
+    el.innerHTML = viewsFor(v, key === 'xView' ? 'compare' : s.mode)
+      .map((o) => `<button type="button" data-view="${o.id}" aria-pressed="${o.id === s[key]}">${o.label}</button>`)
+      .join('');
+  }
+
+  function syncControls() {
+    root.dataset.mode = s.mode;
+    $$('[data-mode]', root).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === s.mode)));
+    ($('[data-help]', root) as HTMLElement).textContent = HELP[s.mode];
+    ($('[data-y-label]', root) as HTMLElement).textContent = s.mode === 'compare' ? 'MEASURE (Y AXIS)' : 'MEASURE';
+    ($('[data-ctl="y"]', root) as HTMLSelectElement).value = s.y;
+    ($('[data-ctl="x"]', root) as HTMLSelectElement).value = s.x;
+    ($('[data-ctl="hl"]', root) as HTMLSelectElement).value = s.hl;
+    segButtons($('[data-views="yView"]', root), 'yView');
+    segButtons($('[data-views="xView"]', root), 'xView');
+    const yv = getVar(ds, s.y);
+    const yrs = usableYears(ds, yv, s.yView === 'index' ? 'raw' : s.yView);
+    setOptions($('[data-ctl="from"]', root), yrs.slice(0, -1), s.from);
+    setOptions($('[data-ctl="to"]', root), yrs.filter((y) => y > s.from), s.to);
+    setOptions($('[data-ctl="year"]', root), [...compareYears(ds, s).reverse(), 'all'], s.year, { all: 'All years' });
+    $$('[data-rank]', root).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rank === s.rankBy)));
+    ($('[data-hl-name]', root) as HTMLElement).textContent = s.hl;
+    $$('[data-card]', root).forEach((c) => {
+      const id = c.dataset.card;
+      const role = id === s.y ? (s.mode === 'compare' ? 'Y' : 'ON') : s.mode === 'compare' && id === s.x ? 'X' : '';
+      c.classList.toggle('used', !!role);
+      ($('[data-role]', c) as HTMLElement).textContent = role;
+    });
+  }
+
+  // Draw the SVG at the size it is shown, so text stays readable on phones.
+  function chartWidth() {
+    const el = $('[data-chart]', root) as HTMLElement;
+    return Math.round(Math.max(320, Math.min(720, el.clientWidth || 720)));
+  }
+  let lastW = 0;
+  addEventListener('resize', () => {
+    const w = chartWidth();
+    if (Math.abs(w - lastW) > 40) {
+      lastW = w;
+      render();
+    }
+  });
+
+  let readYear = s.to;
+  function render() {
+    s = normalise(ds, s);
+    syncControls();
+    const chart = $('[data-chart]', root) as HTMLElement;
+    const w = chartWidth();
+    chart.innerHTML = s.mode === 'timeline' ? timelineSvg(ds, s, w) : s.mode === 'rank' ? rankHtml(ds, s) : scatterSvg(ds, s, w);
+    readYear = s.to;
+    ($('[data-readout]', root) as HTMLElement).innerHTML = s.mode === 'timeline' ? readout(ds, s, readYear) : '';
+    ($('[data-results]', root) as HTMLElement).innerHTML = resultsHtml(ds, s, base);
+    ($('[data-sources]') as HTMLElement).innerHTML = sourcesHtml(ds, s);
+    const cap = $('[data-caption]', root) as HTMLElement;
+    cap.textContent =
+      s.mode === 'compare'
+        ? 'Both axes start at zero. Dashed line: least-squares fit. Tap a dot for its values.'
+        : s.mode === 'rank'
+          ? 'Bars show the ranked measure; both % change and amount added are listed. Sources below.'
+          : 'Axis starts at zero. Shaded band: COVID era. Dotted lines: your from/to years.';
+    history.replaceState(null, '', location.pathname + toQuery(s));
+  }
+
+  function update(patch: Partial<State>) {
+    s = { ...s, ...patch };
+    render();
+  }
+
+  root.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest('button, circle') as HTMLElement | null;
+    if (!t) return;
+    if (t.dataset.mode) update({ mode: t.dataset.mode as State['mode'] });
+    else if (t.dataset.setY) {
+      update({ y: t.dataset.setY });
+      if (matchMedia('(max-width: 1023px)').matches) $('.sb-main', root).scrollIntoView({ block: 'start' });
+    } else if (t.dataset.setX) update({ x: t.dataset.setX, mode: 'compare' });
+    else if (t.dataset.view) {
+      const key = (t.closest('[data-views]') as HTMLElement).dataset.views as 'yView' | 'xView';
+      update({ [key]: t.dataset.view as ViewId });
+    } else if (t.dataset.rank) update({ rankBy: t.dataset.rank as 'pct' | 'abs' });
+    else if (t.hasAttribute('data-copy')) {
+      navigator.clipboard?.writeText(location.href).then(() => {
+        t.textContent = 'Link copied';
+        setTimeout(() => (t.textContent = 'Copy link to this view'), 1800);
+      });
+    } else if (t.classList.contains('sb-pt')) {
+      ($('[data-readout]', root) as HTMLElement).textContent = t.dataset.tip ?? '';
+    }
+  });
+
+  root.addEventListener('change', (e) => {
+    const t = e.target as HTMLSelectElement;
+    const k = t.dataset.ctl;
+    if (!k) return;
+    if (k === 'from' || k === 'to') update({ [k]: Number(t.value) });
+    else update({ [k]: t.value } as Partial<State>);
+  });
+
+  // Timeline read-out: hover or drag across the chart.
+  function scrub(e: PointerEvent) {
+    if (s.mode !== 'timeline') return;
+    const svg = $('[data-chart] svg', root) as SVGSVGElement | null;
+    if (!svg) return;
+    const hits = $$('.sb-hit', svg);
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const x = pt.matrixTransform(ctm.inverse()).x;
+    let best = hits[0];
+    for (const h of hits) if (Math.abs(Number(h.dataset.x) - x) < Math.abs(Number(best.dataset.x) - x)) best = h;
+    if (!best) return;
+    const year = Number(best.dataset.year);
+    const guide = $('.sb-guide', svg) as SVGLineElement;
+    guide.setAttribute('x1', best.dataset.x as string);
+    guide.setAttribute('x2', best.dataset.x as string);
+    guide.setAttribute('visibility', 'visible');
+    if (year !== readYear) {
+      readYear = year;
+      ($('[data-readout]', root) as HTMLElement).innerHTML = readout(ds, s, year);
+    }
+  }
+  const chartEl = $('[data-chart]', root) as HTMLElement;
+  chartEl.addEventListener('pointermove', scrub);
+  chartEl.addEventListener('pointerdown', scrub);
+
+  render();
+</script>
+
+<style>
+  .sb-hero {
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-in {
+    padding-block: clamp(28px, 5vw, 56px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
   }
-  .pv-head {
+  h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    max-width: 860px;
+  }
+  .lead {
+    font-size: 17px;
+    max-width: 720px;
+  }
+
+  /* Three-column app: library | chart | results */
+  .sb {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 340px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sb :global(.k) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    margin: 0;
+  }
+  .sb-lib {
+    background: var(--bg-alt);
+    border-right: 1px solid var(--line);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .grp {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .grp h3 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    letter-spacing: 0;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    padding-right: 8px;
+  }
+  .card.used {
+    border-color: var(--accent);
+  }
+  .pick {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    text-align: left;
+    padding: 8px 4px 8px 10px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .pick .nm {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .pick .meta {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .role {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .role:empty {
+    display: none;
+  }
+  .setx {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--line-control);
+    background: transparent;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .setx:hover {
+    background: var(--bg-raised);
+  }
+  .sb :global(.rt) {
+    flex: none;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .sb :global(.rt.ok),
+  .srcs :global(.rt.ok) {
+    color: var(--ok);
+    background: var(--ok-bg);
+  }
+  .sb :global(.rt.care),
+  .srcs :global(.rt.care) {
+    color: var(--warn);
+    background: var(--warn-bg);
+  }
+  .sb :global(.rt.warn),
+  .srcs :global(.rt.warn) {
+    color: #10282b;
+    background: var(--warn);
+  }
+  .sb :global(.rt.none),
+  .srcs :global(.rt.none) {
+    color: var(--text-3);
+    border: 1px solid var(--line-control);
+  }
+  .dl {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .sb-main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .tabs {
+    display: inline-flex;
+    align-self: flex-start;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .tabs button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .tabs button[aria-selected='true'] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .mode-help {
+    font-size: 14px;
+  }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fld {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
+  select {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-control);
+    background: var(--bg-alt);
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .seg :global(button) {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-control);
+    background: transparent;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .seg :global(button[aria-pressed='true']) {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+    font-weight: 600;
+  }
+  .sw {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+  }
+
+  /* Mode-specific controls */
+  .cmp-only,
+  .rank-only {
+    display: none !important;
+  }
+  .sb[data-mode='compare'] .cmp-only {
+    display: flex !important;
+  }
+  .sb[data-mode='compare'] .hint .cmp-only {
+    display: inline !important;
+  }
+  .sb[data-mode='rank'] .rank-only {
+    display: flex !important;
+  }
+  .sb[data-mode='compare'] .time-only {
+    display: none !important;
+  }
+  .sb[data-mode='rank'] .legend .time-only {
+    display: none;
+  }
+
+  .chart {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chart :global(.sb-svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: pan-y;
+  }
+  .chart :global(.sb-tick) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-3);
+  }
+  .chart :global(.sb-axis) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--text-2);
+  }
+  .chart :global(.sb-era) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--text-3);
+  }
+  .chart :global(.sb-lab) {
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+  .chart :global(.sb-lab.strong) {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .chart :global(.sb-pt) {
+    cursor: pointer;
+  }
+  .readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 13px;
+    color: var(--text-2);
+    min-height: 20px;
+  }
+  .readout :global(i),
+  .legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+  }
+  .legend i.ring {
+    border-radius: 50%;
+    border: 2px solid var(--text-2);
+    background: transparent;
+  }
+  .cap {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-end;
-    gap: 8px 16px;
-    margin-bottom: 8px;
-  }
-  .part {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--accent);
-  }
-  h2 {
-    font-size: 36px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--warn);
-    border: 1px solid rgb(255 176 138 / 0.4);
-    padding: 3px 8px;
-    border-radius: 4px;
-  }
-  .panel {
-    background: var(--bg-alt);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .k {
-    font-family: var(--font-mono);
+    gap: 6px 16px;
     font-size: 12px;
     color: var(--text-3);
-  }
-  .k.warn {
-    color: var(--warn);
-  }
-  .qt {
-    font-family: var(--font-mono);
-    font-size: 22px;
-    font-weight: 600;
-  }
-  .loop {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 10px;
-  }
-  .loop li {
-    flex: 1 1 160px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .node {
-    flex: 1;
-    min-height: 84px;
-    border: 1px solid var(--c);
-    border-left-width: 4px;
-    border-radius: 10px;
-    background: var(--bg);
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-  }
-  .nn {
-    font-weight: 600;
-  }
-  .nt {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-3);
-  }
-  .arrow {
-    flex: none;
-    font-family: var(--font-mono);
-    font-size: 18px;
-    color: var(--text-3);
-  }
-  .small {
-    font-size: 14px;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 4px 14px;
+    color: var(--text-2);
+  }
+  .legend b {
+    font-weight: 400;
+  }
+
+  /* Rank bars (HTML, so they reflow on phones) */
+  .chart :global(.sb-rank ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .chart :global(.sb-rank-head) {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-3);
+    padding: 4px 2px 8px;
+  }
+  .chart :global(.sb-rank li) {
+    display: grid;
+    grid-template-columns: 22px 88px minmax(0, 1fr) 118px;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    font-size: 14px;
+  }
+  .chart :global(.sb-rank .rk) {
+    color: var(--text-3);
+    font-size: 12px;
+  }
+  .chart :global(.sb-rank li.is-subject .nm),
+  .chart :global(.sb-rank li.is-hl .nm) {
+    font-weight: 600;
+  }
+  .chart :global(.sb-rank .track) {
+    position: relative;
+    height: 16px;
+    background: var(--bg-raised);
+    border-radius: 3px;
+  }
+  .chart :global(.sb-rank .zero) {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--text-3);
+  }
+  .chart :global(.sb-rank .bar) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px;
+  }
+  .chart :global(.sb-rank .vals) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+    font-size: 13px;
+  }
+  .chart :global(.sb-rank .vals span) {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .chart :global(.sb-note) {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 8px;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Results */
+  .sb-res {
+    background: var(--bg-alt);
+    border-left: 1px solid var(--line);
+    padding: 20px;
+  }
+  .sb-res :global(> div) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 84px;
+  }
+  .sb-res :global(.big) {
+    font-family: var(--font-mono);
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--accent);
+  }
+  .sb-res :global(.big span) {
+    font-size: 18px;
+    color: var(--text-2);
+  }
+  .sb-res :global(.sub) {
+    font-family: var(--font-mono);
     font-size: 13px;
     color: var(--text-2);
   }
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .legend i {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-  }
-  .promise {
+  .sb-res :global(.line) {
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
+    gap: 8px;
+    font-size: 14px;
+    align-items: baseline;
   }
-  .promise .panel {
-    flex: 1 1 380px;
-    min-width: 0;
+  .sb-res :global(.line i) {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
   }
-  .ticks {
-    margin: 0;
-    padding-left: 20px;
+  .sb-res :global(.starts) {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    background: var(--bg);
+  }
+  .sb-res :global(.dots) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sb-res :global(.dots span) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 42px;
+    padding: 4px 6px;
+    border: 1px solid var(--line-control);
+    border-radius: 6px;
+  }
+  .sb-res :global(.dots span.on) {
+    border-color: var(--accent);
+    background: var(--warn-bg);
+  }
+  .sb-res :global(.dots b) {
+    font-size: 14px;
+  }
+  .sb-res :global(.dots small) {
+    font-size: 10px;
+    color: var(--text-3);
+  }
+  .sb-res :global(.checks ul) {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sb-res :global(.checks li) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--line-control);
+    background: var(--bg);
+    font-size: 13px;
+  }
+  .sb-res :global(.checks li span) {
     color: var(--text-2);
   }
-  .warnbox {
+  .sb-res :global(.checks li.ok) {
+    border-left-color: var(--ok);
+  }
+  .sb-res :global(.checks li.care) {
+    border-left-color: var(--warn);
+  }
+  .sb-res :global(.checks li.warn) {
+    border-left-color: var(--accent);
     background: var(--warn-bg);
-    border-color: rgb(255 122 61 / 0.4);
   }
 
-  @media (max-width: 760px) {
-    .preview-sec {
-      padding-top: 40px;
+  /* Below the app */
+  .sb-sec {
+    padding-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sb-sec.last {
+    padding-bottom: 24px;
+  }
+  .sb-sec h2 {
+    font-size: 26px;
+  }
+  .srcs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .srcs :global(article) {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .srcs :global(.hd) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .srcs :global(h3) {
+    font-size: 15px;
+  }
+  .srcs :global(.rt) {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .srcs :global(.src) {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .gloss {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px 20px;
+  }
+  .gloss div {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .gloss dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .gloss dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+  .next {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .next .k {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Tablet: results move under the chart */
+  @media (max-width: 1180px) {
+    .sb {
+      grid-template-columns: 240px minmax(0, 1fr);
     }
-    h2 {
-      font-size: 26px;
+    .sb-res {
+      grid-column: 2;
+      border-left: 0;
+      border-top: 1px solid var(--line);
     }
-    .panel {
-      padding: 18px;
-      border-radius: 14px;
+    .sb-lib {
+      grid-row: 1 / span 2;
     }
-    .qt {
-      font-size: 18px;
-    }
-    /* The loop reads top to bottom on a phone */
-    .loop {
+  }
+  /* Phone: one column. Chart first, then results, then the library. */
+  @media (max-width: 1023px) {
+    .sb {
+      display: flex;
       flex-direction: column;
-      gap: 6px;
     }
-    .loop li {
-      flex: none;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 6px;
+    .sb-main {
+      order: 1;
+      padding: 16px;
     }
-    .node {
-      min-height: 0;
+    .sb-res {
+      order: 2;
+      padding: 16px;
     }
-    .arrow {
-      align-self: center;
-      transform: rotate(90deg);
+    .sb-res :global(> div) {
+      position: static;
     }
-    .loop li:last-child .arrow {
-      transform: none;
+    .sb-lib {
+      order: 3;
+      border-right: 0;
+      border-top: 1px solid var(--line);
+      padding: 16px;
     }
-    .promise .panel {
-      flex-basis: 100%;
+    .tabs {
+      align-self: stretch;
+    }
+    .tabs button {
+      flex: 1;
+      padding: 8px;
+    }
+    .row .fld {
+      flex: 1 1 140px;
+    }
+    .chart {
+      padding: 8px;
+      margin-inline: -4px;
+    }
+    .chart :global(.sb-rank li) {
+      grid-template-columns: 18px 76px minmax(0, 1fr) 96px;
+      gap: 8px;
+    }
+    .sb-res :global(.big) {
+      font-size: 38px;
     }
   }
 </style>
