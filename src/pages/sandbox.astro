@@ -4,6 +4,7 @@
 // Maths: src/lib/sandbox.ts. Drawing: src/lib/sandbox-render.ts. Both run at build time for
 // the first render and in the browser for every change, so they can never disagree.
 import Base from '../layouts/Base.astro';
+import MessageDialog from '../components/MessageDialog.astro';
 import { url } from '../lib/url';
 import raw from '../data/sandbox-study-02.json';
 import { DEFAULT_STATE, type Dataset, viewsFor } from '../lib/sandbox';
@@ -37,31 +38,62 @@ const GLOSSARY = [
 ---
 
 <Base
-  title="Sandbox (Beta)"
+  title="Sandbox (Experimental)"
   description="Explore every dataset behind Study 01 and test whether Calgary really is Canada's fastest-growing tech city."
 >
-  <section class="grid-bg sb-hero">
-    <div class="wrap hero-in">
-      <p class="eyebrow">Sandbox · beta · Study 01 data</p>
-      <h1>Test the Calgary Tech Claim Yourself.</h1>
-      <p class="muted lead">
-        Every dataset behind <a href={studyUrl}>Study 01</a>, in one place. Change the measure, the size adjustment or the
-        years, and see whether Calgary still comes out on top.
+  <!-- Welcome: shown once per visit (session). Plain HTML so it paints at once; the script below animates the background. -->
+  <div class="intro" data-intro role="dialog" aria-modal="true" aria-labelledby="intro-h" hidden>
+    <canvas class="intro-bg" data-intro-bg aria-hidden="true"></canvas>
+    <div class="intro-card">
+      <p class="eyebrow">Sandbox · experimental</p>
+      <h2 id="intro-h">A Place to Play With Real Data.</h2>
+      <p class="intro-lead">
+        This is an experiment, built for fun and for your curiosity. Drag datasets onto the bench, twist them, put them
+        side by side, and see what happens.
       </p>
+      <ul class="intro-pts">
+        <li><b class="mono">Real numbers.</b> Statistics Canada and CVCA data from <a href={studyUrl}>Study 01</a>, each with a trust rating.</li>
+        <li><b class="mono">Your exploration.</b> What you make here isn’t a finding. Built-in checks flag the traps as you go.</li>
+        <li><b class="mono">Still changing.</b> New datasets and new ways to play will be added.</li>
+      </ul>
+      <div class="intro-acts">
+        <button type="button" class="btn btn-primary" data-intro-close>Start playing</button>
+        <button type="button" class="btn btn-ghost" data-message="idea">Suggest a new way to play →</button>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    try {
+      if (!sessionStorage.getItem('pramana-sandbox-intro')) document.querySelector('[data-intro]').hidden = false;
+    } catch (e) {
+      document.querySelector('[data-intro]').hidden = false;
+    }
+  </script>
+
+  <section class="grid-bg sb-top">
+    <div class="wrap top-in">
+      <div class="top-t">
+        <p class="eyebrow">Sandbox · experimental · Study 01 data</p>
+        <h1>Play With the Data.</h1>
+      </div>
+      <div class="top-acts">
+        <button type="button" class="btn btn-ghost" data-intro-open>What is this?</button>
+        <button type="button" class="btn btn-ghost" data-message="idea">Suggest an idea</button>
+      </div>
     </div>
   </section>
 
   <div class="sb" id="sandbox" data-base={base}>
     <aside class="sb-lib" aria-labelledby="lib-h">
       <h2 id="lib-h" class="k">DATA LIBRARY</h2>
-      <p class="hint">Tap a dataset to chart it.<span class="cmp-only"> Use <b class="mono">X</b> to put it on the other axis.</span></p>
+      <div class="lib-head"><p class="hint"><span class="fine-only">Drag a dataset onto the bench, or tap it.</span><span class="touch-only">Tap a dataset to put it on the bench.</span></p><button type="button" class="sheet-x" data-sheet-close aria-label="Close the library">✕</button></div>
       {
         libraries.map((g) => (
           <div class="grp">
             <h3>{g.name}</h3>
             {g.vars.map((v) => (
-              <div class="card" data-card={v.id}>
-                <button type="button" class="pick" data-set-y={v.id} aria-label={`Chart ${v.name}`}>
+              <div class="card" data-card={v.id} data-name={v.name}>
+                <button type="button" class="pick" data-set-y={v.id} aria-label={`Put ${v.name} on the bench`}>
                   <span class="nm">{v.name}</span>
                   <span class="meta mono">
                     {v.years[0]}–{v.years[1]} · {v.geo === 'cma' ? 'metro' : 'city limits'}
@@ -69,9 +101,6 @@ const GLOSSARY = [
                 </button>
                 <Fragment set:html={ratingTag(v.rating, v.seriesCaution)} />
                 <span class="role mono" data-role />
-                <button type="button" class="setx cmp-only mono" data-set-x={v.id} aria-label={`Put ${v.name} on the X axis`}>
-                  X
-                </button>
               </div>
             ))}
           </div>
@@ -81,64 +110,52 @@ const GLOSSARY = [
     </aside>
 
     <section class="sb-main" aria-label="Chart">
-      <div class="tabs" role="tablist" aria-label="Chart type">
-        <button type="button" role="tab" data-mode="timeline" aria-selected="true">Timeline</button>
-        <button type="button" role="tab" data-mode="rank" aria-selected="false">Rank</button>
-        <button type="button" role="tab" data-mode="compare" aria-selected="false">Compare</button>
-      </div>
-      <p class="mode-help muted" data-help>See how each city changes over time.</p>
-
-      <div class="controls">
-        <label class="fld">
-          <span class="k" data-y-label>MEASURE</span>
-          <select data-ctl="y">
-            {
-              libraries.map((g) => (
-                <optgroup label={g.name}>
-                  {g.vars.map((v) => (
-                    <option value={v.id} selected={v.id === s.y}>
-                      {v.name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))
-            }
-          </select>
-        </label>
-        <div class="fld">
-          <span class="k">SIZE ADJUSTMENT</span>
-          <div class="seg" role="group" aria-label="Size adjustment" data-views="yView">
-            {
-              viewsFor(ds.variables[0], s.mode).map((o) => (
-                <button type="button" data-view={o.id} aria-pressed={o.id === s.yView ? 'true' : 'false'}>
-                  {o.label}
-                </button>
-              ))
-            }
+      <div class="bench" data-bench>
+        <div class="bench-head">
+          <p class="k">YOUR BENCH</p>
+          <p class="bench-help muted" data-help>Drop a dataset in each box. One box gives a timeline or a ranking; fill both to plot one against the other.</p>
+        </div>
+        <div class="slots">
+          <div class="slot" data-slot="y">
+            <button type="button" class="slot-hit" data-pick-slot="y">
+              <span class="slot-k mono" data-y-label>1 · WHAT TO LOOK AT</span>
+              <span class="slot-body" data-slot-body="y"></span>
+            </button>
+            <div class="treat">
+              <span class="k">TREAT IT AS</span>
+              <div class="seg" role="group" aria-label="How to treat the first dataset" data-views="yView">
+                {
+                  viewsFor(ds.variables[0], s.mode).map((o) => (
+                    <button type="button" data-view={o.id} aria-pressed={o.id === s.yView ? 'true' : 'false'}>
+                      {o.label}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+          <span class="vs mono" aria-hidden="true">vs</span>
+          <div class="slot" data-slot="x">
+            <button type="button" class="slot-hit" data-pick-slot="x">
+              <span class="slot-k mono">2 · AGAINST <i>(optional)</i></span>
+              <span class="slot-body" data-slot-body="x"></span>
+            </button>
+            <button type="button" class="slot-clear" data-clear-x aria-label="Remove the second dataset">✕</button>
+            <div class="treat cmp-only">
+              <span class="k">TREAT IT AS</span>
+              <div class="seg" role="group" aria-label="How to treat the second dataset" data-views="xView"></div>
+            </div>
           </div>
         </div>
-
-        <label class="fld cmp-only">
-          <span class="k">AGAINST (X AXIS)</span>
-          <select data-ctl="x">
-            {
-              libraries.map((g) => (
-                <optgroup label={g.name}>
-                  {g.vars.map((v) => (
-                    <option value={v.id} selected={v.id === s.x}>
-                      {v.name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))
-            }
-          </select>
-        </label>
-        <div class="fld cmp-only">
-          <span class="k">X SIZE ADJUSTMENT</span>
-          <div class="seg" role="group" aria-label="X axis size adjustment" data-views="xView"></div>
+        <div class="showas">
+          <span class="k">SHOW IT AS</span>
+          <div class="tabs" role="tablist" aria-label="Chart type">
+            <button type="button" role="tab" data-mode="timeline" aria-selected="true">Timeline</button>
+            <button type="button" role="tab" data-mode="rank" aria-selected="false">Ranking</button>
+            <button type="button" role="tab" data-mode="compare" aria-selected="false">Scatter</button>
+          </div>
         </div>
-
+      <div class="controls">
         <div class="row">
           <label class="fld sm cmp-only">
             <span class="k">YEAR</span>
@@ -166,6 +183,7 @@ const GLOSSARY = [
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       <figure class="chart">
@@ -222,8 +240,10 @@ const GLOSSARY = [
         A model builder: link datasets with feedback loops, set every assumption with a slider, and see the range of outcomes.
         It ships once its inputs are ones I can stand behind. New studies will add their data to this library.
       </p>
+      <p>Want a different way to slice the data? <button type="button" class="linkish" data-message="idea">Suggest it</button>.</p>
     </div>
   </section>
+  <MessageDialog />
 </Base>
 
 <script>
@@ -250,13 +270,27 @@ const GLOSSARY = [
 
   let s: State = fromQuery(ds, location.search);
   const HELP = {
-    timeline: 'See how each city changes over time. Drag or tap the chart to read any year.',
-    rank: 'Rank the cities on how much they changed between two years, by percent and by amount.',
-    compare: 'Plot one measure against another. Each dot is a city in a year.',
+    timeline: 'Each line is a city over time. Drag across the chart to read any year, or drop a second dataset in box 2.',
+    rank: 'The cities ranked on how much they changed between two years, by percent and by amount.',
+    compare: 'One dataset against the other. Each dot is a city in a year. Remove box 2 to go back.',
   };
 
   function setOptions(sel: HTMLSelectElement, vals: (string | number)[], current: string | number, labels?: Record<string, string>) {
     sel.innerHTML = vals.map((v) => `<option value="${v}"${String(v) === String(current) ? ' selected' : ''}>${labels?.[v] ?? v}</option>`).join('');
+  }
+
+  // A filled bench box shows the dataset; an empty one invites a drop.
+  function slotBody(slot: 'y' | 'x', id: string | null) {
+    const box = $(`[data-slot="${slot}"]`, root) as HTMLElement;
+    const body = $(`[data-slot-body="${slot}"]`, root) as HTMLElement;
+    box.classList.toggle('filled', !!id);
+    if (!id) {
+      body.innerHTML = `<span class="empty"><b>+</b> ${slot === 'x' ? 'Drop a second dataset to plot one against the other' : 'Drop a dataset here'}</span>`;
+      return;
+    }
+    const v = getVar(ds, id);
+    const r = v.rating == null ? 'not scored' : `${v.rating.toFixed(1)}/5`;
+    body.innerHTML = `<span class="chip"><span class="nm">${v.name}</span><span class="meta mono">${v.library} · ${v.years[0]}–${v.years[1]} · ${r}</span></span><span class="swap mono">swap</span>`;
   }
 
   function segButtons(el: HTMLElement, key: 'yView' | 'xView') {
@@ -270,9 +304,9 @@ const GLOSSARY = [
     root.dataset.mode = s.mode;
     $$('[data-mode]', root).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === s.mode)));
     ($('[data-help]', root) as HTMLElement).textContent = HELP[s.mode];
-    ($('[data-y-label]', root) as HTMLElement).textContent = s.mode === 'compare' ? 'MEASURE (Y AXIS)' : 'MEASURE';
-    ($('[data-ctl="y"]', root) as HTMLSelectElement).value = s.y;
-    ($('[data-ctl="x"]', root) as HTMLSelectElement).value = s.x;
+    ($('[data-y-label]', root) as HTMLElement).textContent = s.mode === 'compare' ? '1 · WHAT TO LOOK AT (UP THE SIDE)' : '1 · WHAT TO LOOK AT';
+    slotBody('y', s.y);
+    slotBody('x', s.mode === 'compare' ? s.x : null);
     ($('[data-ctl="hl"]', root) as HTMLSelectElement).value = s.hl;
     segButtons($('[data-views="yView"]', root), 'yView');
     segButtons($('[data-views="xView"]', root), 'xView');
@@ -285,7 +319,7 @@ const GLOSSARY = [
     ($('[data-hl-name]', root) as HTMLElement).textContent = s.hl;
     $$('[data-card]', root).forEach((c) => {
       const id = c.dataset.card;
-      const role = id === s.y ? (s.mode === 'compare' ? 'Y' : 'ON') : s.mode === 'compare' && id === s.x ? 'X' : '';
+      const role = id === s.y ? '1' : s.mode === 'compare' && id === s.x ? '2' : '';
       c.classList.toggle('used', !!role);
       ($('[data-role]', c) as HTMLElement).textContent = role;
     });
@@ -335,11 +369,14 @@ const GLOSSARY = [
   root.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest('button, circle') as HTMLElement | null;
     if (!t) return;
+    if (justDragged) return;
     if (t.dataset.mode) update({ mode: t.dataset.mode as State['mode'] });
     else if (t.dataset.setY) {
-      update({ y: t.dataset.setY });
-      if (matchMedia('(max-width: 1023px)').matches) $('.sb-main', root).scrollIntoView({ block: 'start' });
-    } else if (t.dataset.setX) update({ x: t.dataset.setX, mode: 'compare' });
+      fill(target, t.dataset.setY);
+      closeSheet();
+    } else if (t.dataset.pickSlot) pickFor(t.dataset.pickSlot as 'y' | 'x');
+    else if (t.hasAttribute('data-clear-x')) update({ mode: 'timeline' });
+    else if (t.hasAttribute('data-sheet-close')) closeSheet();
     else if (t.dataset.view) {
       const key = (t.closest('[data-views]') as HTMLElement).dataset.views as 'yView' | 'xView';
       update({ [key]: t.dataset.view as ViewId });
@@ -387,11 +424,213 @@ const GLOSSARY = [
       ($('[data-readout]', root) as HTMLElement).innerHTML = readout(ds, s, year);
     }
   }
+  // ---- The bench: drag a dataset in (mouse or pen), or tap a box and then a dataset (any device). ----
+  let target: 'y' | 'x' = 'y';
+  let justDragged = false;
+  const narrow = () => matchMedia('(max-width: 1023px)').matches;
+  function fill(slot: 'y' | 'x', id: string) {
+    if (slot === 'x') update({ x: id, mode: 'compare' });
+    else update({ y: id });
+    target = 'y';
+    $$('[data-slot]', root).forEach((b) => b.classList.remove('target'));
+    const box = $(`[data-slot="${slot}"]`, root) as HTMLElement;
+    box.classList.remove('landed');
+    void box.offsetWidth;
+    box.classList.add('landed');
+  }
+  function pickFor(slot: 'y' | 'x') {
+    target = slot;
+    $$('[data-slot]', root).forEach((b) => b.classList.toggle('target', b.dataset.slot === slot));
+    if (narrow()) {
+      root.classList.add('sheet');
+      document.body.style.overflow = 'hidden';
+      ($('.sb-lib .pick', root) as HTMLElement)?.focus();
+    } else {
+      const lib = $('.sb-lib', root) as HTMLElement;
+      lib.classList.remove('nudge');
+      void lib.offsetWidth;
+      lib.classList.add('nudge');
+    }
+  }
+  function closeSheet() {
+    if (!root.classList.contains('sheet')) return;
+    root.classList.remove('sheet');
+    document.body.style.overflow = '';
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  type Drag = { id: string; x0: number; y0: number; ghost: HTMLElement | null; over: HTMLElement | null };
+  let drag: Drag | null = null;
+  ($('.sb-lib', root) as HTMLElement).addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    const card = (e.target as HTMLElement).closest('[data-card]') as HTMLElement | null;
+    if (!card) return;
+    drag = { id: card.dataset.card as string, x0: e.clientX, y0: e.clientY, ghost: null, over: null };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    if (!drag.ghost) {
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+      const g = document.createElement('div');
+      g.className = 'sb-ghost';
+      g.textContent = getVar(ds, drag.id).name;
+      document.body.appendChild(g);
+      drag.ghost = g;
+      root.classList.add('dragging');
+    }
+    e.preventDefault();
+    drag.ghost.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 10}px)`;
+    const over = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest('[data-slot]') as HTMLElement | null;
+    if (over !== drag.over) {
+      drag.over?.classList.remove('over');
+      over?.classList.add('over');
+      drag.over = over;
+    }
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.ghost) return;
+    d.ghost.parentNode?.removeChild(d.ghost);
+    root.classList.remove('dragging');
+    d.over?.classList.remove('over');
+    justDragged = true;
+    setTimeout(() => (justDragged = false), 0);
+    if (d.over) fill(d.over.dataset.slot as 'y' | 'x', d.id);
+  });
+
   const chartEl = $('[data-chart]', root) as HTMLElement;
   chartEl.addEventListener('pointermove', scrub);
   chartEl.addEventListener('pointerdown', scrub);
 
   render();
+</script>
+
+<script>
+  // Welcome screen: once per visit, reopened by "What is this?". The background is a slow
+  // drift of data points that link up when they pass close, with a few of the Sandbox's own
+  // numbers floating by. Canvas only; a single still frame when reduced motion is asked for.
+  const intro = document.querySelector('[data-intro]') as HTMLElement;
+  const canvas = document.querySelector('[data-intro-bg]') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { line: '47,86,89', text: '143,166,160', orange: '255,122,61', blue: '156,211,240', mint: '159,224,184', cream: '236,230,214' };
+  const WORDS = ['÷ population', 'r = 0.97', 'LQ 1.80', 'index 100', '+107%', 'n = 42', 'per 1,000', 'Census 2021', 'share of jobs', '1st of 7', '4.4/5', 'VC deals'];
+  type Dot = { x: number; y: number; vx: number; vy: number; r: number; c: string; ph: number };
+  type Word = { x: number; y: number; vy: number; t: string; a: number };
+  let dots: Dot[] = [];
+  let words: Word[] = [];
+  let W = 0, H = 0, raf = 0, t0 = 0;
+
+  function size() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(90, (W * H) / 14000));
+    const pal = [C.orange, C.blue, C.blue, C.mint, C.cream, C.cream, C.cream];
+    dots = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+      r: 1.2 + Math.random() * 2.2, c: pal[(Math.random() * pal.length) | 0], ph: Math.random() * 6.28,
+    }));
+    words = WORDS.map((t, i) => ({ x: ((i + 0.5) / WORDS.length) * W + (Math.random() - 0.5) * 60, y: Math.random() * H, vy: -(0.08 + Math.random() * 0.12), t, a: 0.1 + Math.random() * 0.12 }));
+  }
+
+  function frame(ts: number) {
+    if (!ctx) return;
+    const t = (ts - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    // a slow, tilted confidence ellipse: the Pramana mark, drawn large and faint
+    ctx.save();
+    ctx.translate(W * 0.78, H * 0.3);
+    ctx.rotate((-35 * Math.PI) / 180 + Math.sin(t / 9) * 0.06);
+    ctx.strokeStyle = `rgba(${C.orange},0.10)`;
+    ctx.lineWidth = 1.5;
+    for (const k of [1, 0.66, 0.33]) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 230 * k, 120 * k, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // a sparkline drawing itself along the bottom
+    const pts = 60, prog = still ? 1 : (t / 8) % 1;
+    ctx.beginPath();
+    for (let i = 0; i <= pts * prog; i++) {
+      const x = (i / pts) * W, y = H * 0.82 - Math.sin(i / 6) * 18 - (i / pts) * H * 0.16 - Math.sin(i / 2.3) * 6;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = `rgba(${C.orange},0.28)`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // links between close points
+    for (let i = 0; i < dots.length; i++)
+      for (let j = i + 1; j < dots.length; j++) {
+        const a = dots[i], b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 120) {
+          ctx.strokeStyle = `rgba(${C.line},${(1 - d / 120) * 0.9})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    for (const d of dots) {
+      if (!still) {
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < -10) d.x = W + 10; if (d.x > W + 10) d.x = -10;
+        if (d.y < -10) d.y = H + 10; if (d.y > H + 10) d.y = -10;
+      }
+      const glow = 0.55 + 0.45 * Math.sin(t * 1.3 + d.ph);
+      ctx.fillStyle = `rgba(${d.c},${0.35 + 0.5 * glow})`;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.font = '600 13px "IBM Plex Mono", monospace';
+    for (const w of words) {
+      if (!still) { w.y += w.vy; if (w.y < -20) w.y = H + 20; }
+      ctx.fillStyle = `rgba(${C.text},${w.a})`;
+      ctx.fillText(w.t, w.x, w.y);
+    }
+    if (!still && !intro.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    cancelAnimationFrame(raf);
+    size();
+    t0 = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function openIntro() {
+    intro.hidden = false;
+    document.body.style.overflow = 'hidden';
+    start();
+    (intro.querySelector('[data-intro-close]') as HTMLElement).focus();
+  }
+  function closeIntro() {
+    intro.classList.add('leaving');
+    try { sessionStorage.setItem('pramana-sandbox-intro', '1'); } catch {}
+    setTimeout(() => {
+      intro.hidden = true;
+      intro.classList.remove('leaving');
+      document.body.style.overflow = '';
+      cancelAnimationFrame(raf);
+    }, still ? 0 : 280);
+  }
+  if (!intro.hidden) openIntro();
+  intro.querySelector('[data-intro-close]')?.addEventListener('click', closeIntro);
+  document.querySelector('[data-intro-open]')?.addEventListener('click', openIntro);
+  // The idea button opens the message box over the welcome screen: close the welcome first.
+  intro.querySelector('[data-message]')?.addEventListener('click', closeIntro);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !intro.hidden) closeIntro(); });
+  addEventListener('resize', () => { if (!intro.hidden) start(); });
 </script>
 
 <style>
@@ -1211,6 +1450,394 @@ const GLOSSARY = [
     }
     .sb-res :global(.big) {
       font-size: 38px;
+    }
+  }
+  /* ---- Welcome screen ---- */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at 30% 20%, #173538 0%, #10282b 55%, #0a1c1e 100%);
+    animation: intro-in 0.35s ease-out;
+  }
+  .intro[hidden] {
+    display: none;
+  }
+  .intro.leaving {
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  @keyframes intro-in {
+    from { opacity: 0; }
+  }
+  .intro-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .intro-card {
+    position: relative;
+    max-width: 620px;
+    width: 100%;
+    background: rgba(12, 33, 36, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    animation: card-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes card-up {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  .intro-card h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.1;
+  }
+  .intro-lead {
+    font-size: 17px;
+    color: var(--text-2);
+  }
+  .intro-pts {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-2);
+  }
+  .intro-pts li {
+    padding-left: 14px;
+    border-left: 2px solid var(--line-control);
+  }
+  .intro-pts b {
+    color: var(--text);
+    font-size: 13px;
+    margin-right: 4px;
+  }
+  .intro-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .intro-acts .btn {
+    min-height: 48px;
+  }
+
+  /* ---- Slim top bar ---- */
+  .sb-top {
+    border-bottom: 1px solid var(--line);
+  }
+  .top-in {
+    padding-block: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .top-t {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .top-t h1 {
+    font-size: clamp(26px, 4vw, 36px);
+  }
+  .top-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .linkish {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--link, #ff9a66);
+    text-decoration: underline;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* ---- The bench ---- */
+  .bench {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--bg-alt);
+    background-image: radial-gradient(rgba(236, 230, 214, 0.1) 1px, transparent 1.4px);
+    background-size: 18px 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bench-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bench-help {
+    font-size: 14px;
+    margin: 0;
+  }
+  .slots {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .vs {
+    align-self: center;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1.5px dashed var(--line-control);
+    border-radius: var(--radius);
+    background: rgba(16, 40, 43, 0.85);
+    padding: 12px;
+    transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  }
+  .slot.filled {
+    border-style: solid;
+    border-color: var(--line-strong);
+  }
+  .slot[data-slot='y'].filled {
+    border-color: var(--accent);
+  }
+  .sb.dragging .slot {
+    border-color: var(--text-2);
+    border-style: dashed;
+  }
+  .slot.over,
+  .slot.target {
+    border-color: var(--accent) !important;
+    border-style: dashed !important;
+    background: #33261b;
+    transform: scale(1.015);
+  }
+  .slot.landed {
+    animation: landed 0.45s ease-out;
+  }
+  @keyframes landed {
+    0% { transform: scale(0.97); }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  .slot-hit {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: 64px;
+    cursor: pointer;
+    color: inherit;
+  }
+  .slot-k {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+  }
+  .slot-k i {
+    font-style: normal;
+    opacity: 0.8;
+  }
+  .slot-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .slot-body :global(.chip) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .slot-body :global(.nm) {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .slot-body :global(.meta) {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .slot-body :global(.swap) {
+    flex: none;
+    font-size: 11px;
+    color: var(--text-3);
+    border: 1px solid var(--line-control);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  .slot-body :global(.empty) {
+    color: var(--text-3);
+    font-size: 14px;
+  }
+  .slot-body :global(.empty b) {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    border-radius: 50%;
+    border: 1px dashed var(--text-3);
+    font-family: var(--font-mono);
+  }
+  .slot-clear {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text-3);
+    cursor: pointer;
+    display: none;
+  }
+  .slot-clear:hover {
+    background: var(--bg-raised);
+    color: var(--text);
+  }
+  .slot.filled .slot-clear {
+    display: block;
+  }
+  .slot[data-slot='x'].filled .slot-body {
+    padding-right: 28px;
+  }
+  .treat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .showas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .bench .controls {
+    margin: 0;
+  }
+  :global(.sb-ghost) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    pointer-events: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    rotate: -2deg;
+  }
+  .sb.dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+  @media (pointer: fine) {
+    .card {
+      cursor: grab;
+    }
+    .touch-only {
+      display: none;
+    }
+  }
+  @media not (pointer: fine) {
+    .fine-only {
+      display: none;
+    }
+  }
+  .sb-lib.nudge {
+    animation: nudge 0.6s ease-out;
+  }
+  @keyframes nudge {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 122, 61, 0); }
+    40% { box-shadow: inset 0 0 0 2px rgba(255, 122, 61, 0.9); }
+  }
+  .lib-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sheet-x {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro,
+    .intro-card,
+    .slot.landed,
+    .sb-lib.nudge {
+      animation: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .slots {
+      grid-template-columns: 1fr;
+    }
+    .vs {
+      justify-self: center;
+    }
+  }
+  /* Phone: the library becomes a sheet that slides up when a bench box is tapped. */
+  @media (max-width: 1023px) {
+    .sb.sheet .sb-lib {
+      position: fixed;
+      inset: auto 0 0 0;
+      max-height: 78vh;
+      overflow-y: auto;
+      z-index: 50;
+      border-top: 1px solid var(--line-strong);
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
+      animation: sheet-up 0.25s ease-out;
+    }
+    .sb.sheet::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background: rgba(5, 15, 16, 0.6);
+    }
+    .sb.sheet .sheet-x {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line-control);
+      background: transparent;
+      color: var(--text);
+    }
+    @keyframes sheet-up {
+      from { transform: translateY(40px); opacity: 0; }
     }
   }
 </style>
