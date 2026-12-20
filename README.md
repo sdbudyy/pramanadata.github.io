@@ -1,6 +1,6 @@
 # Pramana
 
-Calgary, Alberta and Canada, in data. No spin.
+Truth comes out of Data. Calgary, Alberta and Canada, in data, with every source shown.
 
 Source for [pramanadata.ca](https://pramanadata.ca), built with [Astro](https://astro.build).
 
