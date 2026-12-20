@@ -6,13 +6,12 @@
 import Base from '../layouts/Base.astro';
 import { HERO_D, HERO_M, heroSvg, hbarsSvg, vbarsSvg, pairsSvg, lineLabel, type LineView } from '../lib/chart';
 import { allStudies, studyNo, fmtDate, keyNumber, topicTone } from '../lib/studies';
-import { allBuilds, notebook, STAGES, STAGE_LABEL } from '../lib/builds';
+import { allBuilds, STAGES, STAGE_LABEL } from '../lib/builds';
 import { SITE } from '../site.config';
 import { url } from '../lib/url';
 
 const studies = await allStudies();
 const builds = (await allBuilds()).slice(0, 2);
-const notes = await notebook(3);
 
 const latest = studies[0];
 const lc = latest.data.chart;
@@ -226,33 +225,15 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     </div>
   </section>
 
-  <section id="notebook" class="wrap sec notebook">
-    <div class="nb-l">
-      <h2>Notebook</h2>
-      <p class="muted">Short dated notes from every project, failures included.</p>
-      <a href={`${url('builds/')}#notebook`}>Full notebook →</a>
-    </div>
-    <ol class="nb-list">
-      {
-        notes.map((n) => (
-          <li>
-            <span class="nb-meta">{fmtDate(n.date).toUpperCase()} · <span class="nb-src">{n.source}</span></span>
-            <span class="nb-text">{n.text}</span>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
   <section id="about" class="band">
     <div class="wrap sec about">
       <div class="ab-l">
         <h2>About</h2>
         <p class="ab-text">
-          <span class="lbl">PLACEHOLDER ›</span> [Two or three sentences in Shaurya's words: who you are, what you work on, why
-          you do this in public.]
+          Pramana is a one-person project by {SITE.author}, an engineering and commerce student in Calgary. Every study
+          shows its sources, rates how far to trust them and says what the data can't show.
         </p>
-        <a href={url('about/')}>How the data is found and checked →</a>
+        <a href={url('about/')}>More about Pramana →</a>
       </div>
       <dl class="facts">
         <div><dt>Studying</dt><dd>Mechanical Engineering, UCalgary</dd></div>
@@ -702,51 +683,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     color: var(--accent);
   }
 
-  /* Notebook */
-  .notebook {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 48px;
-  }
-  .nb-l {
-    flex: 1 1 280px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .nb-l a {
-    margin-top: 8px;
-    font-weight: 600;
-  }
-  .nb-list {
-    flex: 999 1 600px;
-    min-width: 0;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 24px;
-    border-left: 1px solid var(--line-control);
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .nb-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .nb-meta {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-3);
-  }
-  .nb-src {
-    color: var(--accent);
-  }
-  .nb-text {
-    font-size: 17px;
-  }
-
   /* About */
   .about {
     flex-direction: row;
@@ -947,22 +883,12 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
       font-size: 14px;
     }
 
-    .notebook,
     .about {
       gap: 20px;
     }
-    .nb-l,
-    .nb-list,
     .ab-l,
     .facts {
       flex-basis: 100%;
-    }
-    .nb-list {
-      padding-left: 18px;
-      gap: 20px;
-    }
-    .nb-text {
-      font-size: 15px;
     }
     .ab-text {
       font-size: 16px;
