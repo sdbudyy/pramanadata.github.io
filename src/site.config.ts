@@ -4,7 +4,7 @@ export const SITE = {
   legalName: 'Pramana Data',
   author: 'Shaurya Dave',
   city: 'Calgary, AB',
-  tagline: 'Calgary, Alberta and Canada, in data. No spin.',
+  tagline: 'Truth comes out of Data.',
   description:
     'Neutral, transparent data studies on Calgary, Alberta and Canada, with every source, method and limitation shown.',
   xHandle: 'pramanadata',
