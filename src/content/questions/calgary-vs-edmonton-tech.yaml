@@ -1,0 +1,32 @@
+study: is-calgary-canadas-fastest-growing-tech-city
+order: 3
+question: 'Calgary vs Edmonton: Which City Has More Tech Workers?'
+seoTitle: 'Calgary vs Edmonton: Which Has More Tech Workers?'
+seoDescription: >-
+  Calgary had about 49,800 core tech workers in 2025 and Edmonton about 13,100. Compare their growth,
+  tech employers and venture capital side by side.
+shareText: "Calgary has about 49,800 core tech workers. Edmonton has about 13,100. How the two compare, and what the data can't show:"
+published: 2026-12-24
+key: { value: '49,800 vs 13,100', label: 'core tech workers, Calgary vs Edmonton, 2025 survey estimates' }
+answer: >-
+  Calgary, by a wide margin. It had about 49,800 core tech workers in 2025, against about 13,100 in Edmonton.
+  Since the 2021 Census, Calgary's count has grown 107% while Edmonton's has barely moved.
+chart:
+  type: compare
+  cities: [Calgary, Edmonton]
+  stats:
+    - Core tech workers, 2025
+    - Added since 2021
+    - Growth since 2021
+    - Growth 2016–21 (Census)
+    - Net change in tech employers, 2021–26
+    - VC deals a year per million people*
+  caption: Calgary and Edmonton, Side by Side
+  source: 'Statistics Canada, Census 2016 and 2021, Labour Force Survey 14-10-0467-01, Canadian Business Counts. *CVCA, 2023–2025, the weakest data in the study.'
+points:
+  - The gap opened recently. Between the 2016 and 2021 Census, the two cities grew at similar rates, 22.1% for Calgary and 18.6% for Edmonton.
+  - Growth in tech employers is closer too, at 14% for Calgary and 9.2% for Edmonton from 2021 to 2026.
+  - Jobs at tech firms are only published for Alberta as a whole, up 23% from 2021 to 2025, so they can't be split between the two cities.
+caveat: >-
+  City estimates after 2021 come from a survey, with an estimated noise range of up to ±23% depending on the city. That is far too
+  small to close the gap in size, but Edmonton's flat growth could really be a modest rise or fall.

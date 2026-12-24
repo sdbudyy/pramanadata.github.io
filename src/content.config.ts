@@ -175,6 +175,39 @@ const studies = defineCollection({
   }),
 });
 
+// Question pages: one search question each, answered from a published study.
+// The file name becomes the URL: /studies/<study>/<file-name>/. Charts and tables read
+// the study's own data, and every number in the text must appear in the study
+// (src/lib/questions.ts fails the build if one doesn't).
+const questions = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/questions' }),
+  schema: z.object({
+    study: z.string(), // id (file name) of the parent study
+    order: z.number().int(),
+    question: z.string(), // the H1, and the <title> unless seoTitle is set
+    seoTitle: z.string().optional(),
+    seoDescription: z.string(), // about 155 characters
+    shareText: z.string(), // the post text; the question page's own link is added after it
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    key: z.object({ value: z.string(), label: z.string() }), // the big number beside the answer
+    answer: z.string(),
+    chart: z.discriminatedUnion('type', [
+      z.object({ type: z.literal('figure'), index: z.number().int() }), // a figure from the study
+      z.object({ type: z.literal('cities'), stat: z.string(), caption: z.string(), source: z.string() }), // one map stat, ranked
+      z.object({
+        type: z.literal('compare'), // two cities side by side
+        cities: z.tuple([z.string(), z.string()]),
+        stats: z.array(z.string()),
+        caption: z.string(),
+        source: z.string(),
+      }),
+    ]),
+    points: z.array(z.string()).min(2).max(5),
+    caveat: z.string(),
+  }),
+});
+
 // Engineering builds. Each has a stage and a dated progress log (newest first).
 const builds = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/builds' }),
@@ -191,4 +224,4 @@ const builds = defineCollection({
   }),
 });
 
-export const collections = { studies, builds };
+export const collections = { studies, questions, builds };

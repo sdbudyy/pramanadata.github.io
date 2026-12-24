@@ -1,0 +1,25 @@
+study: is-calgary-canadas-fastest-growing-tech-city
+order: 1
+question: How Many Tech Workers Are in Calgary?
+seoDescription: >-
+  Calgary had about 49,800 core tech workers in 2025, up from 24,120 in the 2021 Census.
+  See how it compares with six other Canadian metros.
+shareText: "How many tech workers does Calgary have? About 49,800 in 2025, roughly double the 2021 Census count. The data, and what it can't show:"
+published: 2026-12-24
+key: { value: '49,800', label: 'core tech workers in Calgary, 2025 survey estimate' }
+answer: >-
+  About 49,800 in 2025, up from 24,120 counted in the 2021 Census. That puts Calgary 5th of Canada's seven
+  big tech metros, close behind Vancouver and Ottawa.
+chart:
+  type: cities
+  stat: Core tech workers, 2025
+  caption: Core Tech Workers by Metro, 2025
+  source: 'Statistics Canada, Census 2021 and Labour Force Survey 14-10-0467-01. Survey estimates scaled to each metro''s Census count, rounded to the nearest hundred.'
+points:
+  - 'The 2025 number is a survey estimate, with an estimated noise range of about ±16%. Within that range, Calgary can''t be firmly ranked against Vancouver or Ottawa.'
+  - '"Core tech" means software and web developers, computer and information systems professionals, and data scientists. Engineers, computer technicians and IT managers are left out in every city.'
+  - Definitions matter. Real estate firm CBRE uses a wider definition of tech worker, so its count for Calgary is higher than this one.
+  - By tech's share of all jobs, Calgary places 3rd of the seven metros.
+caveat: >-
+  This counts people who live in the Calgary area and work in tech, wherever their employer is. It is not a count
+  of tech jobs in Calgary, because some of these people may work remotely for companies elsewhere.

@@ -1,0 +1,22 @@
+study: is-calgary-canadas-fastest-growing-tech-city
+order: 2
+question: Are Tech Jobs in Calgary Growing as Fast as Its Tech Workforce?
+seoTitle: Are Tech Jobs in Calgary Really Growing?
+seoDescription: >-
+  Jobs at Alberta tech firms grew 23% from 2021 to 2025, while Calgary's tech workforce grew 107%.
+  Here is what the data shows, and what it can't.
+shareText: "Calgary's tech workforce grew 107% from 2021 to 2025. Jobs at Alberta's tech firms grew 23%. The data, and what it can't show:"
+published: 2026-12-24
+key: { value: '+23%', label: 'jobs at tech firms across Alberta, 2021 to 2025' }
+answer: >-
+  Not by this measure. Jobs at tech firms across Alberta grew 23% from 2021 to 2025, close to Canada's 20%. Over
+  the same years, the number of tech workers living in Calgary grew 107%.
+chart: { type: figure, index: 0 }
+points:
+  - Across Alberta, tech workers rose by about 27,000 while jobs at Alberta tech firms rose by about 5,800.
+  - No other metro has a gap this large. Across Canada as a whole, the two measures grew at similar rates.
+  - The extra workers could be remote staff of companies in other provinces, tech staff inside energy or finance firms, or self-employed contractors. Public data doesn't separate these.
+  - The number of tech employers in Calgary grew 14% from June 2021 to June 2026, 3rd of the seven metros.
+caveat: >-
+  Payroll jobs aren't published by city, so the jobs figure covers all of Alberta. It also counts only jobs at tech
+  firms, so a developer at a bank or an energy company isn't in it.

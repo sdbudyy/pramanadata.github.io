@@ -12,6 +12,7 @@ import CanadaMap from '../../components/study/CanadaMap.astro';
 import { allStudies, studyNo, fmtDate, related, citation, keyNumber, topicTone, type Study } from '../../lib/studies';
 import { SITE } from '../../site.config';
 import { url } from '../../lib/url';
+import { questionsFor } from '../../lib/questions';
 import { studySchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -30,6 +31,7 @@ const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(d.shareTex
 const discussUrl = `https://x.com/search?q=${encodeURIComponent(pageUrl)}`;
 const csvUrl = url(`studies/${study.id}/data.csv`);
 const rel = related(study, studies);
+const questions = await questionsFor(study);
 const figStart = 2; // Fig. 1 is the main chart
 ---
 
@@ -240,6 +242,19 @@ const figStart = 2; // Fig. 1 is the main chart
     </div>
 
     <CommentBox topic={d.title} />
+
+    {
+      questions.length > 0 && (
+        <section class="related">
+          <h2>Related Questions</h2>
+          <ul class="qs">
+            {questions.map((q) => (
+              <li><a href={url(`studies/${study.id}/${q.id}/`)}><span>{q.data.question}</span><span aria-hidden="true">→</span></a></li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     {
       rel.length > 0 && (
@@ -814,6 +829,32 @@ const figStart = 2; // Fig. 1 is the main chart
   }
   .swipe {
     display: none;
+  }
+
+  .qs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-alt);
+  }
+  .qs li + li {
+    border-top: 1px solid var(--line);
+  }
+  .qs a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 52px;
+    padding: 12px 20px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .qs a:hover {
+    color: var(--link-hover);
   }
 
   /* Follow + cite */
