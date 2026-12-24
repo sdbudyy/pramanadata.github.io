@@ -25,7 +25,11 @@ const learnUrl = new URL(url('learn/'), Astro.site).href;
 const host = new URL(Astro.site!).host + url('learn/');
 ---
 
-<Base title="Learn: Same Numbers, Two Stories" description="Seven short, interactive lessons on how honest data gets bent, and how to spot it.">
+<Base
+  title="Learn: Same Numbers, Two Stories"
+  seoTitle="How to Spot Misleading Charts and Statistics"
+  description="Seven short, free, interactive lessons on misleading charts and statistics: cut axes, average vs median, biased surveys, and correlation vs causation."
+>
   <div class="lrn">
     <section id="top" class="grid-bg hero-sec">
       <div class="wrap hero">

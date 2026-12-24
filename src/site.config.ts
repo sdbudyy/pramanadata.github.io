@@ -5,6 +5,7 @@ export const SITE = {
   author: 'Shaurya Dave',
   city: 'Calgary, AB',
   tagline: 'Truth comes out of Data.',
+  searchTitle: 'Data Studies on Calgary, Alberta and Canada', // homepage title in search results
   description:
     'Neutral, transparent data studies on Calgary, Alberta and Canada, with every source, method and limitation shown.',
   // Google Analytics measurement ID. Public by design: it ships in every page.

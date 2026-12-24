@@ -9,6 +9,7 @@ import { allStudies, studyNo, fmtDate, keyNumber, topicTone } from '../lib/studi
 import { allBuilds, STAGES, STAGE_LABEL } from '../lib/builds';
 import { SITE } from '../site.config';
 import { url } from '../lib/url';
+import { siteSchema } from '../lib/schema';
 
 const studies = await allStudies();
 const builds = (await allBuilds()).slice(0, 2);
@@ -47,7 +48,7 @@ const anyPlaceholder = studies.some((s) => s.data.placeholder);
 const studyUrl = (id: string) => url(`studies/${id}/`);
 ---
 
-<Base>
+<Base jsonLd={siteSchema(Astro.site!)}>
   <section class="hero grid-bg">
     <div class="wrap hero-in">
       <div class="hero-top">

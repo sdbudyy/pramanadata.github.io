@@ -15,25 +15,36 @@ import { url } from '../lib/url';
 
 interface Props {
   title?: string;
+  seoTitle?: string; // <title> for search results, when it should differ from `title`
   description?: string;
   ogImage?: string; // site-relative path to a 1200×630 PNG (studies have their own)
   ogAlt?: string; // describes the preview image for screen readers
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  published?: Date; // articles only
+  updated?: Date;
+  jsonLd?: object[]; // schema.org blocks for this page
   progress?: boolean; // reading-progress line under the header on phones
 }
 const {
   title,
+  seoTitle,
   description = SITE.description,
   ogImage = 'og-default.png',
   ogAlt = `${SITE.name}: ${SITE.tagline}`,
   ogType = 'website',
   noindex = false,
+  published,
+  updated,
+  jsonLd = [],
   progress = false,
 } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const pageTitle = seoTitle ?? title;
+const fullTitle = pageTitle ? `${pageTitle} · ${SITE.name}` : `${SITE.name} · ${SITE.searchTitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL(url(ogImage), Astro.site);
+// "<" is escaped so no text can close the script tag early.
+const ld = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd }).replace(/</g, '\\u003c') : '';
 ---
 
 <!doctype html>
@@ -54,6 +65,8 @@ const og = new URL(url(ogImage), Astro.site);
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
 
     <meta property="og:type" content={ogType} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {(updated ?? published) && <meta property="article:modified_time" content={(updated ?? published)!.toISOString()} />}
     <meta property="og:locale" content="en_CA" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? SITE.name} />
@@ -70,6 +83,7 @@ const og = new URL(url(ogImage), Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
     <meta name="twitter:image:alt" content={ogAlt} />
+    {ld && <script is:inline type="application/ld+json" set:html={ld} />}
     <Analytics />
   </head>
   <body>

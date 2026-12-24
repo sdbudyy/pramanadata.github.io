@@ -12,6 +12,7 @@ import CanadaMap from '../../components/study/CanadaMap.astro';
 import { allStudies, studyNo, fmtDate, related, citation, keyNumber, topicTone, type Study } from '../../lib/studies';
 import { SITE } from '../../site.config';
 import { url } from '../../lib/url';
+import { studySchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const studies = await allStudies();
@@ -34,10 +35,14 @@ const figStart = 2; // Fig. 1 is the main chart
 
 <Base
   title={d.title}
-  description={d.answer}
+  seoTitle={d.seoTitle}
+  description={d.seoDescription ?? d.answer}
   ogImage={`studies/${study.id}/og.png`}
   ogAlt={`${d.title} ${d.tiles[0]?.label}: ${d.tiles[0]?.value}.${d.placeholder ? ' Sample data.' : ''} Chart of ${d.chart.aLabel} and ${d.chart.bLabel}, ${d.chart.years[0]}–${d.chart.years[d.chart.years.length - 1]}.`}
   ogType="article"
+  published={d.published}
+  updated={d.updated}
+  jsonLd={d.placeholder ? [] : studySchema(study, Astro.site!)}
   noindex={d.placeholder}
   progress
 >
