@@ -58,6 +58,7 @@ const ld = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org', '@
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="google-site-verification" content={SITE.googleVerification} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#10282B" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
