@@ -12,6 +12,8 @@ export const SITE = {
   // Visits are only counted on analyticsHost, so local and preview builds stay out.
   analyticsId: 'G-RCF0DYRNF9',
   analyticsHost: 'pramanadata.ca',
+  // Proves site ownership to Google Search Console. Public by design; keep it, or access is lost.
+  googleVerification: '3Bm4y75Sw72UvFyYhznFhFxRqGWhMpIqwOxhSYUe0Ms',
   xHandle: 'pramanadata',
   githubUrl: 'https://github.com/sdbudyy',
   linkedinUrl: 'https://www.linkedin.com/in/shaurya-dave-564432205/',
