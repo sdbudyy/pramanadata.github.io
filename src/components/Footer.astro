@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
     </nav>
   </div>
   <div class="wrap legal mono">
-    <span>© {year} {SITE.legalName} · {SITE.author} · {SITE.city}</span>
+    <span>© {year} {SITE.legalName} · Built by <a href={SITE.authorUrl} rel="author noopener" target="_blank">{SITE.author}</a> · {SITE.city}</span>
     <span>Sources, methods and corrections are published with every study.</span>
     <span>Visits are counted with Google Analytics, which uses cookies. No ad tracking.</span>
   </div>
@@ -73,5 +73,11 @@ const year = new Date().getFullYear();
     gap: 8px 24px;
     font-size: 13px;
     color: var(--text-3);
+  }
+  .legal a {
+    color: inherit;
+  }
+  .legal a:hover {
+    color: var(--text);
   }
 </style>

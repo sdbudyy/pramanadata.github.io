@@ -12,7 +12,7 @@ const person = (site: URL) => ({
   '@id': `${abs(site)}#author`,
   name: SITE.author,
   url: abs(site, 'about/'),
-  sameAs: [SITE.linkedinUrl, SITE.githubUrl],
+  sameAs: [SITE.authorUrl, SITE.linkedinUrl, SITE.githubUrl],
 });
 const publisher = (site: URL) => ({
   '@type': 'Organization',
