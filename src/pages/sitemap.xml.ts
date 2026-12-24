@@ -4,15 +4,20 @@ import type { APIRoute } from 'astro';
 import { NAV } from '../site.config';
 import { allBuilds } from '../lib/builds';
 import { allStudies } from '../lib/studies';
+import { questionsFor } from '../lib/questions';
 import { url } from '../lib/url';
 
 export const GET: APIRoute = async ({ site }) => {
   const studies = (await allStudies()).filter((s) => !s.data.placeholder);
   const builds = (await allBuilds()).filter((b) => !b.data.placeholder);
+  const questions = (
+    await Promise.all(studies.map(async (s) => (await questionsFor(s)).map((q) => ({ path: `studies/${s.id}/${q.id}/`, date: q.data.updated ?? q.data.published }))))
+  ).flat();
   const pages: { path: string; date?: Date }[] = [
     { path: '' },
     ...NAV.map((n) => ({ path: n.href })),
     ...studies.map((s) => ({ path: `studies/${s.id}/`, date: s.data.updated ?? s.data.published })),
+    ...questions,
     ...builds.map((b) => ({ path: `builds/${b.id}/`, date: b.data.updated })),
   ];
   const rows = pages.map(

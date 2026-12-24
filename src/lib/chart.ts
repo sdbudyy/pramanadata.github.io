@@ -107,6 +107,7 @@ function yearLabels(L: Layout, years: string[]) {
 
 // Print a value as written in the data (up to two decimals), never rounded further.
 function fmt(v: number) {
+  if (Math.abs(v) >= 1000) return Math.round(v).toLocaleString('en-CA');
   return Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
 }
 

@@ -32,6 +32,9 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
 - Google Analytics 4 (`src/components/Analytics.astro`), live domain only, ad features off. The footer discloses it.
 - SEO: `/sitemap.xml` and `/robots.txt` are built from `src/pages/*.ts`; structured data is in `src/lib/schema.ts`.
   Every new study needs a `seoTitle` (the question people would search) and a `seoDescription` (about 155 characters).
+  Question pages (`src/content/questions/*.yaml`, at `/studies/<study>/<question>/`) answer one search question
+  each from a published study. One question per page, never the study's own headline question, and only with
+  data of its own to show. Every number must already be in the study, or the build fails.
   New top-level pages must be added to `NAV` or to the sitemap by hand.
 
 ## Design rules (theme V1)

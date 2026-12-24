@@ -1,5 +1,6 @@
 // schema.org structured data for search engines. It only repeats facts that are
 // visible on the page: never add ratings, claims or numbers here.
+import type { Question } from './questions';
 import type { Study } from './studies';
 import { SITE } from '../site.config';
 import { url } from './url';
@@ -82,6 +83,40 @@ export function studySchema(study: Study, site: URL) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Studies', item: abs(site, 'studies/') },
         { '@type': 'ListItem', position: 2, name: headline, item: page },
+      ],
+    },
+    publisher(site),
+    person(site),
+  ];
+}
+
+/** A question page: a short article that is part of its study. */
+export function questionSchema(q: Question, study: Study, site: URL) {
+  const d = q.data;
+  const parent = abs(site, `studies/${study.id}/`);
+  const page = abs(site, `studies/${study.id}/${q.id}/`);
+  return [
+    {
+      '@type': 'Article',
+      '@id': `${page}#article`,
+      headline: d.question,
+      description: d.seoDescription,
+      image: abs(site, `studies/${study.id}/og.png`),
+      mainEntityOfPage: page,
+      articleSection: study.data.topic,
+      inLanguage: 'en-CA',
+      datePublished: day(d.published),
+      dateModified: day(d.updated ?? d.published),
+      isPartOf: { '@id': `${parent}#article` },
+      author: { '@id': `${abs(site)}#author` },
+      publisher: { '@id': `${abs(site)}#publisher` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Studies', item: abs(site, 'studies/') },
+        { '@type': 'ListItem', position: 2, name: study.data.title, item: parent },
+        { '@type': 'ListItem', position: 3, name: d.question, item: page },
       ],
     },
     publisher(site),
