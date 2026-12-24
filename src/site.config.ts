@@ -3,6 +3,7 @@ export const SITE = {
   name: 'Pramana',
   legalName: 'Pramana Data',
   author: 'Shaurya Dave',
+  authorUrl: 'https://shauryadave.com/',
   city: 'Calgary, AB',
   tagline: 'Truth comes out of Data.',
   searchTitle: 'Data Studies on Calgary, Alberta and Canada', // homepage title in search results
