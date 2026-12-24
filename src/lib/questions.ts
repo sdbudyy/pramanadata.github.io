@@ -11,7 +11,7 @@ function checkNumbers(q: Question, study: Study) {
   const d = q.data;
   // One value per line, so a list like [100, 145] isn't read as 100,145.
   const known = new Set(numbers(JSON.stringify(study.data, null, 1)));
-  const text = [d.question, d.seoTitle ?? '', d.seoDescription, d.key.value, d.key.label, d.answer, d.caveat, ...d.points];
+  const text = [d.question, d.seoTitle ?? '', d.seoDescription, d.shareText, d.key.value, d.key.label, d.answer, d.caveat, ...d.points];
   if (d.chart.type !== 'figure') text.push(d.chart.caption);
   const missing = numbers(text.join(' ')).filter((n) => !known.has(n));
   if (missing.length) throw new Error(`Question "${q.id}": ${[...new Set(missing)].join(', ')} not found in study "${study.id}".`);

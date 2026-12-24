@@ -35,6 +35,8 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
   Question pages (`src/content/questions/*.yaml`, at `/studies/<study>/<question>/`) answer one search question
   each from a published study. One question per page, never the study's own headline question, and only with
   data of its own to show. Every number must already be in the study, or the build fails.
+  On the site, menus, cards and the homepage link only to the full study; question pages are reached from search,
+  shared links and the study's Related Questions. Sharing always shares the page the reader is on.
   New top-level pages must be added to `NAV` or to the sitemap by hand.
 
 ## Design rules (theme V1)

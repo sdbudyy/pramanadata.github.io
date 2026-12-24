@@ -3,6 +3,7 @@
 // behind it and what it can't show. The study stays the full story; this page
 // links back to it at the top and the bottom.
 import Base from '../../../layouts/Base.astro';
+import ShareRow from '../../../components/study/ShareRow.astro';
 import BarFigure from '../../../components/study/BarFigure.astro';
 import { questionSchema } from '../../../lib/schema';
 import { questionsFor, cityStat, type Question } from '../../../lib/questions';
@@ -27,6 +28,7 @@ const { q, study, all } = Astro.props;
 const d = q.data;
 const c = d.chart;
 const studyUrl = url(`studies/${study.id}/`);
+const pageUrl = new URL(url(`studies/${study.id}/${q.id}/`), Astro.site).href;
 const others = all.filter((o) => o.id !== q.id);
 
 const cities = study.data.map?.cities.map((x) => x.name) ?? [];
@@ -52,8 +54,8 @@ const fig =
   title={d.question}
   seoTitle={d.seoTitle}
   description={d.seoDescription}
-  ogImage={`studies/${study.id}/og.png`}
-  ogAlt={`Chart from the Pramana study ${study.data.title}.`}
+  ogImage={`studies/${study.id}/${q.id}/og.png`}
+  ogAlt={`${d.question} ${d.key.value}, ${d.key.label}.`}
   ogType="article"
   published={d.published}
   updated={d.updated}
@@ -74,6 +76,7 @@ const fig =
         From <a href={studyUrl}>{studyNo(study.data.number)}, {study.data.title}</a>{' · '}<time datetime={d.published.toISOString().slice(0, 10)}>{fmtDate(d.published)}</time>
         {d.updated && <> · Updated {fmtDate(d.updated)}</>}
       </p>
+      <ShareRow pageUrl={pageUrl} text={d.shareText} />
     </div>
   </section>
 

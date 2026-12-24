@@ -8,6 +8,7 @@ import { Resvg } from '@resvg/resvg-js';
 import type { Study } from './studies';
 import { studyNo, topicTone } from './studies';
 import type { LineView } from './chart';
+import type { Question } from './questions';
 
 const require = createRequire(import.meta.url);
 const font = (pkg: string, file: string) => readFileSync(require.resolve(`@fontsource/${pkg}/files/${file}`));
@@ -56,9 +57,43 @@ function chartUri(v: LineView, w: number, hgt: number) {
   );
 }
 
-export async function studyOgPng(study: Study, host: string) {
+/** The card's frame: top bar, a body slot and the footer. */
+async function card(study: Study, host: string, body: Node, tag = '') {
   const d = study.data;
   const tone = topicTone(d.topic);
+  const tree = h(
+    'div',
+    { width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: C.bg, color: C.text, fontFamily: 'Plex Sans', padding: '36px 56px 30px', borderTop: `8px solid ${C.accent}` },
+    [
+      // Top bar
+      h('div', { display: 'flex', width: 1088, height: 44, justifyContent: 'space-between', alignItems: 'center' }, [
+        h('div', { display: 'flex', alignItems: 'center', gap: 14 }, [
+          h('img', { width: 40, height: 40 }, undefined, { src: LOGO, width: 40, height: 40 }),
+          h('span', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: 30 }, 'Pramana'),
+        ]),
+        h('div', { display: 'flex', alignItems: 'center', gap: 12, fontSize: 20 }, [
+          h('span', { background: tone.bg, color: tone.fg, padding: '4px 14px', borderRadius: 999, fontWeight: 600 }, d.topic),
+          h('span', { fontFamily: 'Plex Mono', color: C.text3 }, studyNo(d.number) + tag),
+          d.placeholder
+            ? h('span', { fontFamily: 'Plex Mono', color: C.warn, border: `2px solid ${C.warn}`, padding: '2px 10px', borderRadius: 6 }, 'SAMPLE DATA')
+            : null,
+        ].filter(Boolean)),
+      ]),
+      body,
+      // Footer
+      h('div', { display: 'flex', width: 1088, justifyContent: 'space-between', marginTop: 18, paddingTop: 14, borderTop: `2px solid ${C.line}`, fontFamily: 'Plex Mono', fontSize: 18, color: C.text3 }, [
+        h('span', {}, host),
+        h('span', {}, 'Every source, the method and what it can’t show'),
+      ]),
+    ],
+  );
+
+  const svg = await satori(tree as never, { width: 1200, height: 630, fonts: FONTS });
+  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+}
+
+export async function studyOgPng(study: Study, host: string) {
+  const d = study.data;
   const lead = d.tiles[0];
   const line = d.chart.views.find((v) => v.type === 'line') as LineView | undefined;
   const years = d.chart.years;
@@ -79,26 +114,7 @@ export async function studyOgPng(study: Study, host: string) {
       ])
     : null;
 
-  const tree = h(
-    'div',
-    { width: 1200, height: 630, display: 'flex', flexDirection: 'column', background: C.bg, color: C.text, fontFamily: 'Plex Sans', padding: '36px 56px 30px', borderTop: `8px solid ${C.accent}` },
-    [
-      // Top bar
-      h('div', { display: 'flex', width: 1088, height: 44, justifyContent: 'space-between', alignItems: 'center' }, [
-        h('div', { display: 'flex', alignItems: 'center', gap: 14 }, [
-          h('img', { width: 40, height: 40 }, undefined, { src: LOGO, width: 40, height: 40 }),
-          h('span', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: 30 }, 'Pramana'),
-        ]),
-        h('div', { display: 'flex', alignItems: 'center', gap: 12, fontSize: 20 }, [
-          h('span', { background: tone.bg, color: tone.fg, padding: '4px 14px', borderRadius: 999, fontWeight: 600 }, d.topic),
-          h('span', { fontFamily: 'Plex Mono', color: C.text3 }, studyNo(d.number)),
-          d.placeholder
-            ? h('span', { fontFamily: 'Plex Mono', color: C.warn, border: `2px solid ${C.warn}`, padding: '2px 10px', borderRadius: 6 }, 'SAMPLE DATA')
-            : null,
-        ].filter(Boolean)),
-      ]),
-      // Body
-      // Fixed sizes: 1200×630 minus border, padding, top bar and footer.
+  const body = // Fixed sizes: 1200×630 minus border, padding, top bar and footer.
       h('div', { display: 'flex', width: 1088, height: 436, gap: 44, marginTop: 24 }, [
         h('div', { display: 'flex', flexDirection: 'column', width: line ? 1088 - 44 - CW : 1088, height: '100%', gap: 14 }, [
           h('div', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: d.title.length > 40 ? 40 : 46, lineHeight: 1.12, letterSpacing: -1 }, fit(d.title)),
@@ -110,15 +126,22 @@ export async function studyOgPng(study: Study, host: string) {
           ]),
         ]),
         right,
-      ].filter(Boolean)),
-      // Footer
-      h('div', { display: 'flex', width: 1088, justifyContent: 'space-between', marginTop: 18, paddingTop: 14, borderTop: `2px solid ${C.line}`, fontFamily: 'Plex Mono', fontSize: 18, color: C.text3 }, [
-        h('span', {}, host),
-        h('span', {}, 'Every source, the method and what it can’t show'),
-      ]),
-    ],
-  );
+      ].filter(Boolean));
+  return card(study, host, body);
+}
 
-  const svg = await satori(tree as never, { width: 1200, height: 630, fonts: FONTS });
-  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+/** A question page's own card: the question, its key number and the answer. */
+export function questionOgPng(q: Question, study: Study, host: string) {
+  const d = q.data;
+  const body = h('div', { display: 'flex', flexDirection: 'column', width: 1088, height: 436, marginTop: 24 }, [
+    h('div', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: 52, lineHeight: 1.14, letterSpacing: -1.5 }, fit(d.question)),
+    h('div', { display: 'flex', alignItems: 'center', gap: 48, marginTop: 'auto', marginBottom: 'auto' }, [
+      h('div', { display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0, maxWidth: 520 }, [
+        h('span', { fontFamily: 'Plex Mono', fontWeight: 600, fontSize: d.key.value.length > 9 ? 50 : 84, lineHeight: 1.05, color: C.accent }, d.key.value),
+        h('span', { fontSize: 20, lineHeight: 1.35, color: C.text2 }, fit(d.key.label)),
+      ]),
+      h('div', { fontSize: 25, lineHeight: 1.45, flexGrow: 1, flexBasis: 0 }, fit(d.answer)),
+    ]),
+  ]);
+  return card(study, host, body, ' · Question');
 }

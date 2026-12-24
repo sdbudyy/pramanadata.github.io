@@ -101,7 +101,7 @@ export function questionSchema(q: Question, study: Study, site: URL) {
       '@id': `${page}#article`,
       headline: d.question,
       description: d.seoDescription,
-      image: abs(site, `studies/${study.id}/og.png`),
+      image: abs(site, `studies/${study.id}/${q.id}/og.png`),
       mainEntityOfPage: page,
       articleSection: study.data.topic,
       inLanguage: 'en-CA',

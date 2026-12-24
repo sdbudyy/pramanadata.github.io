@@ -1,0 +1,63 @@
+---
+// Share buttons for the page the reader is on: post on X, or copy its link.
+interface Props {
+  pageUrl: string;
+  text: string;
+}
+const { pageUrl, text } = Astro.props;
+const post = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
+---
+
+<div class="share">
+  <a href={post} rel="noopener" target="_blank">Share on X</a>
+  <button type="button" data-copy={pageUrl}>Copy Link</button>
+  <span role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const link = b.dataset.copy!;
+      const status = b.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(link);
+        status.textContent = 'Link copied';
+      } catch {
+        status.textContent = link; // clipboard blocked: show the link to copy by hand
+      }
+    }),
+  );
+</script>
+
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+  }
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid var(--line-control);
+    border-radius: 8px;
+    background: none;
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  a:hover,
+  button:hover {
+    background: var(--bg-raised);
+    color: var(--text);
+  }
+  span {
+    color: var(--text-2);
+    overflow-wrap: anywhere;
+  }
+</style>

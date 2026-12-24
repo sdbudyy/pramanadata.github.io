@@ -187,6 +187,7 @@ const questions = defineCollection({
     question: z.string(), // the H1, and the <title> unless seoTitle is set
     seoTitle: z.string().optional(),
     seoDescription: z.string(), // about 155 characters
+    shareText: z.string(), // the post text; the question page's own link is added after it
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     key: z.object({ value: z.string(), label: z.string() }), // the big number beside the answer
