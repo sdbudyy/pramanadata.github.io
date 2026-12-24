@@ -115,7 +115,7 @@ export function questionSchema(q: Question, study: Study, site: URL) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Studies', item: abs(site, 'studies/') },
-        { '@type': 'ListItem', position: 2, name: study.data.title, item: parent },
+        { '@type': 'ListItem', position: 2, name: study.data.seoTitle ?? study.data.title, item: parent },
         { '@type': 'ListItem', position: 3, name: d.question, item: page },
       ],
     },

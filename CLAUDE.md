@@ -37,6 +37,8 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
   data of its own to show. Every number must already be in the study, or the build fails.
   On the site, menus, cards and the homepage link only to the full study; question pages are reached from search,
   shared links and the study's Related Questions. Sharing always shares the page the reader is on.
+  The title, the H1 and the answer must all deal with the same question. When readers will see a different figure
+  elsewhere, explain why in `elsewhere`, with a linked source. After a build, `npm run check:seo` must pass.
   New top-level pages must be added to `NAV` or to the sitemap by hand.
 
 ## Design rules (theme V1)

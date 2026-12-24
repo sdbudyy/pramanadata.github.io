@@ -61,7 +61,8 @@ const figStart = 2; // Fig. 1 is the main chart
         </span>
         {d.placeholder && <span class="sample">SAMPLE DATA</span>}
       </div>
-      <h1>{d.title}</h1>
+      {d.seoTitle && <p class="eyebrow">{d.title}</p>}
+      <h1>{d.seoTitle ?? d.title}</h1>
       {
         d.bottomLine ? (
           <div class="bottom-line">
