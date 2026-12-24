@@ -184,7 +184,7 @@ const questions = defineCollection({
   schema: z.object({
     study: z.string(), // id (file name) of the parent study
     order: z.number().int(),
-    question: z.string(), // the H1, and the <title> unless seoTitle is set
+    question: z.string(), // the H1, and the <title> unless seoTitle shortens it (same question, never a different one)
     seoTitle: z.string().optional(),
     seoDescription: z.string(), // about 155 characters
     shareText: z.string(), // the post text; the question page's own link is added after it
@@ -204,6 +204,11 @@ const questions = defineCollection({
       }),
     ]),
     points: z.array(z.string()).min(2).max(5),
+    // Why other published figures differ. The only place for numbers from outside the study,
+    // so each needs a linked source. They are context, never evidence for the answer.
+    elsewhere: z
+      .object({ title: z.string(), text: z.string(), sources: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1) })
+      .optional(),
     caveat: z.string(),
   }),
 });

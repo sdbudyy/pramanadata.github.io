@@ -1,16 +1,15 @@
 study: is-calgary-canadas-fastest-growing-tech-city
 order: 2
-question: Are Tech Jobs in Calgary Growing as Fast as Its Tech Workforce?
-seoTitle: Are Tech Jobs in Calgary Really Growing?
+question: Are Tech Jobs in Calgary Growing?
 seoDescription: >-
-  Jobs at Alberta tech firms grew 23% from 2021 to 2025, while Calgary's tech workforce grew 107%.
-  Here is what the data shows, and what it can't.
+  Jobs at Alberta tech firms grew 23% from 2021 to 2025, about the national pace. Calgary's tech workforce
+  grew 107%. See what explains the gap.
 shareText: "Calgary's tech workforce grew 107% from 2021 to 2025. Jobs at Alberta's tech firms grew 23%. The data, and what it can't show:"
 published: 2026-12-24
 key: { value: '+23%', label: 'jobs at tech firms across Alberta, 2021 to 2025' }
 answer: >-
-  Not by this measure. Jobs at tech firms across Alberta grew 23% from 2021 to 2025, close to Canada's 20%. Over
-  the same years, the number of tech workers living in Calgary grew 107%.
+  Across Alberta, yes. Jobs at tech firms grew 23% from 2021 to 2025, close to Canada's 20%. But the number of tech
+  workers living in Calgary grew 107%, far faster. These job counts aren't published for Calgary alone.
 chart: { type: figure, index: 0 }
 points:
   - Across Alberta, tech workers rose by about 27,000 while jobs at Alberta tech firms rose by about 5,800.
@@ -20,3 +19,11 @@ points:
 caveat: >-
   Payroll jobs aren't published by city, so the jobs figure covers all of Alberta. It also counts only jobs at tech
   firms, so a developer at a bank or an energy company isn't in it.
+elsewhere:
+  title: Why Do Headlines Say 56%?
+  text: >-
+    CBRE reports that Calgary's tech talent grew 56% from 2022 to 2025. That counts people in tech occupations in every
+    industry, including banks and energy companies. The 23% here counts payroll jobs at tech firms only, across Alberta,
+    from 2021. One measures who does tech work, the other measures tech employers.
+  sources:
+    - { name: 'Calgary Economic Development on CBRE''s 2026 report', url: 'https://calgaryeconomicdevelopment.com/news/calgary-leads-north-america-in-tech-talent-growth-for-third-year-running/' }

@@ -18,8 +18,16 @@ chart:
 points:
   - 'The 2025 number is a survey estimate, with an estimated noise range of about ±16%. Within that range, Calgary can''t be firmly ranked against Vancouver or Ottawa.'
   - '"Core tech" means software and web developers, computer and information systems professionals, and data scientists. Engineers, computer technicians and IT managers are left out in every city.'
-  - Definitions matter. Real estate firm CBRE uses a wider definition of tech worker, so its count for Calgary is higher than this one.
   - By tech's share of all jobs, Calgary places 3rd of the seven metros.
 caveat: >-
   This counts people who live in the Calgary area and work in tech, wherever their employer is. It is not a count
   of tech jobs in Calgary, because some of these people may work remotely for companies elsewhere.
+elsewhere:
+  title: Why Do Other Sources Say 80,000?
+  text: >-
+    CBRE, a real estate firm, puts Calgary's tech talent at more than 80,000 workers in 2025. It counts more than
+    20 occupations, including IT managers and hardware engineers, which this study leaves out. The two
+    numbers count different groups of people, so compare cities only within the same source.
+  sources:
+    - { name: 'Calgary Economic Development on CBRE''s 2026 report', url: 'https://calgaryeconomicdevelopment.com/news/calgary-leads-north-america-in-tech-talent-growth-for-third-year-running/' }
+    - { name: 'CBRE''s definition of tech talent', url: 'https://www.cbre.com/press-releases/rapid-growth-ai-related-jobs-boosts-top-markets-cbre-annual-scoring-tech-talent-report' }

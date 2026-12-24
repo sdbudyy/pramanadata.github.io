@@ -116,6 +116,18 @@ const fig =
       </section>
     </div>
 
+    {
+      d.elsewhere && (
+        <section class="panel other">
+          <h2>{d.elsewhere.title}</h2>
+          <p>{d.elsewhere.text}</p>
+          <p class="src">
+            Other figures: {d.elsewhere.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener" target="_blank">{s.name}</a></>)}
+          </p>
+        </section>
+      )
+    }
+
     <section class="panel next">
       <h2>See the Full Study</h2>
       <p class="muted">This page answers one question. The study has every chart, the method, the source ratings and the data to download.</p>
@@ -212,6 +224,7 @@ const fig =
   .pts,
   .caveat,
   .next,
+  .other,
   .cmp {
     padding: 28px;
     display: flex;
@@ -312,6 +325,7 @@ const fig =
     .pts,
     .caveat,
     .next,
+    .other,
     .cmp {
       padding: 18px;
     }
