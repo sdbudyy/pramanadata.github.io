@@ -29,6 +29,7 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
   Custom domain / Vercel later: set `SITE_URL` and `SITE_BASE=/` (see README).
 - Plain CSS with tokens in `src/styles/tokens.css`. Small scripts only; interactive pieces become Astro
   islands. No heavy chart libraries: charts are hand-made SVG.
+- Google Analytics 4 (`src/components/Analytics.astro`), live domain only, ad features off. The footer discloses it.
 
 ## Design rules (theme V1)
 
@@ -113,4 +114,4 @@ a screenshot if a layout is unclear.
 
 - Real study topics (placeholders for now) and the source-rating rubric, corrections policy and
   methods template write-ups.
-- Trademark check on "Pramana"; claim handles; analytics (privacy-friendly) and a privacy policy.
+- Trademark check on "Pramana"; claim handles; a full privacy policy.

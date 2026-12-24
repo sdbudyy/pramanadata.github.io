@@ -7,6 +7,10 @@ export const SITE = {
   tagline: 'Truth comes out of Data.',
   description:
     'Neutral, transparent data studies on Calgary, Alberta and Canada, with every source, method and limitation shown.',
+  // Google Analytics measurement ID. Public by design: it ships in every page.
+  // Visits are only counted on analyticsHost, so local and preview builds stay out.
+  analyticsId: 'G-RCF0DYRNF9',
+  analyticsHost: 'pramanadata.ca',
   xHandle: 'pramanadata',
   githubUrl: 'https://github.com/sdbudyy',
   linkedinUrl: 'https://www.linkedin.com/in/shaurya-dave-564432205/',
