@@ -66,6 +66,8 @@ const studies = defineCollection({
   schema: z.object({
     number: z.number().int(),
     title: z.string(),
+    seoTitle: z.string().optional(), // the question people would search for; used in <title> only
+    seoDescription: z.string().optional(), // search-result summary, about 155 characters
     topic: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),

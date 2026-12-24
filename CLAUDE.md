@@ -30,6 +30,9 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
 - Plain CSS with tokens in `src/styles/tokens.css`. Small scripts only; interactive pieces become Astro
   islands. No heavy chart libraries: charts are hand-made SVG.
 - Google Analytics 4 (`src/components/Analytics.astro`), live domain only, ad features off. The footer discloses it.
+- SEO: `/sitemap.xml` and `/robots.txt` are built from `src/pages/*.ts`; structured data is in `src/lib/schema.ts`.
+  Every new study needs a `seoTitle` (the question people would search) and a `seoDescription` (about 155 characters).
+  New top-level pages must be added to `NAV` or to the sitemap by hand.
 
 ## Design rules (theme V1)
 
