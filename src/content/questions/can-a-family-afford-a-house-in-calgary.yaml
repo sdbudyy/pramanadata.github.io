@@ -1,0 +1,15 @@
+study: is-calgary-housing-getting-more-affordable
+story: family
+order: 3
+question: "Can a Family Afford a House in Calgary?"
+seoDescription: "Yes on a typical family income, with a big down payment. A detached Calgary home took 26% of income at July 2025 prices, after $143,700 down."
+shareText: "Can a family afford a house in Calgary? A typical detached home took 26% of a typical family income at July 2025 prices, after $143,700 down:"
+published: 2026-12-25
+key: { value: "26%", label: "of a typical family income for the mortgage and property tax on a typical detached home, at July 2025 prices" }
+answer: "On a typical family income, yes, if the family already has the down payment. The payment and tax come to about $3,500 a month on a before-tax income of about $161,400 a year. But 20% down is $143,700, and the same kind of home took 22% of income in 2018."
+caveat: "We can't say whether your family can. The income is a median for all couples with children, so half earn less. Heat, insurance and repairs are left out, and prices here stop at July 2025."
+elsewhere:
+  title: "What Counts as Affordable?"
+  text: "CMHC calls housing affordable when it costs less than 30% of before-tax income, including utilities. Our 26% leaves out heat, insurance and repairs, so a typical family has some room, but not a lot."
+  sources:
+    - { name: "CMHC on affordable housing", url: "https://www.cmhc-schl.gc.ca/en/data-and-research/core-housing-need/identifying-core-housing-need" }

@@ -1,0 +1,13 @@
+---
+// Study 002's other four stories, one search question each.
+import StoryPage from '../../../components/housing/StoryPage.astro';
+import { allStudies } from '../../../lib/studies';
+import { questionsFor } from '../../../lib/questions';
+
+export async function getStaticPaths() {
+  const study = (await allStudies()).find((s) => s.id === 'is-calgary-housing-getting-more-affordable');
+  return study ? (await questionsFor(study)).map((q) => ({ params: { question: q.id }, props: { person: q.data.story } })) : [];
+}
+---
+
+<StoryPage person={Astro.props.person} />

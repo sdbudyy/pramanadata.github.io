@@ -1,0 +1,172 @@
+# Study 002. Built from City of Calgary, CMHC, Statistics Canada and Bank of Canada data by the
+# scripts in research/03-calgary-housing/. The page is src/components/housing/StoryPage.astro:
+# one story per person. Chapters are in src/lib/housing/story.js; this file holds the shared facts.
+# Every number on the question pages must appear here, or the build stops.
+number: 2
+title: Calgary Housing
+seoTitle: "Is Calgary Housing Getting More Affordable?"
+seoDescription: "Easier than in 2024, but not back to normal. All six Calgary households we measured still spend more of their income on housing than before the boom."
+topic: Housing
+layout: stories
+published: 2026-12-25
+readMinutes: 6
+placeholder: false
+answer: "Easier than at the 2024 peak, but all six households we measured still put more of their income toward housing than before the boom."
+bottomLine: "Compared with the 2024 peak, yes. Compared with before the boom, no: all six still put more of their income toward housing, though a couple buying a condo is almost back to where it started."
+shareText: "Is Calgary housing getting more affordable? All 6 household types we measured pay less of their income than in 2024, but still more than before the boom:"
+
+tiles:
+  - { label: Easier Than in 2024, value: "6 of 6", note: "households we measured pay a smaller share of income than in 2024, and all six still pay more than before the boom", kind: headline }
+  - { label: Single Buying a Condo, value: '36%', note: 'of income in July 2025, from 31% in 2018 and 42% in 2024' }
+  - { label: Single Renting, value: '34%', note: 'of income in October 2026, from 29% in 2020 and 36% in 2024' }
+  - { label: Rental Vacancy, value: '6.7%', note: 'October 2026, from 1.4% in October 2023' }
+
+chart:
+  caption: Mortgage and Property Tax as a Share of Income
+  years: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025']
+  aLabel: Single buying a typical condo
+  aShort: Single, condo
+  bLabel: Family buying a typical detached home
+  bShort: Family, detached
+  unit: '% of before-tax income'
+  callout: { value: '36%', label: 'of one income, July 2025' }
+  views:
+    - type: line
+      id: share
+      label: Share of income
+      a: [30.6, 28.0, 26.2, 24.4, 29.2, 36.2, 42.1, 35.8]
+      b: [21.8, 18.4, 16.4, 16.9, 21.6, 25.7, 28.2, 26.1]
+      yMin: 0
+      yMax: 50
+      yTicks: [0, 10, 20, 30, 40, 50]
+  source: City of Calgary, Bank of Canada and Statistics Canada. July prices, average new fixed mortgage rate, 25 years, 10% down on the condo and 20% on the detached home, plus the next year's property tax.
+  sourceShort: City of Calgary, Bank of Canada, StatCan
+
+findings:
+  - All six households we measured spend a smaller share of their income on housing than at the 2024 peak, and all six still spend more than before the boom.
+  - Calgary gained about 306,000 people from 2018 to 2025 (+23%), while the number of homes grew 17% to 21%.
+  - A typical detached home gained $104,000 after inflation from July 2018 to July 2025. Its owner paid $28,000 in property tax over those years, which leaves about $77,000.
+  - The average one-bedroom rented for $1,576 in October 2026, down $14 from $1,590 two years earlier. A two-bedroom went from $1,887 to $1,920.
+  - A typical condo took 36% of a typical single income at July 2025 prices, about $1,630 a month on $54,600 a year. That is down from 42% in 2024, but it was 31% in 2018.
+  - A typical detached home took 26% of a typical family income of $161,400, about $3,500 a month after 20% down ($143,700). It took 22% in 2018.
+caveat: "We can't show buyers after July 2025. Condo prices have fallen about 8% in the past year, so condo buyers may be paying less than shown."
+elsewhere:
+  title: "Why Do Some Reports Just Say It's More Affordable?"
+  text: "In June 2026, Royal LePage said buying a home in Calgary was becoming more affordable. That fits what we found since 2024. The answer changes with the starting point: go back to 2018 for buyers or 2020 for renters, and the share of income is still higher."
+  sources:
+    - { name: "CTV News on the Royal LePage report", url: "https://www.ctvnews.ca/calgary/article/calgary-housing-affordability-improves-still-trails-other-alberta-markets-report/" }
+
+# Shown on the homepage card.
+figures:
+  - type: pairs
+    caption: Share of Income Spent on Housing
+    series: [Latest, 2024 peak]
+    unit: '%'
+    signed: false
+    wide: true
+    bars:
+      - { label: 'Single, condo', value: 35.8, value2: 42.1 }
+      - { label: 'Single, renting', value: 33.6, value2: 35.6 }
+      - { label: 'Family, detached', value: 26.1, value2: 28.2 }
+      - { label: 'Couple, townhouse', value: 20.4, value2: 22.5 }
+      - { label: 'Couple, renting', value: 16.0, value2: 16.5 }
+      - { label: 'Couple, condo', value: 13.9, value2: 16.5 }
+    source: CMHC, City of Calgary, Bank of Canada, Statistics Canada. Latest is October 2026 for renters and July 2025 for buyers.
+
+# The CSV holds the chart above: shares worked out from these three sources.
+dataLicence:
+  - { name: Open Calgary Terms of Use, url: 'https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa' }
+  - { name: Statistics Canada Open Licence, url: 'https://www.statcan.gc.ca/en/terms-conditions/open-licence' }
+  - { name: Bank of Canada Terms of Use, url: 'https://www.bankofcanada.ca/terms/' }
+datasets:
+  - { name: 'Property Assessments, Historical and Current', publisher: City of Calgary, years: '2017–2026', licence: Open Calgary Terms of Use, url: 'https://data.calgary.ca/d/4bsw-nn7w' }
+  - { name: Residential Property Tax Rates, publisher: City of Calgary, years: '2019–2026', licence: Figures cited, url: 'https://www.calgary.ca/property-owners/taxes/historical-rates.html' }
+  - { name: Building Permits, publisher: City of Calgary, years: '2010–Dec 2026', licence: Open Calgary Terms of Use, url: 'https://data.calgary.ca/d/c2es-76ed' }
+  - { name: Development Permits, publisher: City of Calgary, years: '2015–Dec 2026', licence: Open Calgary Terms of Use, url: 'https://data.calgary.ca/d/6933-unw5' }
+  - { name: Community District Boundaries, publisher: City of Calgary, years: Current, licence: Open Calgary Terms of Use, url: 'https://data.calgary.ca/d/surr-xmvs' }
+  - { name: 'Rental Market Survey, Calgary Tables', publisher: CMHC, years: 'Oct 2020–Oct 2026', licence: Figures cited, url: "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/rental-market/rental-market-report-data-tables" }
+  - { name: 'Consumer Price Index, Annual (18-10-0005-01)', publisher: Statistics Canada, years: '2018–2026', licence: Statistics Canada Open Licence, url: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" }
+  - { name: 'Income by Family Type (11-10-0190-01)', publisher: Statistics Canada, years: To 2024, licence: Statistics Canada Open Licence, url: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110019001" }
+  - { name: 'Population Estimates, City of Calgary (17-10-0155-01)', publisher: Statistics Canada, years: '2018–2025', licence: Statistics Canada Open Licence, url: "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501" }
+  - { name: Interest Rates on New Lending by Chartered Banks, publisher: Bank of Canada, years: '2018–2025', licence: Bank of Canada Terms of Use, url: 'https://www.bankofcanada.ca/rates/banking-and-financial-statistics/interest-rates-for-new-and-existing-lending-by-chartered-banks' }
+  - { name: 'Housing Statistics, November 2026', publisher: Calgary Real Estate Board, years: '2025–2026', licence: Figures cited, url: "https://www.creb.com/Housing_Statistics/" }
+  - { name: 2027 Budget Coverage, publisher: 'CBC, Global News, Calgary Chamber', years: Dec 2026, licence: Figures cited, url: "https://www.cbc.ca/news/canada/calgary/budget-approval-property-tax-9.7457005" }
+
+steps:
+  - Followed the City's assessed value of the same homes from July 2018 to July 2025, and took out inflation with Calgary's Consumer Price Index
+  - Grouped 216 communities into nine parts of the city by quadrant and age, the smallest size where the numbers stayed reliable
+  - Counted homes from the assessment roll and from permits, and showed a range where the two disagree
+  - Worked out mortgage payments with the Bank of Canada's average new fixed rate each July, over 25 years, with 10% down for first-time buyers and 20% for families
+  - Compared payments and rent with typical before-tax incomes, averaged over three years to smooth survey noise
+  - Worked out each home's property tax from its own assessed value and that year's actual rate, for about 423,000 homes built by 2017
+  - Compared townhouse permits before and after citywide rezoning, and prices of similar homes with different zoning before the change
+  - Checked results against CMHC and the real estate board, and tested whether each area's result held with different start years and cut-offs
+assumptions:
+  - Assessed values are the City's estimates on July 1 of the year before, not sale prices
+  - Incomes stop at 2024. After that they are assumed to have matched inflation
+  - '"Typical" means the middle value (median), so half are higher and half are lower'
+  - A price move within 5% counts as flat
+  - Mortgage payments leave out condo fees, heat, insurance and closing costs
+  - Rents cover purpose-built apartments, not rented condos or basement suites
+  - Property tax is set against the gain in dollars only. It also pays for services, and it would have been owed either way
+
+sources:
+  - name: "Property Assessments, 2018 to 2025 Values"
+    publisher: "City of Calgary"
+    kind: "municipal government"
+    scores: { authority: 5, method: 4, recency: 4, fit: 5, independence: 4 }
+    note: "Covers nearly every home, but values are the City's estimates, not sale prices, and stop at July 2025. The City also sets the taxes based on them."
+  - name: "Property Tax Rates"
+    publisher: "City of Calgary"
+    kind: "municipal government"
+    scores: { authority: 5, method: 5, recency: 5, fit: 5, independence: 4 }
+    note: "The exact rates used on tax bills, City and Province together."
+  - name: "Building Permits"
+    publisher: "City of Calgary"
+    kind: "municipal government"
+    scores: { authority: 5, method: 4, recency: 5, fit: 5, independence: 4 }
+    note: "Shows homes approved, not finished. Doesn't separate condos from rentals."
+  - name: "Development Permits"
+    publisher: "City of Calgary"
+    kind: "municipal government"
+    scores: { authority: 5, method: 3, recency: 5, fit: 4, independence: 4 }
+    note: "Applications only. The City also set the zoning this study looks at."
+  - name: "Rental Market Survey"
+    publisher: "CMHC"
+    kind: "federal housing agency"
+    scores: { authority: 5, method: 5, recency: 5, fit: 4, independence: 5 }
+    note: "Purpose-built rentals each October. Leaves out basement suites and rented condos."
+  - name: "Consumer Prices, 18-10-0005"
+    publisher: "Statistics Canada"
+    kind: "federal agency"
+    scores: { authority: 5, method: 5, recency: 5, fit: 4, independence: 5 }
+    note: "Used to take out inflation. Covers all goods in Calgary, not only housing."
+  - name: "Income, 11-10-0190"
+    publisher: "Statistics Canada"
+    kind: "federal agency"
+    scores: { authority: 5, method: 5, recency: 3, fit: 3, independence: 5 }
+    note: "Stops at 2024, so later years are assumed to match inflation. Covers all households, not only renters or buyers."
+  - name: "Population, 17-10-0155"
+    publisher: "Statistics Canada"
+    kind: "federal agency"
+    scores: { authority: 5, method: 5, recency: 4, fit: 3, independence: 5 }
+    note: "Counts people, not households, so it only stands in for housing demand."
+  - name: "Rates on New Mortgages"
+    publisher: "Bank of Canada"
+    kind: "central bank"
+    scores: { authority: 5, method: 5, recency: 5, fit: 4, independence: 5 }
+    note: "Average rate for new five-year-and-over fixed mortgages. Your own rate may differ."
+  - name: "Housing Statistics"
+    publisher: "Calgary Real Estate Board"
+    kind: "industry association"
+    scores: { authority: 4, method: 3, recency: 5, fit: 4, independence: 2 }
+    note: "Used only for prices after July 2025. Its members earn money from home sales."
+  - name: "2027 Tax Estimates"
+    publisher: "CBC, Global News, Calgary Chamber"
+    kind: "news and business group"
+    scores: { authority: 3, method: 2, recency: 5, fit: 4, independence: 4 }
+    note: "Early estimates that range from 5.4% to 6.1%. Final rates come in spring 2027."
+
+files: {}
+revisions:
+  - { version: v1.0, date: 2026-12-25, text: "First published. Buyer and owner figures stop at July 2025 and will be updated when the City's 2027 assessments come out." }
