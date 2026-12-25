@@ -41,6 +41,10 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
   The title, the H1 and the answer must all deal with the same question. When readers will see a different figure
   elsewhere, explain why in `elsewhere`, with a linked source. After a build, `npm run check:seo` must pass.
   New top-level pages must be added to `NAV` or to the sitemap by hand.
+- **Stories layout** (`layout: stories` in the study file, first used by Study 002): the study has its own page in
+  `src/pages/studies/<slug>/` instead of the standard template. A bar of people stays at the top; choosing one swaps the whole
+  page in place, keeps the reader at the matching section, and changes the address. Each person is also a question page
+  (`story:` in its YAML), so the bar links straight to question pages. Every page tells that person's full story in order.
 
 ## Design rules (theme V1)
 
@@ -111,6 +115,8 @@ Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X**
 7. Per-study X link-preview images, speed and accessibility pass — **done (PR #8)**. Preview cards are built by
    `src/lib/og.ts` (satori + resvg, build time only) at `/studies/<slug>/og.png`.
 8. Sandbox v1 on Study 02 data — **done (PR #13)**. Maths in `src/lib/sandbox.ts`, drawing in `src/lib/sandbox-render.ts`.
+9. Study 002, Calgary Housing (stage 22): page in `src/components/housing/`, charts and chapters in `src/lib/housing/`,
+   scripts in `research/03-calgary-housing/`. Update it when the City's 2027 assessments come out.
 
 ## Design references
 

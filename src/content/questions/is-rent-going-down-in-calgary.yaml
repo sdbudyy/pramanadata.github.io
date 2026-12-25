@@ -1,0 +1,15 @@
+study: is-calgary-housing-getting-more-affordable
+story: renter
+order: 1
+question: "Is Rent Going Down in Calgary?"
+seoDescription: "Yes, a little. A one-bedroom in Calgary averaged $1,576 in October 2026, down $14 in two years. After inflation, two-bedrooms are cheaper too."
+shareText: "Is rent going down in Calgary? A little: a one-bedroom averaged $1,576 in October 2026, down $14 in two years. But rents are still far above 2020:"
+published: 2026-12-25
+key: { value: "$1,576", label: "average rent for a one-bedroom apartment in October 2026, down from $1,590 two years earlier" }
+answer: "Yes, but only a little. One-bedrooms are down $14 a month in two years, while two-bedrooms went from $1,887 to $1,920. After inflation both are cheaper than in 2024, and both still cost much more than in 2020."
+caveat: "We can't show what you would pay for a new lease today. These averages include people already in their homes, and they leave out rented condos and basement suites."
+elsewhere:
+  title: "Why Do Rent Reports Show Bigger Drops?"
+  text: "Zumper's November 2026 report put a Calgary two-bedroom at $1,800, down 9% in a year. Rent reports like that look at homes listed for rent now. CMHC's survey covers all purpose-built apartments, including ones where the tenant hasn't moved, so it changes more slowly."
+  sources:
+    - { name: "CTV News on the Zumper report", url: "https://www.ctvnews.ca/calgary/article/calgary-rents-decline-as-homeowners-face-interest-rate-hikes-drastic-property-tax-increases/" }

@@ -1,0 +1,370 @@
+---
+// Study 002's page. A bar of five people sits at the top; choosing one swaps the
+// whole page (question, answer, charts, chapters, sources, share links) in place
+// and keeps the reader at the matching section. Each person is also a real page
+// with its own address, so links, search results and no-script visits all work.
+// Text: src/content (questions, answers, sources) and src/lib/housing/story.js (chapters).
+import Base from '../../layouts/Base.astro';
+import AreaLookup from './AreaLookup.astro';
+import CommentBox from '../CommentBox.astro';
+import ShareRow from '../study/ShareRow.astro';
+import ShareNudge from '../study/ShareNudge.astro';
+import SourceCard from '../study/SourceCard.astro';
+import { P, leadHtml, cardsHtml } from '../../lib/housing/story.js';
+import { questionsFor } from '../../lib/questions';
+import { questionSchema, studySchema } from '../../lib/schema';
+import { allStudies, citation, fmtDate, studyNo, topicTone } from '../../lib/studies';
+import { SITE } from '../../site.config';
+import { url } from '../../lib/url';
+
+type Person = keyof typeof P;
+interface Props {
+  person?: string;
+}
+const me = (Astro.props.person ?? 'city') as Person;
+const study = (await allStudies()).find((s) => s.id === 'is-calgary-housing-getting-more-affordable')!;
+const d = study.data;
+const questions = await questionsFor(study);
+const q = questions.find((x) => x.data.story === me);
+const root = `studies/${study.id}/`;
+const abs = (path: string) => new URL(url(path), Astro.site).href;
+const ui = (i: Person) => P[i] as { n: string; eh: string; ep: string; s?: number[] };
+
+// Everything the switch needs that isn't in story.js.
+const meta = Object.fromEntries(
+  [
+    { id: 'city', path: root, q: d.seoTitle ?? d.title, title: d.seoTitle ?? d.title, desc: d.seoDescription ?? d.answer, share: d.shareText ?? d.title, key: { value: d.tiles[0].value, label: d.tiles[0].note }, answer: d.bottomLine ?? d.answer, caveat: d.caveat, else: d.elsewhere },
+    ...questions.map((x) => ({ id: x.data.story!, path: `${root}${x.id}/`, q: x.data.question, title: x.data.seoTitle ?? x.data.question, desc: x.data.seoDescription, share: x.data.shareText, key: x.data.key, answer: x.data.answer, caveat: x.data.caveat, else: x.data.elsewhere })),
+  ].map((m) => [m.id, { ...m, href: url(m.path), abs: abs(m.path), sources: ui(m.id as Person).s ?? null }]),
+);
+const m = meta[me];
+const people = Object.keys(P) as Person[];
+const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(m.share)}&url=${encodeURIComponent(m.abs)}`;
+const data = JSON.stringify(meta).replace(/</g, '\\u003c');
+---
+
+<Base
+  title={m.q}
+  seoTitle={m.title}
+  description={m.desc}
+  ogImage={`${m.path}og.png`}
+  ogAlt={`${m.q} ${m.key.value} ${m.key.label}.`}
+  ogType="article"
+  published={q?.data.published ?? d.published}
+  updated={q?.data.updated ?? d.updated}
+  jsonLd={q ? questionSchema(q, study, Astro.site!) : studySchema(study, Astro.site!)}
+  progress
+>
+  <div class="hs" data-me={me}>
+    <div class="lab">
+      <p class="wrap">
+        <span class="crumbs"><a href={url('studies/')}>Studies</a> / <a href={url(root)}>{d.title}</a> / {studyNo(d.number)}</span>
+        <span class="topic" style={`background:${topicTone(d.topic).bg};color:${topicTone(d.topic).fg}`}>{d.topic}</span>
+        <span class="crumbs"><time datetime={d.published.toISOString().slice(0, 10)}>{fmtDate(d.published)}</time>{d.updated && <> · Updated {fmtDate(d.updated)}</>}</span>
+        <span class="ask">Whose story do you want to see?</span>
+      </p>
+    </div>
+    <nav class="people" aria-label="Whose story do you want to see?">
+      <div class="wrap" id="who">
+        {people.map((i) => <a href={meta[i].href} data-i={i} aria-current={i === me ? 'page' : undefined}>{ui(i).n}</a>)}
+      </div>
+    </nav>
+
+    <section class="hero grid-bg" data-part="top">
+      <div class="wrap cols">
+        <div>
+          <div aria-live="polite">
+            <h1 id="q">{m.q}</h1>
+            <p class="big" id="key">{m.key.value}</p>
+            <p class="s" id="key-label">{m.key.label}</p>
+            <p class="ans" id="answer">{m.answer}</p>
+          </div>
+          <ShareRow pageUrl={m.abs} text={m.share} />
+        </div>
+        <figure class="fig" id="lead" set:html={leadHtml(me, m.caveat)} />
+      </div>
+      <p class="wrap s about">
+        Prices are the City's assessed values, followed for the same homes and adjusted for inflation, up to July 2025. Grey
+        bars are homes permitted, which means approved and not yet finished. The 2026 bar is an outline because it stops on
+        December 17.
+      </p>
+    </section>
+
+    <div id="cards" class="found" set:html={cardsHtml(me)} />
+
+    <section class="text" data-part="end">
+      <div class="wrap"><h2 id="end-h">{ui(me).eh}</h2><p class="lede" id="end-p">{ui(me).ep}</p></div>
+    </section>
+    <section class="text" data-part="else">
+      <div class="wrap">
+        <h2 id="else-h">{m.else?.title}</h2>
+        <p id="else-p">{m.else?.text}</p>
+        <p class="s">Other figures: <span id="else-s">{m.else?.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="noopener" target="_blank">{s.name}</a></>)}</span></p>
+      </div>
+    </section>
+
+    <section class="alt" id="area" data-part="area" hidden={me === 'renter'}><AreaLookup /></section>
+
+    <section class="text" data-part="next">
+      <div class="wrap">
+        <h2>Related Questions</h2>
+        <ul id="next">{people.map((i) => <li hidden={i === me}><a href={meta[i].href} data-i={i}>{meta[i].q}</a></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="alt" id="sources" data-part="src" data-reveal>
+      <div class="wrap">
+        <div class="src-head">
+          <div>
+            <h2>Source Check</h2>
+            <p class="muted">How much to trust each dataset. Five criteria, scored 1–5.<span id="some" hidden={!m.sources}> Only the sources behind this page are shown.</span></p>
+          </div>
+          <a href="#rubric">How I rate sources →</a>
+        </div>
+        <div class="src-cards">
+          {d.sources.map((s, i) => <div class="src" data-src={i} hidden={!!m.sources && !m.sources.includes(i)}><SourceCard source={s} index={i} /></div>)}
+        </div>
+        <p id="rubric" class="rubric">
+          Average of five scores: authority, method published, recency, fit to the question, independence. ≥4.0 high confidence
+          · 3.0–3.9 use with care · &lt;3.0 weak, flagged in the findings.
+        </p>
+      </div>
+    </section>
+
+    <section class="text" id="method" data-part="method">
+      <div class="wrap">
+        <h2>Method</h2>
+        <details class="fold" data-wide><summary><h3>Steps</h3></summary><ol>{d.steps.map((s) => <li>{s}</li>)}</ol></details>
+        <details class="fold" data-wide><summary><h3>Assumptions and Limits</h3></summary><ul>{d.assumptions.map((s) => <li>{s}</li>)}</ul></details>
+        <details class="fold">
+          <summary><h3>Datasets ({d.datasets.length})</h3></summary>
+          <ul class="ds">
+            {d.datasets.map((x) => <li><a href={x.url} rel="noopener" target="_blank">{x.name}</a><span class="s">{x.publisher} · {x.years} · {x.licence}</span></li>)}
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap two">
+        <div id="files">
+          <h2>Files</h2>
+          <a class="file" href={url(`${root}data.csv`)} download><span>Clean dataset</span><span class="mono">.csv ↓</span></a>
+          <p class="s">Buyers' share of income by year, the study's main buyer figures.</p>
+        </div>
+        <div id="share">
+          <h2>Share and Discuss</h2>
+          <p class="muted">Disagree with the method? Tell me. Corrections are logged below.</p>
+          <a class="btn btn-primary" id="discuss" href={`https://x.com/search?q=${encodeURIComponent(m.abs)}`} rel="noopener" target="_blank">Discuss on X</a>
+          <h3>Revisions</h3>
+          <ul class="revs">{d.revisions.map((r) => <li><b>{r.version}</b> {fmtDate(r.date)}. {r.text}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap talk"><CommentBox topic={d.title} /></div>
+
+    <section class="alt">
+      <div class="wrap follow">
+        <div><h2>Get the Next Study First</h2><p class="muted">New studies go out on X first, with the chart and a link back here.</p></div>
+        <a class="btn btn-primary" href={SITE.xUrl} rel="me noopener" target="_blank">Follow @{SITE.xHandle} on X</a>
+      </div>
+    </section>
+    <p class="wrap cite">Cite: {citation(study, abs(root))}</p>
+  </div>
+
+  <ShareNudge shareUrl={shareUrl} preview={m.share} />
+  <script is:inline type="application/json" id="hs-meta" set:html={data} />
+</Base>
+
+<script>
+  import { P, leadHtml, cardsHtml, chartsFor } from '../../lib/housing/story.js';
+  type Meta = { href: string; abs: string; q: string; title: string; desc: string; share: string; key: { value: string; label: string }; answer: string; caveat: string; sources: number[] | null; else: { title: string; text: string; sources: { name: string; url: string }[] } };
+  type Person = keyof typeof P;
+  const meta = JSON.parse(document.getElementById('hs-meta')!.textContent!) as Record<Person, Meta>;
+  const page = document.querySelector<HTMLElement>('.hs')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const who = $('who');
+  let me = page.dataset.me as Person;
+  const first = me;
+
+  // Redraw every chart at its real width.
+  const draw = () => (chartsFor(me) as [string, (s: Element) => void][]).forEach(([id, chart]) => chart($(id)));
+
+  const markTab = () =>
+    who.querySelectorAll<HTMLElement>('a').forEach((a) => {
+      const on = a.dataset.i === me;
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      if (on) who.scrollLeft = a.offsetLeft - who.offsetLeft - (who.clientWidth - a.offsetWidth) / 2;
+    });
+
+  const show = (i: Person) => {
+    me = i;
+    const m = meta[i];
+    const p = P[i];
+    document.title = `${m.title} · Pramana`;
+    document.querySelector('meta[name=description]')!.setAttribute('content', m.desc);
+    document.querySelector('link[rel=canonical]')!.setAttribute('href', m.abs);
+    markTab();
+    $('q').textContent = m.q;
+    $('key').textContent = m.key.value;
+    $('key-label').textContent = m.key.label;
+    $('answer').textContent = m.answer;
+    $('lead').innerHTML = leadHtml(i, m.caveat);
+    $('cards').innerHTML = cardsHtml(i);
+    $('end-h').textContent = p.eh;
+    $('end-p').textContent = p.ep;
+    $('else-h').textContent = m.else.title;
+    $('else-p').textContent = m.else.text;
+    $('else-s').innerHTML = m.else.sources.map((s) => `<a href="${s.url}" rel="noopener" target="_blank">${s.name}</a>`).join(' · ');
+    $('area').hidden = i === 'renter';
+    $('next').querySelectorAll<HTMLElement>('a').forEach((a) => (a.parentElement!.hidden = a.dataset.i === i));
+    page.querySelectorAll<HTMLElement>('[data-src]').forEach((e) => (e.hidden = !!m.sources && !m.sources.includes(Number(e.dataset.src))));
+    $('some').hidden = !m.sources;
+    // Sharing always shares the page being read.
+    const post = `https://x.com/intent/post?text=${encodeURIComponent(m.share)}&url=${encodeURIComponent(m.abs)}`;
+    document.querySelectorAll<HTMLAnchorElement>('.hs .share a, [data-post]').forEach((a) => (a.href = post));
+    const copy = page.querySelector<HTMLElement>('[data-copy]')!;
+    copy.dataset.copy = m.abs;
+    copy.nextElementSibling!.textContent = '';
+    ($('discuss') as HTMLAnchorElement).href = `https://x.com/search?q=${encodeURIComponent(m.abs)}`;
+    const preview = document.querySelector('[data-share-nudge] .pv');
+    if (preview) preview.textContent = `“${m.share}”`;
+    draw();
+  };
+
+  // Keep the reader where they are: note the section under the bar, swap, then
+  // put the matching section back at the same height on screen.
+  const parts = () => [...page.querySelectorAll<HTMLElement>('[data-part]')].filter((e) => !e.hidden);
+  const swap = (i: Person) => {
+    const line = who.parentElement!.getBoundingClientRect().bottom;
+    const y = scrollY;
+    const now = parts().filter((e) => e.getBoundingClientRect().top <= line + 120).pop();
+    if (!now) { show(i); return scrollTo({ top: y, behavior: 'instant' }); }
+    const id = now.dataset.part!;
+    const off = now.getBoundingClientRect().top;
+    show(i);
+    if (id === 'top' && off >= line) return scrollTo({ top: y, behavior: 'instant' });
+    const same = parts().find((e) => e.dataset.part === id) ?? (id.startsWith('card') ? ($('cards').lastElementChild as HTMLElement) : parts().find((e) => e.dataset.part === 'next')!);
+    const top = same.getBoundingClientRect().top;
+    const target = off < line ? Math.max(off, line + 120 - same.offsetHeight) : off;
+    scrollTo({ top: scrollY + top - target, behavior: 'instant' });
+  };
+
+  page.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-i]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    const i = a.dataset.i as Person;
+    const bar = who.contains(a);
+    if (i !== me) {
+      bar ? swap(i) : show(i);
+      history.pushState({ i }, '', meta[i].href);
+    }
+    if (!bar) scrollTo({ top: 0, behavior: 'instant' });
+  });
+  history.replaceState({ ...history.state, i: me }, '');
+  addEventListener('popstate', (e) => {
+    const i = (e.state?.i ?? first) as Person;
+    if (i !== me) show(i);
+  });
+
+  markTab();
+  draw();
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; draw(); } });
+
+  // Method opens on desktop; phones keep it folded.
+  if (matchMedia('(min-width: 761px)').matches) page.querySelectorAll<HTMLDetailsElement>('[data-wide], .src-card details').forEach((x) => (x.open = true));
+  const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.02 });
+  page.querySelectorAll('[data-reveal]').forEach((e) => io.observe(e));
+</script>
+
+<style is:global>
+  /* Global because chapters are swapped in by script. Everything sits under .hs. */
+  .hs [hidden] { display: none !important; }
+  .hs h1 { font-size: clamp(29px, 3.9vw, 46px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+  .hs h2 { font-size: clamp(23px, 2.7vw, 32px); text-wrap: balance; }
+  .hs h3 { font-size: 17px; letter-spacing: 0; }
+  .hs .s { font-size: 14px; color: var(--text-2); }
+  .hs svg { display: block; }
+  .hs .fig svg { width: 100%; overflow: visible; }
+  .hs .fig svg text { font: 14px var(--font-sans); fill: var(--text); }
+  .hs .fig svg .m { fill: var(--text-2); }
+
+  .hs .lab { background: var(--bg-alt); padding: 14px 0 4px; }
+  .hs .lab p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .hs .crumbs { font-family: var(--font-mono); font-size: 13px; color: var(--text-3); }
+  .hs .crumbs a { color: var(--text-3); }
+  .hs .topic { padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .hs .ask { flex-basis: 100%; font-size: 15px; color: var(--text-2); }
+  .hs .people { position: sticky; top: 65px; z-index: 40; background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+  .hs #who { display: flex; gap: 8px; padding-block: 8px; overflow-x: auto; scrollbar-width: none; }
+  .hs #who::-webkit-scrollbar { display: none; }
+  .hs #who a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-control); border-radius: var(--radius-sm); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .hs #who a:hover { background: var(--bg-raised); }
+  .hs #who a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .hs #who a:focus-visible { outline-offset: -4px; }
+
+  .hs .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .hs .hero { padding-block: 44px 28px; border-bottom: 1px solid var(--line); }
+  .hs .hero .fig h2, .hs .fig h3 { margin-bottom: 12px; font-size: 17px; line-height: 1.3; letter-spacing: 0; }
+  .hs .big { margin: 16px 0 4px; font-family: var(--font-mono); font-size: clamp(34px, 4.1vw, 50px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--accent); }
+  .hs .big + .s { max-width: 46ch; }
+  .hs .ans { margin: 16px 0 18px; font-size: clamp(18px, 1.75vw, 21px); line-height: 1.45; }
+  .hs .about { margin-top: 32px; }
+  .hs .fig { margin: 0; min-width: 0; }
+  .hs .fig .s { margin-top: 10px; }
+
+  .hs .card, .hs .text, .hs .alt { padding-block: clamp(36px, 5vw, 64px); }
+  .hs .card + .card, .hs .text { border-top: 1px solid var(--line); }
+  .hs .alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+  .hs .ch { margin-bottom: 8px; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--info); }
+  .hs .card .big + .s + p { margin-top: 14px; }
+  .hs .ev { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; }
+  .hs .strip { margin-top: 18px; padding: 14px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); }
+  .hs .text p { max-width: 68ch; margin-top: 12px; }
+  .hs .text .lede { font-size: clamp(17px, 1.5vw, 20px); }
+  .hs #next { margin: 14px 0 0; padding: 0; list-style: none; }
+  .hs #next li { border-top: 1px solid var(--line); }
+  .hs #next a { display: block; padding: 14px 0; font-size: 17px; font-weight: 600; }
+
+  .hs .src-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; margin-bottom: 20px; }
+  .hs .src-head a { font-size: 14px; font-weight: 600; }
+  .hs .src-head p, .hs .follow p { margin-top: 6px; }
+  .hs .src-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .hs .src { display: grid; }
+  .hs .rubric { margin-top: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+
+  .hs .fold { margin-top: 12px; border-top: 1px solid var(--line); }
+  .hs .fold summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; }
+  .hs .fold summary::-webkit-details-marker { display: none; }
+  .hs .fold summary::after { content: '+'; font-family: var(--font-mono); font-size: 20px; color: var(--link); }
+  .hs .fold[open] summary::after { content: '−'; }
+  .hs .fold ol, .hs .fold ul { margin: 0 0 12px; padding-left: 22px; max-width: 80ch; display: grid; gap: 8px; }
+  .hs .ds .s { display: block; }
+
+  .hs .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  .hs .two h2 { margin-bottom: 12px; font-size: 24px; }
+  .hs .two h3 { margin: 22px 0 8px; }
+  .hs .two .btn { margin-top: 14px; }
+  .hs .file { display: flex; justify-content: space-between; align-items: center; min-height: 52px; margin-bottom: 8px; padding: 0 16px; border: 1px solid var(--line-control); border-radius: var(--radius-sm); color: var(--text); font-weight: 600; text-decoration: none; }
+  .hs .file:hover { background: var(--bg-raised); }
+  .hs .revs { margin: 0; padding: 0; list-style: none; font-size: 15px; color: var(--text-2); }
+  .hs .talk { padding-block: 40px; }
+  .hs .follow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .hs .cite { padding-block: 24px; font-family: var(--font-mono); font-size: 13px; color: var(--text-3); overflow-wrap: anywhere; }
+  body:has(.hs) .site-footer { margin-top: 0; }
+
+  @media (max-width: 820px) {
+    .hs .cols, .hs .src-cards, .hs .two { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    /* One bar at the top on phones: the story buttons, not the site menu. */
+    body:has(.hs) .site-header { position: relative; }
+    .hs .people { top: 0; }
+    .hs .hero { padding-block: 24px 20px; }
+    .hs .follow .btn { width: 100%; }
+    .hs .lab .topic { display: none; }
+  }
+</style>

@@ -1,0 +1,15 @@
+study: is-calgary-housing-getting-more-affordable
+story: first
+order: 2
+question: "Can a Single Person Afford a Condo in Calgary?"
+seoDescription: "Not easily. The mortgage and property tax on a typical Calgary condo took 36% of a typical $54,600 income at July 2025 prices, before condo fees and heat."
+shareText: "Can a single person afford a condo in Calgary? The mortgage and property tax took 36% of a typical single income at July 2025 prices, before condo fees:"
+published: 2026-12-25
+key: { value: "36%", label: "of a typical single income for the mortgage and property tax on a typical condo, at July 2025 prices" }
+answer: "Not easily on a typical income. The payment and tax come to about $1,630 a month, against a before-tax income of about $54,600 a year. That is down from 42% in 2024, but it was 31% in 2018, and condo fees and heat are extra."
+caveat: "We can't show today's cost. Prices here stop at July 2025, and condo prices have fallen about 8% in the past year, so the share may be lower now. The income is a median for everyone living alone, not only buyers."
+elsewhere:
+  title: "What Counts as Affordable?"
+  text: "CMHC calls housing affordable when it costs less than 30% of before-tax income. That yardstick also counts condo fees and utilities, which our 36% leaves out, so the true share is higher."
+  sources:
+    - { name: "CMHC on affordable housing", url: "https://www.cmhc-schl.gc.ca/en/data-and-research/core-housing-need/identifying-core-housing-need" }

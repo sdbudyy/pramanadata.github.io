@@ -48,6 +48,7 @@ const figure = z.object({
   bars: z.array(z.object({ label: z.string(), value: num, value2: num.optional() })),
   series: z.tuple([z.string(), z.string()]).optional(), // legend for `pairs`
   highlight: z.string().optional(), // bar label to emphasise (pairs)
+  signed: z.boolean().default(true), // `pairs`: show "+" on growth figures; false for plain levels
   wide: z.boolean().default(false), // full-width figure
   refLine: z.object({ value: num, label: z.string() }).optional(),
   source: z.string(),
@@ -61,6 +62,11 @@ const scores = z.object({
   independence: z.number().int().min(1).max(5),
 });
 
+// Why other published figures differ. The only place for numbers from outside the study,
+// so each needs a linked source. They are context, never evidence for the answer.
+const elsewhere = z.object({ title: z.string(), text: z.string(), sources: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1) });
+const licence = z.object({ name: z.string(), url: z.string().url() });
+
 const studies = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/studies' }),
   schema: z.object({
@@ -69,6 +75,10 @@ const studies = defineCollection({
     seoTitle: z.string().optional(), // the question people would search for; used in <title> only
     seoDescription: z.string().optional(), // search-result summary, about 155 characters
     topic: z.string(),
+    // `stories` studies have their own page in src/pages/studies/<slug>/ (one story per person)
+    // instead of the standard template.
+    layout: z.enum(['standard', 'stories']).default('standard'),
+    elsewhere: elsewhere.optional(), // stories layout only
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     readMinutes: z.number().int(),
@@ -90,6 +100,7 @@ const studies = defineCollection({
       annotation: z.object({ index: z.number().int(), title: z.coerce.string(), text: z.string() }).optional(),
       // Shaded eras on every timeline chart, in years (fractions allowed, e.g. 2020.2 = March 2020).
       periods: z.array(z.object({ from: num, to: num, label: z.string() })).optional(),
+      callout: z.object({ value: z.string(), label: z.string() }).optional(), // homepage chart label (default: the lead tile)
       views: z.array(z.discriminatedUnion('type', [lineView, barView])).min(1),
       source: z.string(),
       sourceShort: z.string().optional(),
@@ -143,7 +154,8 @@ const studies = defineCollection({
       .optional(),
 
     // Licence of the clean CSV download, read by search engines. Every published study needs one.
-    dataLicence: z.object({ name: z.string(), url: z.string().url() }).optional(),
+    // Use a list when the download draws on more than one.
+    dataLicence: z.union([licence, z.array(licence).min(1)]).optional(),
     datasets: z.array(
       z.object({
         name: z.string(),
@@ -194,6 +206,8 @@ const questions = defineCollection({
     updated: z.coerce.date().optional(),
     key: z.object({ value: z.string(), label: z.string() }), // the big number beside the answer
     answer: z.string(),
+    story: z.string().optional(), // stories studies: which person's page this is (a key in src/lib/housing/story.js)
+    // Required for standard question pages; stories pages bring their own charts and chapters.
     chart: z.discriminatedUnion('type', [
       z.object({ type: z.literal('figure'), index: z.number().int() }), // a figure from the study
       z.object({ type: z.literal('cities'), stat: z.string(), caption: z.string(), source: z.string() }), // one map stat, ranked
@@ -204,15 +218,11 @@ const questions = defineCollection({
         caption: z.string(),
         source: z.string(),
       }),
-    ]),
-    points: z.array(z.string()).min(2).max(5),
-    // Why other published figures differ. The only place for numbers from outside the study,
-    // so each needs a linked source. They are context, never evidence for the answer.
-    elsewhere: z
-      .object({ title: z.string(), text: z.string(), sources: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1) })
-      .optional(),
+    ]).optional(),
+    points: z.array(z.string()).min(2).max(5).optional(),
+    elsewhere: elsewhere.optional(),
     caveat: z.string(),
-  }),
+  }).refine((q) => q.story || (q.chart && q.points), 'A question page needs a chart and points (or a story).'),
 });
 
 // Engineering builds. Each has a stage and a dated progress log (newest first).

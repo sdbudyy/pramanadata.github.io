@@ -14,7 +14,7 @@ const draw = (mobile: boolean) => {
   const w = mobile ? 320 : fig.wide ? 960 : 480;
   const r =
     fig.type === 'pairs'
-      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight, fig.signed)
       : fig.type === 'hbars'
         ? hbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
         : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine);

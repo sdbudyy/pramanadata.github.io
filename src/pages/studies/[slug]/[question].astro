@@ -12,7 +12,7 @@ import { url } from '../../../lib/url';
 
 export async function getStaticPaths() {
   const pages = await Promise.all(
-    (await allStudies()).map(async (study) => {
+    (await allStudies()).filter((s) => s.data.layout === 'standard').map(async (study) => {
       const all = await questionsFor(study);
       return all.map((q) => ({ params: { slug: study.id, question: q.id }, props: { q, study, all } }));
     }),
@@ -26,7 +26,7 @@ interface Props {
 }
 const { q, study, all } = Astro.props;
 const d = q.data;
-const c = d.chart;
+const c = d.chart!; // the schema requires a chart on standard question pages
 const studyUrl = url(`studies/${study.id}/`);
 const pageUrl = new URL(url(`studies/${study.id}/${q.id}/`), Astro.site).href;
 const others = all.filter((o) => o.id !== q.id);
@@ -108,7 +108,7 @@ const fig =
     <div class="row">
       <section class="panel pts">
         <h2>What’s Behind the Answer</h2>
-        <ul>{d.points.map((p) => <li>{p}</li>)}</ul>
+        <ul>{d.points!.map((p) => <li>{p}</li>)}</ul>
       </section>
       <section class="caveat">
         <h2>What This Doesn’t Show</h2>
