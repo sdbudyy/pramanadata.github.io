@@ -2,11 +2,12 @@ study: is-calgary-housing-getting-more-affordable
 story: owner
 order: 4
 question: "How Much of Your Calgary Home's Gain Goes to Property Tax?"
+seoTitle: "How Much Home Gain Goes to Calgary Property Tax?"
 seoDescription: "More than a quarter. A typical Calgary house gained $104,000 after inflation from 2018 to 2025, and its owner paid about $28,000 in property tax."
 shareText: "How much of your Calgary home's gain goes to property tax? A typical house gained $104,000 after inflation from 2018 to 2025. Its owner paid $28,000 in tax:"
 published: 2026-12-25
 key: { value: "$28,000 of $104,000", label: "a typical detached owner's property tax from 2019 to 2025, against what the home gained from July 2018 to July 2025, after inflation" }
-answer: "First, the gain: a typical detached home went up about $104,000 after inflation. Then the tax: its owner paid about $28,000 over those years, which leaves about $77,000. A typical condo had no gain for the tax to come out of."
+answer: "More than a quarter, for a typical detached home. It gained about $104,000 after inflation, then its owner paid about $28,000 in property tax, which leaves about $77,000. A typical condo had no gain for the tax to come out of."
 caveat: "We can't show your own home's gain, and it's only on paper until you sell. Mortgage interest, repairs, condo fees and selling costs are left out."
 elsewhere:
   title: "Why Do Some Reports Look Worse for Owners?"
