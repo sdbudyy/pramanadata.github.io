@@ -31,7 +31,8 @@ states what it can't show, and logs corrections. When in doubt, choose the more 
   islands. No heavy chart libraries: charts are hand-made SVG.
 - Google Analytics 4 (`src/components/Analytics.astro`), live domain only, ad features off. The footer discloses it.
 - SEO: `/sitemap.xml` and `/robots.txt` are built from `src/pages/*.ts`; structured data is in `src/lib/schema.ts`.
-  Every new study needs a `seoTitle` (the question people would search) and a `seoDescription` (about 155 characters).
+  Every new study needs a `seoTitle` (the question people would search) and a `seoDescription` (about 155 characters),
+  plus a `dataLicence` (name and link) that covers everything in its CSV download.
   Question pages (`src/content/questions/*.yaml`, at `/studies/<study>/<question>/`) answer one search question
   each from a published study. One question per page, never the study's own headline question, and only with
   data of its own to show. Every number must already be in the study, or the build fails.

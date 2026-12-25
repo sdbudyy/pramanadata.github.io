@@ -142,6 +142,8 @@ const studies = defineCollection({
       })
       .optional(),
 
+    // Licence of the clean CSV download, read by search engines. Every published study needs one.
+    dataLicence: z.object({ name: z.string(), url: z.string().url() }).optional(),
     datasets: z.array(
       z.object({
         name: z.string(),
