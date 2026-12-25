@@ -45,7 +45,10 @@ for (const { path, html } of pages) {
   const og = pick(html, /property="og:image" content="([^"]*)"/);
   if (!og || !existsSync(join(DIST, new URL(og).pathname.slice(base.length)))) err('link-preview image is missing');
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(m[1]); } catch { err('structured data is not valid JSON'); }
+    try {
+      const dataset = JSON.parse(m[1])['@graph']?.find((x) => x['@type'] === 'Dataset');
+      if (dataset && !dataset.license) err('dataset has no licence (set dataLicence in the study file)');
+    } catch { err('structured data is not valid JSON'); }
   }
   const linked = pages.some((p) => p.path !== path && p.html.includes(`href="${base}${path.slice(1)}"`));
   if (!linked) err('no other page links to it');

@@ -72,6 +72,7 @@ export function studySchema(study: Study, site: URL) {
       url: page,
       temporalCoverage: `${d.chart.years[0]}/${d.chart.years[d.chart.years.length - 1]}`,
       isAccessibleForFree: true,
+      ...(d.dataLicence && { license: { '@type': 'CreativeWork', name: d.dataLicence.name, url: d.dataLicence.url } }),
       isBasedOn: d.datasets.map((s) => s.url),
       distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: abs(site, `studies/${study.id}/data.csv`) },
       ...dates,

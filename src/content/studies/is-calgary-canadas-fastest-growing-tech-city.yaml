@@ -304,6 +304,10 @@ explorer:
   picks: [2016, 2019, 2021, 2022]
   gapLabel: Gap (Calgary − Canada growth)
 
+# The clean CSV holds only the main chart's figures, all adapted from Statistics Canada.
+dataLicence:
+  name: Statistics Canada Open Licence
+  url: https://www.statcan.gc.ca/en/terms-conditions/open-licence
 datasets:
   - name: Census 2021, Occupation Unit Group by CMA (98-10-0449-01)
     publisher: Statistics Canada
