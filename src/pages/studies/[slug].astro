@@ -17,7 +17,8 @@ import { studySchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const studies = await allStudies();
-  return studies.map((study) => ({ params: { slug: study.id }, props: { study, studies } }));
+  // `stories` studies have their own page file.
+  return studies.filter((s) => s.data.layout === 'standard').map((study) => ({ params: { slug: study.id }, props: { study, studies } }));
 }
 
 interface Props {

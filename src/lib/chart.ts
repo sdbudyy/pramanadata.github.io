@@ -299,6 +299,7 @@ export function pairsSvg(
   rows: { label: string; value: number; value2?: number }[],
   unit: string,
   highlight?: string,
+  signed = true, // false for plain levels: "36%", not "+36%"
 ) {
   const vals = rows.flatMap((r) => [r.value, r.value2 ?? 0]);
   const max = Math.max(...vals, 0);
@@ -321,7 +322,7 @@ export function pairsSvg(
     const w = (Math.abs(v) / span) * plotW;
     const x = v >= 0 ? x0 : x0 - w;
     const tx = v >= 0 ? x0 + w + 5 : x - 5;
-    const label = `${v > 0 ? '+' : ''}${fmt(v)}${unit}`;
+    const label = `${signed && v > 0 ? '+' : ''}${fmt(v)}${unit}`;
     return (
       `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(w, 1.5))}" height="${bh}" rx="2" fill="${fill}"/>` +
       `<text x="${f(tx)}" y="${f(y + bh / 2 + (fs - 2) / 3)}" text-anchor="${v >= 0 ? 'start' : 'end'}" font-family="${MONO}" font-size="${fs - 2}" fill="${C.text}"${bold ? ' font-weight="700"' : ''}>${esc(label)}</text>`

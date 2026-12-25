@@ -18,7 +18,7 @@ const latest = studies[0];
 const lc = latest.data.chart;
 const lv = lc.views.find((v) => v.type === 'line') as LineView | undefined;
 const lead = latest.data.tiles[0];
-const callout = { value: lead.value, label: lead.note };
+const callout = lc.callout ?? { value: lead.value, label: lead.note };
 const heroD = lv ? heroSvg(HERO_D, lc, lv, callout) : '';
 const heroM = lv ? heroSvg(HERO_M, lc, lv, callout) : '';
 
@@ -29,7 +29,7 @@ const fig = featured.data.figures[0];
 const drawFig = (w: number, mobile: boolean) =>
   fig
     ? fig.type === 'pairs'
-      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
+      ? pairsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight, fig.signed)
       : fig.type === 'hbars'
         ? hbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.highlight)
         : vbarsSvg({ w, mobile }, fig.bars, fig.unit, fig.refLine)
