@@ -1,0 +1,9 @@
+year,municipal,provincial,source
+2019,0.0042108,0.0024432,calgary.ca historical-rates
+2020,0.0047795,0.0027428,calgary.ca historical-rates
+2021,0.0048250,0.0025818,calgary.ca historical-rates; municipal confirmed in Bylaw 11M2021
+2022,0.0046950,0.0024548,calgary.ca historical-rates; Bylaw 10M2022
+2023,0.0043319,0.0022399,calgary.ca bill-rate-calculation
+2024,0.0042036,0.0022825,calgary.ca bill-rate-calculation
+2025,0.0038706,0.0023097,calgary.ca bill-rate-calculation
+2026,0.0038906,0.0027593,calgary.ca bill-rate-calculation; Bylaw 9M2026

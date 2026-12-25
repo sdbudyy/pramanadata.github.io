@@ -1,0 +1,385 @@
+persona,household,home,area,roll_year,price_date,median_price,down_payment_pct,down_payment,rate_pct,monthly_payment,household_income,payment_share_of_income_pct,down_payment_months_of_income
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2019,July 2018,235000,10.0,23500,3.44,1082,47553,27.3,5.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2020,July 2019,221500,10.0,22150,2.94,966,47367,24.5,5.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2021,July 2020,212000,10.0,21200,2.36,868,45707,22.8,5.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2022,July 2021,207000,10.0,20700,2.17,829,46870,21.2,5.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2023,July 2022,221000,10.0,22100,3.97,1075,49266,26.2,5.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2024,July 2023,258500,10.0,25850,5.02,1398,50918,32.9,6.1
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2025,July 2024,323000,10.0,32300,4.82,1713,53533,38.4,7.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Calgary (city),2026,July 2025,301000,10.0,30100,3.95,1462,54624,32.1,6.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2019,July 2018,232000,10.0,23200,3.44,1068,47553,27.0,5.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2020,July 2019,224750,10.0,22475,2.94,981,47367,24.8,5.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2021,July 2020,214500,10.0,21450,2.36,878,45707,23.0,5.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2022,July 2021,210500,10.0,21050,2.17,843,46870,21.6,5.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2023,July 2022,225000,10.0,22500,3.97,1095,49266,26.7,5.5
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2024,July 2023,250000,10.0,25000,5.02,1352,50918,31.9,5.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2025,July 2024,299000,10.0,29900,4.82,1585,53533,35.5,6.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE established,2026,July 2025,287000,10.0,28700,3.95,1394,54624,30.6,6.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2019,July 2018,191500,10.0,19150,3.44,882,47553,22.2,4.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2020,July 2019,186500,10.0,18650,2.94,814,47367,20.6,4.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2021,July 2020,174000,10.0,17400,2.36,712,45707,18.7,4.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2022,July 2021,172500,10.0,17250,2.17,691,46870,17.7,4.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2023,July 2022,189000,10.0,18900,3.97,920,49266,22.4,4.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2024,July 2023,234000,10.0,23400,5.02,1265,50918,29.8,5.5
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2025,July 2024,314500,10.0,31450,4.82,1667,53533,37.4,7.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NE new,2026,July 2025,287000,10.0,28700,3.95,1394,54624,30.6,6.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2019,July 2018,238500,10.0,23850,3.44,1098,47553,27.7,6.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2020,July 2019,228000,10.0,22800,2.94,995,47367,25.2,5.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2021,July 2020,220000,10.0,22000,2.36,900,45707,23.6,5.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2022,July 2021,213000,10.0,21300,2.17,853,46870,21.8,5.5
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2023,July 2022,229000,10.0,22900,3.97,1114,49266,27.1,5.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2024,July 2023,265250,10.0,26525,5.02,1434,50918,33.8,6.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2025,July 2024,320000,10.0,32000,4.82,1697,53533,38.0,7.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW established,2026,July 2025,301000,10.0,30100,3.95,1462,54624,32.1,6.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2019,July 2018,219000,10.0,21900,3.44,1008,47553,25.4,5.5
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2020,July 2019,206500,10.0,20650,2.94,901,47367,22.8,5.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2021,July 2020,198500,10.0,19850,2.36,812,45707,21.3,5.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2022,July 2021,196000,10.0,19600,2.17,785,46870,20.1,5.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2023,July 2022,211500,10.0,21150,3.97,1029,49266,25.1,5.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2024,July 2023,261000,10.0,26100,5.02,1411,50918,33.3,6.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2025,July 2024,342000,10.0,34200,4.82,1813,53533,40.6,7.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,NW new,2026,July 2025,312000,10.0,31200,3.95,1515,54624,33.3,6.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2019,July 2018,200500,10.0,20050,3.44,923,47553,23.3,5.1
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2020,July 2019,187000,10.0,18700,2.94,816,47367,20.7,4.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2021,July 2020,181500,10.0,18150,2.36,743,45707,19.5,4.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2022,July 2021,178000,10.0,17800,2.17,713,46870,18.3,4.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2023,July 2022,188500,10.0,18850,3.97,917,49266,22.3,4.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2024,July 2023,226500,10.0,22650,5.02,1225,50918,28.9,5.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2025,July 2024,287000,10.0,28700,4.82,1522,53533,34.1,6.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE established,2026,July 2025,290500,10.0,29050,3.95,1411,54624,31.0,6.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2019,July 2018,211000,10.0,21100,3.44,971,47553,24.5,5.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2020,July 2019,196500,10.0,19650,2.94,857,47367,21.7,5.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2021,July 2020,190000,10.0,19000,2.36,778,45707,20.4,5.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2022,July 2021,185500,10.0,18550,2.17,743,46870,19.0,4.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2023,July 2022,204000,10.0,20400,3.97,993,49266,24.2,5.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2024,July 2023,254500,10.0,25450,5.02,1376,50918,32.4,6.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2025,July 2024,332000,10.0,33200,4.82,1760,53533,39.5,7.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SE new,2026,July 2025,304500,10.0,30450,3.95,1479,54624,32.5,6.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2019,July 2018,233000,10.0,23300,3.44,1073,47553,27.1,5.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2020,July 2019,215000,10.0,21500,2.94,938,47367,23.8,5.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2021,July 2020,204000,10.0,20400,2.36,835,45707,21.9,5.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2022,July 2021,199000,10.0,19900,2.17,797,46870,20.4,5.1
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2023,July 2022,209500,10.0,20950,3.97,1019,49266,24.8,5.1
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2024,July 2023,242000,10.0,24200,5.02,1309,50918,30.8,5.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2025,July 2024,305000,10.0,30500,4.82,1617,53533,36.2,6.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW established,2026,July 2025,287000,10.0,28700,3.95,1394,54624,30.6,6.3
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2019,July 2018,237500,10.0,23750,3.44,1093,47553,27.6,6.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2020,July 2019,236000,10.0,23600,2.94,1030,47367,26.1,6.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2021,July 2020,225000,10.0,22500,2.36,921,45707,24.2,5.9
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2022,July 2021,226500,10.0,22650,2.17,907,46870,23.2,5.8
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2023,July 2022,245500,10.0,24550,3.97,1195,49266,29.1,6.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2024,July 2023,285500,10.0,28550,5.02,1544,50918,36.4,6.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2025,July 2024,344000,10.0,34400,4.82,1824,53533,40.9,7.7
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,SW new,2026,July 2025,328500,10.0,32850,3.95,1595,54624,35.0,7.2
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2019,July 2018,294000,10.0,29400,3.44,1353,47553,34.2,7.4
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2020,July 2019,280500,10.0,28050,2.94,1224,47367,31.0,7.1
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2021,July 2020,268000,10.0,26800,2.36,1097,45707,28.8,7.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2022,July 2021,257000,10.0,25700,2.17,1029,46870,26.4,6.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2023,July 2022,266500,10.0,26650,3.97,1297,49266,31.6,6.5
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2024,July 2023,295000,10.0,29500,5.02,1595,50918,37.6,7.0
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2025,July 2024,341000,10.0,34100,4.82,1808,53533,40.5,7.6
+"First-time buyer, single",Non-seniors not in an economic family,Condo apartment,Downtown + Beltline,2026,July 2025,320000,10.0,32000,3.95,1554,54624,34.1,7.0
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2019,July 2018,235000,10.0,23500,3.44,1082,108385,12.0,2.6
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2020,July 2019,221500,10.0,22150,2.94,966,116862,9.9,2.3
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2021,July 2020,212000,10.0,21200,2.36,868,114351,9.1,2.2
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2022,July 2021,207000,10.0,20700,2.17,829,115755,8.6,2.1
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2023,July 2022,221000,10.0,22100,3.97,1075,125620,10.3,2.1
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2024,July 2023,258500,10.0,25850,5.02,1398,131631,12.7,2.4
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2025,July 2024,323000,10.0,32300,4.82,1713,137433,15.0,2.8
+"First-time buyer, couple",Couples,Condo apartment,Calgary (city),2026,July 2025,301000,10.0,30100,3.95,1462,140233,12.5,2.6
+"First-time buyer, couple",Couples,Condo apartment,NE established,2019,July 2018,232000,10.0,23200,3.44,1068,108385,11.8,2.6
+"First-time buyer, couple",Couples,Condo apartment,NE established,2020,July 2019,224750,10.0,22475,2.94,981,116862,10.1,2.3
+"First-time buyer, couple",Couples,Condo apartment,NE established,2021,July 2020,214500,10.0,21450,2.36,878,114351,9.2,2.3
+"First-time buyer, couple",Couples,Condo apartment,NE established,2022,July 2021,210500,10.0,21050,2.17,843,115755,8.7,2.2
+"First-time buyer, couple",Couples,Condo apartment,NE established,2023,July 2022,225000,10.0,22500,3.97,1095,125620,10.5,2.1
+"First-time buyer, couple",Couples,Condo apartment,NE established,2024,July 2023,250000,10.0,25000,5.02,1352,131631,12.3,2.3
+"First-time buyer, couple",Couples,Condo apartment,NE established,2025,July 2024,299000,10.0,29900,4.82,1585,137433,13.8,2.6
+"First-time buyer, couple",Couples,Condo apartment,NE established,2026,July 2025,287000,10.0,28700,3.95,1394,140233,11.9,2.5
+"First-time buyer, couple",Couples,Condo apartment,NE new,2019,July 2018,191500,10.0,19150,3.44,882,108385,9.8,2.1
+"First-time buyer, couple",Couples,Condo apartment,NE new,2020,July 2019,186500,10.0,18650,2.94,814,116862,8.4,1.9
+"First-time buyer, couple",Couples,Condo apartment,NE new,2021,July 2020,174000,10.0,17400,2.36,712,114351,7.5,1.8
+"First-time buyer, couple",Couples,Condo apartment,NE new,2022,July 2021,172500,10.0,17250,2.17,691,115755,7.2,1.8
+"First-time buyer, couple",Couples,Condo apartment,NE new,2023,July 2022,189000,10.0,18900,3.97,920,125620,8.8,1.8
+"First-time buyer, couple",Couples,Condo apartment,NE new,2024,July 2023,234000,10.0,23400,5.02,1265,131631,11.5,2.1
+"First-time buyer, couple",Couples,Condo apartment,NE new,2025,July 2024,314500,10.0,31450,4.82,1667,137433,14.6,2.7
+"First-time buyer, couple",Couples,Condo apartment,NE new,2026,July 2025,287000,10.0,28700,3.95,1394,140233,11.9,2.5
+"First-time buyer, couple",Couples,Condo apartment,NW established,2019,July 2018,238500,10.0,23850,3.44,1098,108385,12.2,2.6
+"First-time buyer, couple",Couples,Condo apartment,NW established,2020,July 2019,228000,10.0,22800,2.94,995,116862,10.2,2.3
+"First-time buyer, couple",Couples,Condo apartment,NW established,2021,July 2020,220000,10.0,22000,2.36,900,114351,9.4,2.3
+"First-time buyer, couple",Couples,Condo apartment,NW established,2022,July 2021,213000,10.0,21300,2.17,853,115755,8.8,2.2
+"First-time buyer, couple",Couples,Condo apartment,NW established,2023,July 2022,229000,10.0,22900,3.97,1114,125620,10.6,2.2
+"First-time buyer, couple",Couples,Condo apartment,NW established,2024,July 2023,265250,10.0,26525,5.02,1434,131631,13.1,2.4
+"First-time buyer, couple",Couples,Condo apartment,NW established,2025,July 2024,320000,10.0,32000,4.82,1697,137433,14.8,2.8
+"First-time buyer, couple",Couples,Condo apartment,NW established,2026,July 2025,301000,10.0,30100,3.95,1462,140233,12.5,2.6
+"First-time buyer, couple",Couples,Condo apartment,NW new,2019,July 2018,219000,10.0,21900,3.44,1008,108385,11.2,2.4
+"First-time buyer, couple",Couples,Condo apartment,NW new,2020,July 2019,206500,10.0,20650,2.94,901,116862,9.3,2.1
+"First-time buyer, couple",Couples,Condo apartment,NW new,2021,July 2020,198500,10.0,19850,2.36,812,114351,8.5,2.1
+"First-time buyer, couple",Couples,Condo apartment,NW new,2022,July 2021,196000,10.0,19600,2.17,785,115755,8.1,2.0
+"First-time buyer, couple",Couples,Condo apartment,NW new,2023,July 2022,211500,10.0,21150,3.97,1029,125620,9.8,2.0
+"First-time buyer, couple",Couples,Condo apartment,NW new,2024,July 2023,261000,10.0,26100,5.02,1411,131631,12.9,2.4
+"First-time buyer, couple",Couples,Condo apartment,NW new,2025,July 2024,342000,10.0,34200,4.82,1813,137433,15.8,3.0
+"First-time buyer, couple",Couples,Condo apartment,NW new,2026,July 2025,312000,10.0,31200,3.95,1515,140233,13.0,2.7
+"First-time buyer, couple",Couples,Condo apartment,SE established,2019,July 2018,200500,10.0,20050,3.44,923,108385,10.2,2.2
+"First-time buyer, couple",Couples,Condo apartment,SE established,2020,July 2019,187000,10.0,18700,2.94,816,116862,8.4,1.9
+"First-time buyer, couple",Couples,Condo apartment,SE established,2021,July 2020,181500,10.0,18150,2.36,743,114351,7.8,1.9
+"First-time buyer, couple",Couples,Condo apartment,SE established,2022,July 2021,178000,10.0,17800,2.17,713,115755,7.4,1.8
+"First-time buyer, couple",Couples,Condo apartment,SE established,2023,July 2022,188500,10.0,18850,3.97,917,125620,8.8,1.8
+"First-time buyer, couple",Couples,Condo apartment,SE established,2024,July 2023,226500,10.0,22650,5.02,1225,131631,11.2,2.1
+"First-time buyer, couple",Couples,Condo apartment,SE established,2025,July 2024,287000,10.0,28700,4.82,1522,137433,13.3,2.5
+"First-time buyer, couple",Couples,Condo apartment,SE established,2026,July 2025,290500,10.0,29050,3.95,1411,140233,12.1,2.5
+"First-time buyer, couple",Couples,Condo apartment,SE new,2019,July 2018,211000,10.0,21100,3.44,971,108385,10.8,2.3
+"First-time buyer, couple",Couples,Condo apartment,SE new,2020,July 2019,196500,10.0,19650,2.94,857,116862,8.8,2.0
+"First-time buyer, couple",Couples,Condo apartment,SE new,2021,July 2020,190000,10.0,19000,2.36,778,114351,8.2,2.0
+"First-time buyer, couple",Couples,Condo apartment,SE new,2022,July 2021,185500,10.0,18550,2.17,743,115755,7.7,1.9
+"First-time buyer, couple",Couples,Condo apartment,SE new,2023,July 2022,204000,10.0,20400,3.97,993,125620,9.5,1.9
+"First-time buyer, couple",Couples,Condo apartment,SE new,2024,July 2023,254500,10.0,25450,5.02,1376,131631,12.5,2.3
+"First-time buyer, couple",Couples,Condo apartment,SE new,2025,July 2024,332000,10.0,33200,4.82,1760,137433,15.4,2.9
+"First-time buyer, couple",Couples,Condo apartment,SE new,2026,July 2025,304500,10.0,30450,3.95,1479,140233,12.7,2.6
+"First-time buyer, couple",Couples,Condo apartment,SW established,2019,July 2018,233000,10.0,23300,3.44,1073,108385,11.9,2.6
+"First-time buyer, couple",Couples,Condo apartment,SW established,2020,July 2019,215000,10.0,21500,2.94,938,116862,9.6,2.2
+"First-time buyer, couple",Couples,Condo apartment,SW established,2021,July 2020,204000,10.0,20400,2.36,835,114351,8.8,2.1
+"First-time buyer, couple",Couples,Condo apartment,SW established,2022,July 2021,199000,10.0,19900,2.17,797,115755,8.3,2.1
+"First-time buyer, couple",Couples,Condo apartment,SW established,2023,July 2022,209500,10.0,20950,3.97,1019,125620,9.7,2.0
+"First-time buyer, couple",Couples,Condo apartment,SW established,2024,July 2023,242000,10.0,24200,5.02,1309,131631,11.9,2.2
+"First-time buyer, couple",Couples,Condo apartment,SW established,2025,July 2024,305000,10.0,30500,4.82,1617,137433,14.1,2.7
+"First-time buyer, couple",Couples,Condo apartment,SW established,2026,July 2025,287000,10.0,28700,3.95,1394,140233,11.9,2.5
+"First-time buyer, couple",Couples,Condo apartment,SW new,2019,July 2018,237500,10.0,23750,3.44,1093,108385,12.1,2.6
+"First-time buyer, couple",Couples,Condo apartment,SW new,2020,July 2019,236000,10.0,23600,2.94,1030,116862,10.6,2.4
+"First-time buyer, couple",Couples,Condo apartment,SW new,2021,July 2020,225000,10.0,22500,2.36,921,114351,9.7,2.4
+"First-time buyer, couple",Couples,Condo apartment,SW new,2022,July 2021,226500,10.0,22650,2.17,907,115755,9.4,2.3
+"First-time buyer, couple",Couples,Condo apartment,SW new,2023,July 2022,245500,10.0,24550,3.97,1195,125620,11.4,2.3
+"First-time buyer, couple",Couples,Condo apartment,SW new,2024,July 2023,285500,10.0,28550,5.02,1544,131631,14.1,2.6
+"First-time buyer, couple",Couples,Condo apartment,SW new,2025,July 2024,344000,10.0,34400,4.82,1824,137433,15.9,3.0
+"First-time buyer, couple",Couples,Condo apartment,SW new,2026,July 2025,328500,10.0,32850,3.95,1595,140233,13.6,2.8
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2019,July 2018,294000,10.0,29400,3.44,1353,108385,15.0,3.3
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2020,July 2019,280500,10.0,28050,2.94,1224,116862,12.6,2.9
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2021,July 2020,268000,10.0,26800,2.36,1097,114351,11.5,2.8
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2022,July 2021,257000,10.0,25700,2.17,1029,115755,10.7,2.7
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2023,July 2022,266500,10.0,26650,3.97,1297,125620,12.4,2.5
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2024,July 2023,295000,10.0,29500,5.02,1595,131631,14.5,2.7
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2025,July 2024,341000,10.0,34100,4.82,1808,137433,15.8,3.0
+"First-time buyer, couple",Couples,Condo apartment,Downtown + Beltline,2026,July 2025,320000,10.0,32000,3.95,1554,140233,13.3,2.7
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2019,July 2018,290000,10.0,29000,3.44,1335,108385,14.8,3.2
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2020,July 2019,279000,10.0,27900,2.94,1217,116862,12.5,2.9
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2021,July 2020,269000,10.0,26900,2.36,1101,114351,11.6,2.8
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2022,July 2021,278000,10.0,27800,2.17,1114,115755,11.5,2.9
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2023,July 2022,308500,10.0,30850,3.97,1501,125620,14.3,2.9
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2024,July 2023,367000,10.0,36700,5.02,1984,131631,18.1,3.3
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2025,July 2024,442500,10.0,44250,4.82,2346,137433,20.5,3.9
+"First-time buyer, couple",Couples,Row / townhouse,Calgary (city),2026,July 2025,441500,10.0,44150,3.95,2144,140233,18.3,3.8
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2019,July 2018,205000,10.0,20500,3.44,944,108385,10.4,2.3
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2020,July 2019,196500,10.0,19650,2.94,857,116862,8.8,2.0
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2021,July 2020,193000,10.0,19300,2.36,790,114351,8.3,2.0
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2022,July 2021,200500,10.0,20050,2.17,803,115755,8.3,2.1
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2023,July 2022,217500,10.0,21750,3.97,1058,125620,10.1,2.1
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2024,July 2023,240000,10.0,24000,5.02,1298,131631,11.8,2.2
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2025,July 2024,310000,10.0,31000,4.82,1644,137433,14.4,2.7
+"First-time buyer, couple",Couples,Row / townhouse,NE established,2026,July 2025,333500,10.0,33350,3.95,1619,140233,13.9,2.9
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2019,July 2018,281500,10.0,28150,3.44,1296,108385,14.3,3.1
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2020,July 2019,271000,10.0,27100,2.94,1182,116862,12.1,2.8
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2021,July 2020,256000,10.0,25600,2.36,1048,114351,11.0,2.7
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2022,July 2021,267000,10.0,26700,2.17,1070,115755,11.1,2.8
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2023,July 2022,291500,10.0,29150,3.97,1418,125620,13.5,2.8
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2024,July 2023,362000,10.0,36200,5.02,1957,131631,17.8,3.3
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2025,July 2024,435750,10.0,43575,4.82,2310,137433,20.2,3.8
+"First-time buyer, couple",Couples,Row / townhouse,NE new,2026,July 2025,435500,10.0,43550,3.95,2115,140233,18.1,3.7
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2019,July 2018,293000,10.0,29300,3.44,1349,108385,14.9,3.2
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2020,July 2019,282000,10.0,28200,2.94,1230,116862,12.6,2.9
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2021,July 2020,274000,10.0,27400,2.36,1121,114351,11.8,2.9
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2022,July 2021,283500,10.0,28350,2.17,1136,115755,11.8,2.9
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2023,July 2022,312500,10.0,31250,3.97,1521,125620,14.5,3.0
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2024,July 2023,357000,10.0,35700,5.02,1930,131631,17.6,3.3
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2025,July 2024,439500,10.0,43950,4.82,2330,137433,20.3,3.8
+"First-time buyer, couple",Couples,Row / townhouse,NW established,2026,July 2025,442500,10.0,44250,3.95,2149,140233,18.4,3.8
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2019,July 2018,314500,10.0,31450,3.44,1448,108385,16.0,3.5
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2020,July 2019,305000,10.0,30500,2.94,1331,116862,13.7,3.1
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2021,July 2020,294000,10.0,29400,2.36,1203,114351,12.6,3.1
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2022,July 2021,302500,10.0,30250,2.17,1212,115755,12.6,3.1
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2023,July 2022,338000,10.0,33800,3.97,1645,125620,15.7,3.2
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2024,July 2023,404000,10.0,40400,5.02,2185,131631,19.9,3.7
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2025,July 2024,478000,10.0,47800,4.82,2534,137433,22.1,4.2
+"First-time buyer, couple",Couples,Row / townhouse,NW new,2026,July 2025,466000,10.0,46600,3.95,2263,140233,19.4,4.0
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2019,July 2018,229000,10.0,22900,3.44,1054,108385,11.7,2.5
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2020,July 2019,216000,10.0,21600,2.94,942,116862,9.7,2.2
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2021,July 2020,206500,10.0,20650,2.36,845,114351,8.9,2.2
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2022,July 2021,216500,10.0,21650,2.17,867,115755,9.0,2.2
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2023,July 2022,237500,10.0,23750,3.97,1156,125620,11.0,2.3
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2024,July 2023,272500,10.0,27250,5.02,1473,131631,13.4,2.5
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2025,July 2024,345000,10.0,34500,4.82,1829,137433,16.0,3.0
+"First-time buyer, couple",Couples,Row / townhouse,SE established,2026,July 2025,358500,10.0,35850,3.95,1741,140233,14.9,3.1
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2019,July 2018,296000,10.0,29600,3.44,1363,108385,15.1,3.3
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2020,July 2019,284000,10.0,28400,2.94,1239,116862,12.7,2.9
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2021,July 2020,276500,10.0,27650,2.36,1132,114351,11.9,2.9
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2022,July 2021,283000,10.0,28300,2.17,1134,115755,11.8,2.9
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2023,July 2022,315500,10.0,31550,3.97,1535,125620,14.7,3.0
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2024,July 2023,389000,10.0,38900,5.02,2103,131631,19.2,3.5
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2025,July 2024,458500,10.0,45850,4.82,2431,137433,21.2,4.0
+"First-time buyer, couple",Couples,Row / townhouse,SE new,2026,July 2025,451000,10.0,45100,3.95,2190,140233,18.7,3.9
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2019,July 2018,303500,10.0,30350,3.44,1397,108385,15.5,3.4
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2020,July 2019,288000,10.0,28800,2.94,1256,116862,12.9,3.0
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2021,July 2020,279000,10.0,27900,2.36,1142,114351,12.0,2.9
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2022,July 2021,289500,10.0,28950,2.17,1160,115755,12.0,3.0
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2023,July 2022,316500,10.0,31650,3.97,1540,125620,14.7,3.0
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2024,July 2023,359500,10.0,35950,5.02,1944,131631,17.7,3.3
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2025,July 2024,434000,10.0,43400,4.82,2301,137433,20.1,3.8
+"First-time buyer, couple",Couples,Row / townhouse,SW established,2026,July 2025,439500,10.0,43950,3.95,2134,140233,18.3,3.8
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2019,July 2018,351000,10.0,35100,3.44,1616,108385,17.9,3.9
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2020,July 2019,333000,10.0,33300,2.94,1453,116862,14.9,3.4
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2021,July 2020,324000,10.0,32400,2.36,1326,114351,13.9,3.4
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2022,July 2021,337250,10.0,33725,2.17,1351,115755,14.0,3.5
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2023,July 2022,391500,10.0,39150,3.97,1905,125620,18.2,3.7
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2024,July 2023,461500,10.0,46150,5.02,2495,131631,22.7,4.2
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2025,July 2024,524000,10.0,52400,4.82,2778,137433,24.3,4.6
+"First-time buyer, couple",Couples,Row / townhouse,SW new,2026,July 2025,509750,10.0,50975,3.95,2475,140233,21.2,4.4
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2019,July 2018,397000,10.0,39700,3.44,1828,108385,20.2,4.4
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2020,July 2019,379500,10.0,37950,2.94,1656,116862,17.0,3.9
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2021,July 2020,361000,10.0,36100,2.36,1477,114351,15.5,3.8
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2022,July 2021,367500,10.0,36750,2.17,1472,115755,15.3,3.8
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2023,July 2022,392250,10.0,39225,3.97,1909,125620,18.2,3.7
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2024,July 2023,409000,10.0,40900,5.02,2212,131631,20.2,3.7
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2025,July 2024,465750,10.0,46575,4.82,2469,137433,21.6,4.1
+"First-time buyer, couple",Couples,Row / townhouse,Downtown + Beltline,2026,July 2025,427500,10.0,42750,3.95,2076,140233,17.8,3.7
+Family moving up,Couples with children,Detached,Calgary (city),2019,July 2018,482500,20.0,96500,3.5,1927,121060,19.1,9.6
+Family moving up,Couples with children,Detached,Calgary (city),2020,July 2019,460500,20.0,92100,2.96,1736,131550,15.8,8.4
+Family moving up,Couples with children,Detached,Calgary (city),2021,July 2020,451500,20.0,90300,2.46,1611,138271,14.0,7.8
+Family moving up,Couples with children,Detached,Calgary (city),2022,July 2021,490000,20.0,98000,2.28,1713,142637,14.4,8.2
+Family moving up,Couples with children,Detached,Calgary (city),2023,July 2022,562500,20.0,112500,4.05,2379,149725,19.1,9.0
+Family moving up,Couples with children,Detached,Calgary (city),2024,July 2023,618500,20.0,123700,5.31,2966,154043,23.1,9.6
+Family moving up,Couples with children,Detached,Calgary (city),2025,July 2024,708500,20.0,141700,5.15,3345,158167,25.4,10.8
+Family moving up,Couples with children,Detached,Calgary (city),2026,July 2025,718500,20.0,143700,4.27,3108,161389,23.1,10.7
+Family moving up,Couples with children,Detached,NE established,2019,July 2018,359000,20.0,71800,3.5,1434,121060,14.2,7.1
+Family moving up,Couples with children,Detached,NE established,2020,July 2019,348000,20.0,69600,2.96,1312,131550,12.0,6.3
+Family moving up,Couples with children,Detached,NE established,2021,July 2020,337000,20.0,67400,2.46,1202,138271,10.4,5.8
+Family moving up,Couples with children,Detached,NE established,2022,July 2021,376000,20.0,75200,2.28,1315,142637,11.1,6.3
+Family moving up,Couples with children,Detached,NE established,2023,July 2022,426500,20.0,85300,4.05,1804,149725,14.5,6.8
+Family moving up,Couples with children,Detached,NE established,2024,July 2023,476000,20.0,95200,5.31,2282,154043,17.8,7.4
+Family moving up,Couples with children,Detached,NE established,2025,July 2024,550500,20.0,110100,5.15,2599,158167,19.7,8.4
+Family moving up,Couples with children,Detached,NE established,2026,July 2025,556500,20.0,111300,4.27,2407,161389,17.9,8.3
+Family moving up,Couples with children,Detached,NE new,2019,July 2018,419500,20.0,83900,3.5,1676,121060,16.6,8.3
+Family moving up,Couples with children,Detached,NE new,2020,July 2019,411000,20.0,82200,2.96,1549,131550,14.1,7.5
+Family moving up,Couples with children,Detached,NE new,2021,July 2020,399000,20.0,79800,2.46,1424,138271,12.4,6.9
+Family moving up,Couples with children,Detached,NE new,2022,July 2021,450500,20.0,90100,2.28,1575,142637,13.3,7.6
+Family moving up,Couples with children,Detached,NE new,2023,July 2022,535000,20.0,107000,4.05,2263,149725,18.1,8.6
+Family moving up,Couples with children,Detached,NE new,2024,July 2023,600500,20.0,120100,5.31,2879,154043,22.4,9.4
+Family moving up,Couples with children,Detached,NE new,2025,July 2024,673500,20.0,134700,5.15,3180,158167,24.1,10.2
+Family moving up,Couples with children,Detached,NE new,2026,July 2025,685500,20.0,137100,4.27,2966,161389,22.1,10.2
+Family moving up,Couples with children,Detached,NW established,2019,July 2018,503500,20.0,100700,3.5,2011,121060,19.9,10.0
+Family moving up,Couples with children,Detached,NW established,2020,July 2019,480000,20.0,96000,2.96,1809,131550,16.5,8.8
+Family moving up,Couples with children,Detached,NW established,2021,July 2020,469000,20.0,93800,2.46,1673,138271,14.5,8.1
+Family moving up,Couples with children,Detached,NW established,2022,July 2021,504500,20.0,100900,2.28,1764,142637,14.8,8.5
+Family moving up,Couples with children,Detached,NW established,2023,July 2022,561000,20.0,112200,4.05,2373,149725,19.0,9.0
+Family moving up,Couples with children,Detached,NW established,2024,July 2023,624000,20.0,124800,5.31,2992,154043,23.3,9.7
+Family moving up,Couples with children,Detached,NW established,2025,July 2024,723000,20.0,144600,5.15,3414,158167,25.9,11.0
+Family moving up,Couples with children,Detached,NW established,2026,July 2025,731500,20.0,146300,4.27,3165,161389,23.5,10.9
+Family moving up,Couples with children,Detached,NW new,2019,July 2018,538000,20.0,107600,3.5,2149,121060,21.3,10.7
+Family moving up,Couples with children,Detached,NW new,2020,July 2019,517500,20.0,103500,2.96,1951,131550,17.8,9.4
+Family moving up,Couples with children,Detached,NW new,2021,July 2020,509000,20.0,101800,2.46,1816,138271,15.8,8.8
+Family moving up,Couples with children,Detached,NW new,2022,July 2021,555500,20.0,111100,2.28,1942,142637,16.3,9.3
+Family moving up,Couples with children,Detached,NW new,2023,July 2022,660500,20.0,132100,4.05,2794,149725,22.4,10.6
+Family moving up,Couples with children,Detached,NW new,2024,July 2023,707500,20.0,141500,5.31,3392,154043,26.4,11.0
+Family moving up,Couples with children,Detached,NW new,2025,July 2024,782500,20.0,156500,5.15,3694,158167,28.0,11.9
+Family moving up,Couples with children,Detached,NW new,2026,July 2025,782500,20.0,156500,4.27,3385,161389,25.2,11.6
+Family moving up,Couples with children,Detached,SE established,2019,July 2018,429500,20.0,85900,3.5,1715,121060,17.0,8.5
+Family moving up,Couples with children,Detached,SE established,2020,July 2019,407000,20.0,81400,2.96,1534,131550,14.0,7.4
+Family moving up,Couples with children,Detached,SE established,2021,July 2020,399000,20.0,79800,2.46,1424,138271,12.4,6.9
+Family moving up,Couples with children,Detached,SE established,2022,July 2021,436500,20.0,87300,2.28,1526,142637,12.8,7.3
+Family moving up,Couples with children,Detached,SE established,2023,July 2022,496500,20.0,99300,4.05,2100,149725,16.8,8.0
+Family moving up,Couples with children,Detached,SE established,2024,July 2023,541000,20.0,108200,5.31,2594,154043,20.2,8.4
+Family moving up,Couples with children,Detached,SE established,2025,July 2024,627500,20.0,125500,5.15,2963,158167,22.5,9.5
+Family moving up,Couples with children,Detached,SE established,2026,July 2025,653000,20.0,130600,4.27,2825,161389,21.0,9.7
+Family moving up,Couples with children,Detached,SE new,2019,July 2018,478500,20.0,95700,3.5,1911,121060,18.9,9.5
+Family moving up,Couples with children,Detached,SE new,2020,July 2019,456500,20.0,91300,2.96,1721,131550,15.7,8.3
+Family moving up,Couples with children,Detached,SE new,2021,July 2020,449000,20.0,89800,2.46,1602,138271,13.9,7.8
+Family moving up,Couples with children,Detached,SE new,2022,July 2021,492000,20.0,98400,2.28,1720,142637,14.5,8.3
+Family moving up,Couples with children,Detached,SE new,2023,July 2022,575000,20.0,115000,4.05,2432,149725,19.5,9.2
+Family moving up,Couples with children,Detached,SE new,2024,July 2023,634500,20.0,126900,5.31,3042,154043,23.7,9.9
+Family moving up,Couples with children,Detached,SE new,2025,July 2024,726500,20.0,145300,5.15,3430,158167,26.0,11.0
+Family moving up,Couples with children,Detached,SE new,2026,July 2025,723500,20.0,144700,4.27,3130,161389,23.3,10.8
+Family moving up,Couples with children,Detached,SW established,2019,July 2018,549500,20.0,109900,3.5,2195,121060,21.8,10.9
+Family moving up,Couples with children,Detached,SW established,2020,July 2019,516500,20.0,103300,2.96,1947,131550,17.8,9.4
+Family moving up,Couples with children,Detached,SW established,2021,July 2020,509000,20.0,101800,2.46,1816,138271,15.8,8.8
+Family moving up,Couples with children,Detached,SW established,2022,July 2021,540500,20.0,108100,2.28,1890,142637,15.9,9.1
+Family moving up,Couples with children,Detached,SW established,2023,July 2022,609000,20.0,121800,4.05,2576,149725,20.6,9.8
+Family moving up,Couples with children,Detached,SW established,2024,July 2023,665000,20.0,133000,5.31,3189,154043,24.8,10.4
+Family moving up,Couples with children,Detached,SW established,2025,July 2024,768500,20.0,153700,5.15,3628,158167,27.5,11.7
+Family moving up,Couples with children,Detached,SW established,2026,July 2025,786500,20.0,157300,4.27,3402,161389,25.3,11.7
+Family moving up,Couples with children,Detached,SW new,2019,July 2018,589000,20.0,117800,3.5,2353,121060,23.3,11.7
+Family moving up,Couples with children,Detached,SW new,2020,July 2019,563500,20.0,112700,2.96,2124,131550,19.4,10.3
+Family moving up,Couples with children,Detached,SW new,2021,July 2020,549000,20.0,109800,2.46,1959,138271,17.0,9.5
+Family moving up,Couples with children,Detached,SW new,2022,July 2021,595500,20.0,119100,2.28,2082,142637,17.5,10.0
+Family moving up,Couples with children,Detached,SW new,2023,July 2022,673500,20.0,134700,4.05,2849,149725,22.8,10.8
+Family moving up,Couples with children,Detached,SW new,2024,July 2023,731000,20.0,146200,5.31,3505,154043,27.3,11.4
+Family moving up,Couples with children,Detached,SW new,2025,July 2024,822000,20.0,164400,5.15,3881,158167,29.4,12.5
+Family moving up,Couples with children,Detached,SW new,2026,July 2025,826500,20.0,165300,4.27,3575,161389,26.6,12.3
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2019,July 2018,374500,20.0,74900,3.5,1496,121060,14.8,7.4
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2020,July 2019,358000,20.0,71600,2.96,1350,131550,12.3,6.5
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2021,July 2020,353500,20.0,70700,2.46,1261,138271,10.9,6.1
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2022,July 2021,387000,20.0,77400,2.28,1353,142637,11.4,6.5
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2023,July 2022,450000,20.0,90000,4.05,1903,149725,15.3,7.2
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2024,July 2023,500000,20.0,100000,5.31,2398,154043,18.7,7.8
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2025,July 2024,573000,20.0,114600,5.15,2705,158167,20.5,8.7
+Family moving up,Couples with children,Semi / duplex,Calgary (city),2026,July 2025,591000,20.0,118200,4.27,2557,161389,19.0,8.8
+Family moving up,Couples with children,Semi / duplex,NE established,2019,July 2018,278000,20.0,55600,3.5,1110,121060,11.0,5.5
+Family moving up,Couples with children,Semi / duplex,NE established,2020,July 2019,269000,20.0,53800,2.96,1014,131550,9.2,4.9
+Family moving up,Couples with children,Semi / duplex,NE established,2021,July 2020,257500,20.0,51500,2.46,919,138271,8.0,4.5
+Family moving up,Couples with children,Semi / duplex,NE established,2022,July 2021,288000,20.0,57600,2.28,1007,142637,8.5,4.8
+Family moving up,Couples with children,Semi / duplex,NE established,2023,July 2022,325500,20.0,65100,4.05,1377,149725,11.0,5.2
+Family moving up,Couples with children,Semi / duplex,NE established,2024,July 2023,362500,20.0,72500,5.31,1738,154043,13.5,5.6
+Family moving up,Couples with children,Semi / duplex,NE established,2025,July 2024,426500,20.0,85300,5.15,2014,158167,15.3,6.5
+Family moving up,Couples with children,Semi / duplex,NE established,2026,July 2025,436000,20.0,87200,4.27,1886,161389,14.0,6.5
+Family moving up,Couples with children,Semi / duplex,NE new,2019,July 2018,348500,20.0,69700,3.5,1392,121060,13.8,6.9
+Family moving up,Couples with children,Semi / duplex,NE new,2020,July 2019,344750,20.0,68950,2.96,1300,131550,11.9,6.3
+Family moving up,Couples with children,Semi / duplex,NE new,2021,July 2020,340000,20.0,68000,2.46,1213,138271,10.5,5.9
+Family moving up,Couples with children,Semi / duplex,NE new,2022,July 2021,383000,20.0,76600,2.28,1339,142637,11.3,6.4
+Family moving up,Couples with children,Semi / duplex,NE new,2023,July 2022,458000,20.0,91600,4.05,1937,149725,15.5,7.3
+Family moving up,Couples with children,Semi / duplex,NE new,2024,July 2023,506500,20.0,101300,5.31,2429,154043,18.9,7.9
+Family moving up,Couples with children,Semi / duplex,NE new,2025,July 2024,566500,20.0,113300,5.15,2675,158167,20.3,8.6
+Family moving up,Couples with children,Semi / duplex,NE new,2026,July 2025,582000,20.0,116400,4.27,2518,161389,18.7,8.7
+Family moving up,Couples with children,Semi / duplex,NW established,2019,July 2018,432500,20.0,86500,3.5,1727,121060,17.1,8.6
+Family moving up,Couples with children,Semi / duplex,NW established,2020,July 2019,419500,20.0,83900,2.96,1581,131550,14.4,7.7
+Family moving up,Couples with children,Semi / duplex,NW established,2021,July 2020,424250,20.0,84850,2.46,1514,138271,13.1,7.4
+Family moving up,Couples with children,Semi / duplex,NW established,2022,July 2021,447000,20.0,89400,2.28,1563,142637,13.1,7.5
+Family moving up,Couples with children,Semi / duplex,NW established,2023,July 2022,493500,20.0,98700,4.05,2087,149725,16.7,7.9
+Family moving up,Couples with children,Semi / duplex,NW established,2024,July 2023,560000,20.0,112000,5.31,2685,154043,20.9,8.7
+Family moving up,Couples with children,Semi / duplex,NW established,2025,July 2024,655000,20.0,131000,5.15,3093,158167,23.5,9.9
+Family moving up,Couples with children,Semi / duplex,NW established,2026,July 2025,697000,20.0,139400,4.27,3015,161389,22.4,10.4
+Family moving up,Couples with children,Semi / duplex,NW new,2019,July 2018,411000,20.0,82200,3.5,1642,121060,16.3,8.1
+Family moving up,Couples with children,Semi / duplex,NW new,2020,July 2019,390000,20.0,78000,2.96,1470,131550,13.4,7.1
+Family moving up,Couples with children,Semi / duplex,NW new,2021,July 2020,384000,20.0,76800,2.46,1370,138271,11.9,6.7
+Family moving up,Couples with children,Semi / duplex,NW new,2022,July 2021,423750,20.0,84750,2.28,1482,142637,12.5,7.1
+Family moving up,Couples with children,Semi / duplex,NW new,2023,July 2022,494500,20.0,98900,4.05,2092,149725,16.8,7.9
+Family moving up,Couples with children,Semi / duplex,NW new,2024,July 2023,543500,20.0,108700,5.31,2606,154043,20.3,8.5
+Family moving up,Couples with children,Semi / duplex,NW new,2025,July 2024,608250,20.0,121650,5.15,2872,158167,21.8,9.2
+Family moving up,Couples with children,Semi / duplex,NW new,2026,July 2025,624000,20.0,124800,4.27,2699,161389,20.1,9.3
+Family moving up,Couples with children,Semi / duplex,SE established,2019,July 2018,276500,20.0,55300,3.5,1104,121060,10.9,5.5
+Family moving up,Couples with children,Semi / duplex,SE established,2020,July 2019,265250,20.0,53050,2.96,1000,131550,9.1,4.8
+Family moving up,Couples with children,Semi / duplex,SE established,2021,July 2020,256000,20.0,51200,2.46,913,138271,7.9,4.4
+Family moving up,Couples with children,Semi / duplex,SE established,2022,July 2021,284000,20.0,56800,2.28,993,142637,8.4,4.8
+Family moving up,Couples with children,Semi / duplex,SE established,2023,July 2022,322000,20.0,64400,4.05,1362,149725,10.9,5.2
+Family moving up,Couples with children,Semi / duplex,SE established,2024,July 2023,353500,20.0,70700,5.31,1695,154043,13.2,5.5
+Family moving up,Couples with children,Semi / duplex,SE established,2025,July 2024,415500,20.0,83100,5.15,1962,158167,14.9,6.3
+Family moving up,Couples with children,Semi / duplex,SE established,2026,July 2025,430500,20.0,86100,4.27,1862,161389,13.8,6.4
+Family moving up,Couples with children,Semi / duplex,SE new,2019,July 2018,367000,20.0,73400,3.5,1466,121060,14.5,7.3
+Family moving up,Couples with children,Semi / duplex,SE new,2020,July 2019,350000,20.0,70000,2.96,1319,131550,12.0,6.4
+Family moving up,Couples with children,Semi / duplex,SE new,2021,July 2020,342500,20.0,68500,2.46,1222,138271,10.6,5.9
+Family moving up,Couples with children,Semi / duplex,SE new,2022,July 2021,377500,20.0,75500,2.28,1320,142637,11.1,6.4
+Family moving up,Couples with children,Semi / duplex,SE new,2023,July 2022,437500,20.0,87500,4.05,1851,149725,14.8,7.0
+Family moving up,Couples with children,Semi / duplex,SE new,2024,July 2023,486000,20.0,97200,5.31,2330,154043,18.2,7.6
+Family moving up,Couples with children,Semi / duplex,SE new,2025,July 2024,567500,20.0,113500,5.15,2679,158167,20.3,8.6
+Family moving up,Couples with children,Semi / duplex,SE new,2026,July 2025,578000,20.0,115600,4.27,2500,161389,18.6,8.6
+Family moving up,Couples with children,Semi / duplex,SW established,2019,July 2018,608000,20.0,121600,3.5,2428,121060,24.1,12.1
+Family moving up,Couples with children,Semi / duplex,SW established,2020,July 2019,575000,20.0,115000,2.96,2167,131550,19.8,10.5
+Family moving up,Couples with children,Semi / duplex,SW established,2021,July 2020,568500,20.0,113700,2.46,2028,138271,17.6,9.9
+Family moving up,Couples with children,Semi / duplex,SW established,2022,July 2021,590500,20.0,118100,2.28,2065,142637,17.4,9.9
+Family moving up,Couples with children,Semi / duplex,SW established,2023,July 2022,653500,20.0,130700,4.05,2764,149725,22.2,10.5
+Family moving up,Couples with children,Semi / duplex,SW established,2024,July 2023,712500,20.0,142500,5.31,3416,154043,26.6,11.1
+Family moving up,Couples with children,Semi / duplex,SW established,2025,July 2024,816750,20.0,163350,5.15,3856,158167,29.3,12.4
+Family moving up,Couples with children,Semi / duplex,SW established,2026,July 2025,835500,20.0,167100,4.27,3614,161389,26.9,12.4
+Family moving up,Couples with children,Semi / duplex,SW new,2019,July 2018,476000,20.0,95200,3.5,1901,121060,18.8,9.4
+Family moving up,Couples with children,Semi / duplex,SW new,2020,July 2019,441000,20.0,88200,2.96,1662,131550,15.2,8.0
+Family moving up,Couples with children,Semi / duplex,SW new,2021,July 2020,428000,20.0,85600,2.46,1527,138271,13.3,7.4
+Family moving up,Couples with children,Semi / duplex,SW new,2022,July 2021,454000,20.0,90800,2.28,1587,142637,13.4,7.6
+Family moving up,Couples with children,Semi / duplex,SW new,2023,July 2022,503250,20.0,100650,4.05,2129,149725,17.1,8.1
+Family moving up,Couples with children,Semi / duplex,SW new,2024,July 2023,555000,20.0,111000,5.31,2661,154043,20.7,8.6
+Family moving up,Couples with children,Semi / duplex,SW new,2025,July 2024,626500,20.0,125300,5.15,2958,158167,22.4,9.5
+Family moving up,Couples with children,Semi / duplex,SW new,2026,July 2025,641500,20.0,128300,4.27,2775,161389,20.6,9.5

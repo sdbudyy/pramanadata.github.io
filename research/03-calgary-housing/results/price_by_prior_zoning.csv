@@ -1,0 +1,4 @@
+compare,period,communities,median_gap_pct_pts,lo95,hi95
+R-C2 family minus R-C1 family,pre 2019-22,42,-0.54,-1.26,-0.36
+R-C2 family minus R-C1 family,pre 2022-24,42,-0.09,-0.32,0.32
+R-C2 family minus R-C1 family,test 2024-26,42,0.17,-0.24,0.74

@@ -1,0 +1,11 @@
+cmhc_zone,approx_area,rental_units_oct2020,rental_units_oct2026,added,S_supply_growth_pct,avg_rent_oct2020,avg_rent_oct2026,P_real_rent_change_pct,P_recent_oct2024_oct2026_real_pct,vacancy_oct2026_pct,rent_quality_2026,benchmark_pct,verdict,P_same_building_real_pct
+Zone 1 - Downtown,Downtown + Beltline,5722.0,8656.0,2934.0,51.3,1136.0,1636.0,15.4,-9.3,4.3,b,19.4,Zone verdict not given (see city row),
+Zone 2 - Beltline,Downtown + Beltline,10333.0,13596.0,3263.0,31.6,1240.0,1739.0,12.4,-6.4,6.3,a,19.4,Zone verdict not given (see city row),
+Zone 3 - North Hill,NW / NE established (inner north),3177.0,4274.0,1097.0,34.5,1111.0,1612.0,16.3,-8.0,4.2,a,19.4,Zone verdict not given (see city row),
+Zone 4 - Southwest,SW established,3936.0,9607.0,5671.0,144.1,1151.0,1891.0,31.7,2.6,8.5,a,19.4,Zone verdict not given (see city row),
+Zone 5 - Southeast,SE established,2624.0,5544.0,2920.0,111.3,1226.0,1693.0,10.7,-3.8,,a,19.4,Zone verdict not given (see city row),
+Zone 6 - Northwest,NW (established + new),5492.0,12237.0,6745.0,122.8,1242.0,1843.0,18.9,3.5,,a,19.4,Zone verdict not given (see city row),
+Zone 7 - Northeast,NE (established + new),2705.0,4436.0,1731.0,64.0,1224.0,1714.0,12.2,-8.8,5.5,a,19.4,Zone verdict not given (see city row),
+Zone 8 - Chinook,SW / SE established (south-central),2496.0,3841.0,1345.0,53.9,1134.0,1712.0,21.0,-7.1,5.6,a,19.4,Zone verdict not given (see city row),
+Zone 9 - Fish Creek,SW / SE new (far south),3862.0,5571.0,1709.0,44.3,1191.0,1826.0,22.9,-2.7,,a,19.4,Zone verdict not given (see city row),
+Calgary City (Zones 1-9),Calgary (city),40347.0,67762.0,27415.0,67.9,1194.0,1758.0,18.0,-3.6,6.7,a,19.4,Supply roughly kept pace (tentative: 2 of 6 years only marked not significant by CMHC),3.5
