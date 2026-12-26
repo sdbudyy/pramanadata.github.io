@@ -72,7 +72,8 @@ little as possible**: same sections, order and content, only the layout adapts.
 
 ## Site map and decisions
 
-Menu: **Studies · Builds · Learn · Sandbox · About**, plus a **Follow on X** button.
+Menu: **Studies · Learn · Sandbox · About**, plus a **Follow on X** button. Builds is out of the menu, homepage and
+sitemap until there is a real build to show. Its page still loads at `/builds/` but is `noindex`: remove that when it returns.
 
 - **Home** — dashboard style with the latest finding's chart as the hero (mockup: `LayoutHomeA`).
 - **Studies** — index of all studies (to design), and the study page template (mockups: `StudyPage`,

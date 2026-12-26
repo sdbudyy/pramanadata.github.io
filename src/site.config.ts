@@ -27,7 +27,6 @@ export type NavItem = { label: string; href: string; soon?: boolean };
 
 export const NAV: NavItem[] = [
   { label: 'Studies', href: 'studies/' },
-  { label: 'Builds', href: 'builds/' },
   { label: 'Learn', href: 'learn/' },
   { label: 'Sandbox', href: 'sandbox/' },
   { label: 'About', href: 'about/' },
