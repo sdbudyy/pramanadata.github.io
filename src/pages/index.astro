@@ -1,18 +1,16 @@
 ---
 // Homepage (mockup: LayoutHomeA). Dashboard style: the latest finding's chart
 // is the hero. Changes from the mockup, per CLAUDE.md: the menu is Studies ·
-// Builds · Learn · Sandbox · About, and every Subscribe/digest call to action
+// Learn · Sandbox · About, and every Subscribe/digest call to action
 // is Follow on X (there is no newsletter).
 import Base from '../layouts/Base.astro';
 import { HERO_D, HERO_M, heroSvg, hbarsSvg, vbarsSvg, pairsSvg, lineLabel, type LineView } from '../lib/chart';
 import { allStudies, studyNo, fmtDate, keyNumber, topicTone } from '../lib/studies';
-import { allBuilds, STAGES, STAGE_LABEL } from '../lib/builds';
 import { SITE } from '../site.config';
 import { url } from '../lib/url';
 import { siteSchema } from '../lib/schema';
 
 const studies = await allStudies();
-const builds = (await allBuilds()).slice(0, 2);
 
 const latest = studies[0];
 const lc = latest.data.chart;
@@ -172,58 +170,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     </div>
     <p class="empty muted" hidden>No studies on this topic yet.</p>
     <a class="all" href={url('studies/')}>All studies →</a>
-  </section>
-
-  <section id="building" class="band">
-    <div class="wrap sec">
-      <div class="titles">
-        <h2>Now Building</h2>
-        <p class="muted">Longer projects, and how far along each one is.</p>
-      </div>
-      {builds.length === 0 && (
-        <p class="no-builds">
-          The first build log starts soon: an engineering project with every step, failure and fix written down.{' '}
-          <a href={SITE.xUrl} rel="me noopener" target="_blank">Follow on X</a> to see it when it lands.
-        </p>
-      )}
-      {
-        builds.map((b) => {
-          const reached = STAGES.indexOf(b.data.stage);
-          const last = b.data.log[0];
-          return (
-            <a class="build" href={url(`builds/${b.id}/`)}>
-              <div class="photo" role="img" aria-label={b.data.photoAlt ?? `${b.data.name}: photo to come`}>
-                <span>{b.data.kind} · photo to come</span>
-              </div>
-              <div class="build-body">
-                <div class="build-head">
-                  <h3>{b.data.name}</h3>
-                  <span class="date">
-                    {b.data.stage === 'result' ? 'Finished' : 'Updated'} {fmtDate(b.data.updated)}
-                  </span>
-                </div>
-                <p class="muted">{b.data.summary}</p>
-                <ol class="stages" aria-label={`Project stage: ${STAGE_LABEL[b.data.stage]}`}>
-                  {STAGES.map((st, i) => (
-                    <li class={i <= reached ? 'on' : ''}>
-                      <span class="bar" />
-                      <span>{STAGE_LABEL[st]}</span>
-                    </li>
-                  ))}
-                </ol>
-                <p class="latest">
-                  {b.data.stage === 'result' && b.data.result ? (
-                    <><span class="lbl-a">RESULT ›</span> {b.data.result}</>
-                  ) : (
-                    <><span class="lbl-a">LATEST ›</span> {last.text}</>
-                  )}
-                </p>
-              </div>
-            </a>
-          );
-        })
-      }
-    </div>
   </section>
 
   <section id="about" class="band">
@@ -595,95 +541,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     display: none;
   }
 
-  /* Builds */
-  .no-builds {
-    border: 1px dashed var(--line-control);
-    border-radius: 16px;
-    padding: 24px 28px;
-    color: var(--text-2);
-    max-width: 760px;
-  }
-  .build {
-    text-decoration: none;
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--bg);
-    display: flex;
-    flex-wrap: wrap;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  .build:hover {
-    color: var(--text);
-    border-color: var(--line-control);
-  }
-  .photo {
-    flex: 1 1 280px;
-    min-width: 0;
-    min-height: 200px;
-    background: var(--bg-raised);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-3);
-    font-size: 14px;
-    font-family: var(--font-mono);
-  }
-  .build-body {
-    flex: 2 1 480px;
-    min-width: 0;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .build-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .build-head h3 {
-    font-size: 22px;
-    letter-spacing: 0;
-  }
-  .stages {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-  .stages li {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    color: var(--text-3);
-  }
-  .stages .bar {
-    height: 6px;
-    border-radius: 3px;
-    background: var(--line-strong);
-  }
-  .stages li.on {
-    color: var(--text);
-  }
-  .stages li.on .bar {
-    background: var(--accent);
-  }
-  .latest {
-    font-size: 15px;
-  }
-  .lbl-a {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--accent);
-  }
-
   /* About */
   .about {
     flex-direction: row;
@@ -862,26 +719,6 @@ const studyUrl = (id: string) => url(`studies/${id}/`);
     }
     .key {
       font-size: 24px;
-    }
-
-    .build {
-      border-radius: 14px;
-    }
-    .photo {
-      flex-basis: 100%;
-      min-height: 140px;
-      font-size: 12px;
-    }
-    .build-body {
-      flex-basis: 100%;
-      padding: 18px;
-      gap: 12px;
-    }
-    .build-head h3 {
-      font-size: 18px;
-    }
-    .latest {
-      font-size: 14px;
     }
 
     .about {
